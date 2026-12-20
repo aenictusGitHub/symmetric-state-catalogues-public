@@ -31,8 +31,8 @@ def values(polys, x):
 
 
 def infinity_norm(matrix):
-    return max(sum(abs(matrix[i,j]).upper() for j in range(matrix.ncols()))
-               for i in range(matrix.nrows()))
+    row_sums=[sum(abs(matrix[i,j]) for j in range(matrix.ncols())) for i in range(matrix.nrows())]
+    return max(total.upper() for total in row_sums)
 
 
 def amplitudes(n, k, entries, x, scale):
