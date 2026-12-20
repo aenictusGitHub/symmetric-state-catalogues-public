@@ -2,6 +2,7 @@
 
 | Qubits | AC order | Maximum dimension | Certified structure modulo rotations |
 | ---: | ---: | ---: | --- |
+| 10 | 1 | 4 | A closed-form family over a full phase interval |
 | 21 | 2 | 4 | An analytic curve of inequivalent subspaces |
 | 21 | 3 | 2 | Local quotient of dimension 17 and a curve separated by reduced purity |
 | 24 | 3 | 3 | Two inequivalent subspaces |
@@ -52,6 +53,51 @@ The $\mathrm{SO}(3)$ stabilizer is consequently finite. A local slice transverse
 This gives dimension zero at both certified points for $(N,t)=(25,3)$, while their purities prove they are distinct. At $(26,4)$ the purity is a local coordinate because its derivative on the slice is nonzero and the quotient dimension is one. At $(26,3)$ it separates a curve inside the six-dimensional local quotient. The restricted certificates at $(21,2)$, $(24,3)$ and $(25,4)$ do not establish the dimension of the unrestricted local quotient.
 
 The joint-compression description of AC subspaces is due to Pereira and Paul-Paddock. The deformation and comparison here apply to the certified catalogue bases. [Anticoherent Subspaces, J. Math. Phys. 58, 062107 (2017)](https://arxiv.org/abs/1610.05841)
+
+## A closed-form family at ten qubits
+
+A first-order example needs only radicals and a phase. Use spin projection
+$m=-5,\ldots,5$ and the four basis vectors
+```math
+\begin{aligned}
+v_x(\phi_x)&=a_x|x\rangle+e^{i\phi_x}b_x|-x-1\rangle,\\
+w_x(\phi_x)&=b_x|x+1\rangle-e^{i\phi_x}a_x|-x\rangle,\\
+a_x&=\sqrt{(x+1)/(2x+1)},\qquad b_x=\sqrt{x/(2x+1)},
+\qquad x=1,4.
+\end{aligned}
+```
+Within each pair the diagonal $J_z$ moments vanish. The two equal
+$J_+$ ladder entries inside the pair are both $\sqrt{30-x(x+1)}$.
+Their contributions to $\langle w_x|J_+|v_x\rangle$ cancel, including the
+phase. The two modules have disjoint supports separated by gaps of at
+least two, so all cross compressions vanish. Four is the exact maximum
+by $3k\le N+3$. [First-order maximum proof](../t1-optimality/index.html)
+
+The rank-two spin multipole of the projector is axial and nonzero.
+Indeed, its only off-diagonal entries change $m$ by 3 or 9. These
+cannot contribute to a rank-two multipole. Also
+$\operatorname{Tr}(P J_z^2)/4=11$, whereas $j(j+1)/3=10$.
+Any rotation between members therefore preserves the unoriented $z$
+axis. A $z$ rotation shifts $(\phi_1,\phi_4)$ by $(3\alpha,9\alpha)$,
+with $\alpha$ the signed rotation angle. A half-turn about $y$ sends
+$(\phi_1,\phi_4)$ to $(-\phi_1,-\phi_4)$ because it interchanges the
+two supports in each module and the off-diagonal signs. Consequently
+$\cos(\phi_4-3\phi_1)$ is a complete invariant *within this family*.
+Fixing $\phi_1=0$ and varying $\phi_4$ over $[0,\pi]$ gives a closed-form
+family of pairwise inequivalent maximal subspaces.
+
+More generally, any collection of $b$ separated modules from the
+[first-order construction](../analytical-constructions/construct_t1.py)
+admits independent phases. For a maximum construction consisting of
+these modules and an optional $m=0$ line, with no central odd block,
+the rank-two multipole identifies the axis whenever
+```math
+\frac{2\sum_x x(x+1)}{k}\ne\frac{j(j+1)}3.
+```
+In that case the phase family modulo rotations is
+$\big((\mathbb R/2\pi\mathbb Z)^b/S^1\big)/\{\pm1\}$.
+The circle acts with integer weights $2x+1$, and the involution negates
+all phases. This gives a torus of dimension $b-1$ modulo inversion.
 
 ## Global classification
 
