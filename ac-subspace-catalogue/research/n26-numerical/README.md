@@ -36,6 +36,28 @@ Each maximum is taken over all ordered basis pairs for the
 orthonormalized numerical basis, including the diagonal reductions.
 The unsuccessful searches at orders two and five provide no exclusion.
 
+## Follow-up numerical optima at the open orders
+
+| AC order | Highest dimension attained | Next dimension tested | Smallest maximum residual at that dimension |
+| ---: | ---: | ---: | ---: |
+| 2 | 5 | 6 | $5.41208\times10^{-3}$ |
+| 5 | 1 | 2 | $1.44542\times10^{-2}$ |
+
+The follow-up used 1,011 starts at order 2 and 936 at order 5. The searches
+used unrestricted complex least squares with random and perturbed starts,
+followed by fits weighted according to the reduced
+matrix elements. A final refinement minimized the largest ordered
+cross-reduction error, both with explicit orthonormality constraints
+and in a local Grassmannian chart. Residuals are Frobenius norms over
+all ordered reductions of the saved orthonormal bases. An
+80-digit independent Dicke contraction reproduced the best residuals
+and checked the bases at the already attained dimensions.
+
+The two upper endpoints remain above the numerical acceptance threshold
+of $10^{-10}$. The results support dimensions 5 and 1 numerically. The
+rigorous intervals remain $[5,6]$ and $[1,2]$, respectively.
+[Counts, best trial bases and checked residuals](follow-up.json)
+
 ## Exact certificates and optimality
 
 The [certificates](witnesses.json) give rational isolating boxes for

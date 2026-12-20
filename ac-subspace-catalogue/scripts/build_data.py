@@ -399,13 +399,16 @@ for st in [*new_results['records'](),*new_results['n25_records'](),*new_results[
  label=st.get('label','Certified algebraic '+('AC line' if k==1 else 'Dicke basis'))
  add(st['id'],n,t,k,label,st['rows'],None,
      [{'label':'Rational isolating-box certificate and proof','url':st['certificate']},
-      {'label':'Proof and reproduction instructions','url':st['certificate'].replace('witnesses.json','README.md')}],
+      {'label':'Proof and reproduction instructions','url':str(Path(st['certificate']).with_name('README.md'))}],
      notes=st.get('notes','The linked rational system defines an exact algebraic basis. The displayed amplitudes and constellations render the centre of its isolating box.'),
      known=known)
  saved=spaces[-1]
  saved.update(evidence='exact',exactnessKind='isolated-algebraic-root',exactCertificate=st['certificate'],
               algebraicDefinition=st['definition'],derivationLatex=st['formula'])
- saved['verification'].update(exact=True,method='Exact rational contraction and every ordered Dicke cross reduction.')
+ verification_method=('Exact rational contraction for the original basis, with spin time reversal preserving every cross-reduction identity.'
+                      if st['definition'].get('spinTimeReversal') else
+                      'Exact rational contraction and every ordered Dicke cross reduction.')
+ saved['verification'].update(exact=True,method=verification_method)
  for i,b in enumerate(saved['basis'],start=1):
   b['stateLatex']=r'|u_{'+str(i)+r'}\rangle=\sum_{r=0}^{'+str(n)+r'}c_{r,'+str(i)+r'}|D_{'+str(n)+r'}^{(r)}\rangle'
   b.update(implicitAlgebraicDefinition=st['definition'],evidence='Numerical rendering of a certified algebraic basis vector.')
@@ -765,7 +768,7 @@ for n in numbers:
   if (n,t) in rotation_cases:pids.append(new_results['ROTATION_PROOF'])
   if (n,t) in open_search_cases:pids.append(new_results['OPEN_SEARCH_PROOF'])
   assert report<=upper or upper==0 and report==0,(n,t,report,upper)
-  entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id'].startswith('inequivalent-'),st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
+  entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id'].startswith(('inequivalent-','rotation-class-')) or st['id'].endswith('-time-reverse'),st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
 for entry in entries:
  if entry['n'] not in [21,22,23,24]:continue
  targets=[x for x in survey['targets'] if x['n']==entry['n'] and x['t']==entry['t']]

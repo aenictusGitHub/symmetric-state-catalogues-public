@@ -28,6 +28,11 @@ EXACT_MAXIMA = {
     ) for n in range(lo,hi+1)},
 }
 
+def rotation_class_count():
+    report=json.loads((HERE.parents[1] / ROTATION_PATH / 'verification.json').read_text())
+    return report['isolatedN25ClassesLowerBound']
+
+
 
 def witness_records(certificate):
     verifier = runpy.run_path(str(HERE / 'verify_witnesses.py'))
@@ -40,10 +45,13 @@ def witness_records(certificate):
             value = sign*item['center'][i]/item['denominator']
             rows[a][r][part] = value*sqrt(comb(n,r))/scale[r]
         key = f'n{n}-k{k}-t{t}'
+        params={'n':n,'t':t,'k':k}
+        if 'representativeIndex' in item:
+            params['representativeIndex']=item['representativeIndex']
         yield {'id': 'isolated-' + key, 'n':n, 't':t, 'k':k, 'rows':rows,
                'seed':item.get('seed'), 'certificate':certificate,
                'definition':{'certificate':certificate,
-                             'parameters':{'n':n,'t':t,'k':k},
+                             'parameters':params,
                              'radius':item['radius'],
                              'method':'Unique root of the rational quadratic equations in the listed isolating box.'},
                'formula':r'c_{ra}=\frac{\sqrt{\binom{N}{r}}}{\lfloor\sqrt{\binom{N}{r}}\rfloor}(x_{ra}+i y_{ra})'}
@@ -61,20 +69,48 @@ def n26_records():
     yield from witness_records(N26_PATH+'witnesses.json')
 
 
+def time_reverse_record(record):
+    n=record['n']
+    rows=[[[(-1)**r*row[n-r][0],-(-1)**r*row[n-r][1]]
+           for r in range(n+1)] for row in record['rows']]
+    definition={**record['definition'],'method':'Spin time reverse of the basis defined by the linked rational certificate.',
+                'spinTimeReversal':True}
+    return {**record,'id':record['id']+'-time-reverse','rows':rows,'definition':definition,
+            'label':record.get('label','Certified maximal subspace · representative 1')+' · time reverse',
+            'notes':'The time-reversal-odd projector invariant changes sign, proving a distinct rotation class.',
+            'formula':r'c_{ra}=(-1)^r\overline{c^{\mathrm{original}}_{N-r,a}}'}
+
+
 def rotation_records():
+    first=next(record for record in n25_records() if (record['n'],record['t'])==(25,3))
+    yield time_reverse_record(first)
     for record in witness_records(ROTATION_PATH+'witnesses.json'):
-        yield {**record, 'id': record['id'].replace('isolated-', 'inequivalent-', 1),
-               'label': 'Certified inequivalent maximal subspace',
-               'notes': 'Its six-qubit reduced projector purity differs from that of the other certified maximal representative.'}
+        mapped={**record, 'id': record['id'].replace('isolated-', 'inequivalent-', 1),
+                'label': 'Certified inequivalent maximal subspace',
+                'notes': 'Its six-qubit reduced projector purity differs from that of the other certified maximal representative.'}
+        if record['n']==25:
+            mapped['label']='Certified maximal subspace · representative 2'
+        yield mapped
+        if record['n']==25:
+            yield time_reverse_record(mapped)
+    for record in witness_records(ROTATION_PATH+'n25-witnesses.json'):
+        index=record['definition']['parameters']['representativeIndex']
+        mapped={**record,'id':f'rotation-class-n25-t3-{index:02d}',
+                'label':f'Certified maximal subspace · representative {index}',
+                'notes':'The whole-subspace six-qubit reduced purity identifies this pair of time-reversed rotation classes.'}
+        yield mapped
+        yield time_reverse_record(mapped)
 
 
 def rotation_proof_record(math):
+    n25_count=rotation_class_count()
     return {'id':ROTATION_PROOF,'title':'Inequivalent maximal AC subspaces',
             'summary':'Certified families and isolated rotation classes occur at the same maximum dimension.',
             'formulaLatex':r'I_h(P)=\operatorname{Tr}\!\left[(\operatorname{Tr}_{N-h}(P/k))^2\right]',
-            'bodyHtml':'<p>The reduced purity of the normalized projector distinguishes rotation classes. The rational equations give local analytic families at '+math(r'(N,t)=(21,2),(21,3),(25,4),(26,3),(26,4)')+'. The two exact representatives at '+math(r'(24,3)')+' have distinct purities. At '+math(r'(25,3)')+' there are two distinct, locally isolated rotation classes.</p><p>Near the displayed certificates, the quotient by collective rotations has dimension six at '+math(r'(26,3)')+' and one at '+math(r'(26,4)')+'.</p>',
+            'bodyHtml':'<p>The reduced purity of the normalized projector distinguishes rotation classes. The rational equations give local analytic families at '+math(r'(N,t)=(21,2),(21,3),(25,4),(26,3),(26,4)')+'. At '+math(r'(25,3)')+' distinct reduced purities and a time-reversal-odd invariant certify at least '+str(n25_count)+' isolated rotation classes.</p><p>Near the displayed certificates, the quotient by collective rotations has dimension six at '+math(r'(26,3)')+' and one at '+math(r'(26,4)')+'.</p>',
             'references':[{'label':'Proof, exact family prescription and reproduction instructions','url':ROTATION_PATH+'README.md'},
-                          {'label':'Exact bases of the second representatives at N=24 and N=25','url':ROTATION_PATH+'witnesses.json'},
+                          {'label':'Additional exact bases at N=25','url':ROTATION_PATH+'n25-witnesses.json'},
+                          {'label':'Exact bases for the first comparisons','url':ROTATION_PATH+'witnesses.json'},
                           {'label':'Certified invariant values and derivatives','url':ROTATION_PATH+'verification.json'}]}
 
 
@@ -96,6 +132,7 @@ def n26_proof_record(math):
         'bodyHtml': '<p>The certified roots of 144 and 100 quadratic equations define the two orthonormal Dicke bases. The rational verifier checks every ordered cross reduction and the contraction inequalities. The auxiliary-spin bound '+math(r'6k\le 22')+' gives the order-three maximum. At order four the spin-tensor bound gives '+math(r'9k\le 27')+' and the channel eigenvalues exclude equality. Its quadratic discriminant is '+math(r'12\,702\,400')+', which lies strictly between consecutive squares.</p><p>The largest dimensions with witnesses at orders two and five are five and one, respectively. Their rigorous upper bounds are six and two.</p>',
         'references': [
             {'label':'Numerical survey, proofs and exact certificates','url':N26_PATH+'README.md'},
+            {'label':'Follow-up at the two open dimensions','url':N26_PATH+'follow-up.json'},
             {'label':'Rational algebraic bases','url':N26_PATH+'witnesses.json'},
             {'label':'Order-three upper bound','url':'research/t3-spin5half-inertia/index.html'},
             {'label':'Order-four tensor-packing equality obstruction','url':'research/general-bounds/index.html#equality'},

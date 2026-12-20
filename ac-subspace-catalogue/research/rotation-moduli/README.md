@@ -6,12 +6,12 @@
 | 21 | 2 | 4 | An analytic curve of inequivalent subspaces |
 | 21 | 3 | 2 | Local quotient of dimension 17 and a curve separated by reduced purity |
 | 24 | 3 | 3 | Two inequivalent subspaces |
-| 25 | 3 | 3 | Two isolated rotation classes |
+| 25 | 3 | 3 | At least 32 isolated rotation classes |
 | 25 | 4 | 2 | An analytic curve of inequivalent subspaces |
 | 26 | 3 | 3 | Local quotient of dimension 6 and an explicitly certified curve |
 | 26 | 4 | 2 | Local quotient of dimension 1 and an explicitly certified curve |
 
-Each local dimension is taken near a certified representative. The curves and the two isolated points concern subspaces of maximum dimension.
+Each local dimension is taken near a certified representative. The curves and isolated points concern subspaces of maximum dimension.
 
 [Maximality proofs for 21 and 24 qubits](../macwilliams-maxima/README.md) · [25 qubits](../n25-t3-t4/README.md) · [26 qubits](../n26-numerical/README.md)
 
@@ -23,7 +23,7 @@ I_h(P)=\operatorname{Tr}\!\left[\left(\operatorname{Tr}_{N-h}(P/k)\right)^2\righ
 ```
 This purity depends only on the subspace. Under a collective rotation the reduced operator transforms by unitary conjugation on the first $h$ qubits. Therefore different values of $I_h$ imply different rotation classes. The AC identity fixes $I_h=1/(h+1)$ for $h\le t$, so the verifier uses $h>t$.
 
-For $N=24,t=3$, the two exact bases give $I_6\simeq 0.1433418$ and $0.1429552294$. For $N=25,t=3$, the values are $0.1434345089$ and $0.1430544481$. The disjoint intervals follow directly from the isolating boxes. [Second basis for each case](witnesses.json) · [Verified intervals](verification.json)
+For $N=24,t=3$, the two exact bases give $I_6\simeq 0.1433418$ and $0.1429552294$. The disjoint intervals follow from the isolating boxes. [Second basis](witnesses.json) · [Verified intervals](verification.json)
 
 ## Constructing a continuous family
 
@@ -50,9 +50,47 @@ The $\mathrm{SO}(3)$ stabilizer is consequently finite. A local slice transverse
 ```math
 2k(N+1)-\big[(t+1)^2+1\big]k^2-3.
 ```
-This gives dimension zero at both certified points for $(N,t)=(25,3)$, while their purities prove they are distinct. At $(26,4)$ the purity is a local coordinate because its derivative on the slice is nonzero and the quotient dimension is one. At $(26,3)$ it separates a curve inside the six-dimensional local quotient. The restricted certificates at $(21,2)$, $(24,3)$ and $(25,4)$ do not establish the dimension of the unrestricted local quotient.
+This gives dimension zero at every certified point for $(N,t)=(25,3)$. At $(26,4)$ the purity is a local coordinate because its derivative on the slice is nonzero and the quotient dimension is one. At $(26,3)$ it separates a curve inside the six-dimensional local quotient. The restricted certificates at $(21,2)$, $(24,3)$ and $(25,4)$ do not establish the dimension of the unrestricted local quotient.
 
 The joint-compression description of AC subspaces is due to Pereira and Paul-Paddock. The deformation and comparison here apply to the certified catalogue bases. [Anticoherent Subspaces, J. Math. Phys. 58, 062107 (2017)](https://arxiv.org/abs/1610.05841)
+
+## At least 32 isolated rotation classes at 25 qubits
+
+A complex search from 2400 starting frames found 849 candidates below $10^{-10}$
+in maximum ordered cross-reduction error. For 14 candidates we
+produced rational certificates and proved that their six-qubit
+purities are distinct from each other and from both earlier
+representatives. The 16 certified bases each have a full-rank
+144-by-144 minor. The upper bound $6k\le 21$ proves maximality.
+The resulting dimension-zero local quotient proves that each
+rotation class is isolated.
+
+Spin time reversal $\Theta$ takes an AC subspace to an AC subspace
+and commutes with the collective rotations as an antiunitary operator.
+For each projector $P$, write $P_\ell$ for its Hermitian component of
+spin rank $\ell$ under conjugation by rotations. The real invariant
+```math
+\chi(P)=i\operatorname{Tr}([P_4,P_5]P_6)
+```
+is invariant under collective rotations and changes sign under
+$P\mapsto\Theta P\Theta^{-1}$. Time reversal commutes with the
+multipole projections and conjugates the trace of their product.
+Since $[P_4,P_5]$ is anti-Hermitian and $P_6$ is Hermitian, that
+trace is purely imaginary. Its imaginary part therefore changes
+sign, and $\chi$ is real. Equivalently, on Hermitian rank-$\ell$
+tensors spin time reversal acts by $(-1)^\ell$, and the three
+multipole signs here have product $-1$.
+
+The interval verifier certifies $\chi\ne0$ for all 16 bases.
+The six-qubit reduced purity is unchanged by time reversal, since
+the operation is a collective rotation composed with complex
+conjugation in the Dicke basis. The purity separates the 16 pairs, while $\chi$ separates the two members of each
+pair. In the Dicke basis a time-reversed representative is given by
+$c'_{ra}=(-1)^r\overline{c_{25-r,a}}$. This proves the lower bound of
+32 without enumerating all rotation classes. The search records
+suggest further classes, with no global count established.
+
+[New exact bases](n25-witnesses.json) · [Disjoint invariant intervals and ranks](verification.json)
 
 ## A closed-form family at ten qubits
 
@@ -105,4 +143,4 @@ The exact equations define a compact real-algebraic set of projectors. For fixed
 
 ## Reproduction
 
-Run `python3 verify.py` from this directory with `python-flint`. The script first verifies the rational existence certificates and the linear relations giving all reduced equations. It then verifies the strict interval inequalities for the curves and the disjoint reduced purities for the two pairs. The two uniformly certified curves can be evaluated by iteration of the preconditioned Newton map.
+Run `python3 verify.py` from this directory with `python-flint`. The script first verifies the rational existence certificates and the linear relations giving all reduced equations. It then verifies the strict interval inequalities for the curves and the disjoint reduced purities, the local dimension and the nonzero time-reversal-odd invariant for the 25-qubit representatives. The two uniformly certified curves can be evaluated by iteration of the preconditioned Newton map.

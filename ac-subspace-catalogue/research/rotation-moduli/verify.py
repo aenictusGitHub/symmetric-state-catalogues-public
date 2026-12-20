@@ -161,6 +161,74 @@ def compare(first, second, h):
     return {'n':n,'t':t,'k':k,'h':h,'firstPurity':str(values[0]),'secondPurity':str(values[1])}
 
 
+def projector_chirality(record):
+    """Enclose the time-reversal-odd invariant i Tr([P_4,P_5] P_6)."""
+    n,t,k=(record[key] for key in ('n','t','k'))
+    entries,scale,x=box(record)
+    a=amplitudes(n,k,entries,x,scale)
+    for r in range(n+1):
+        for column in range(k):
+            a[r,column]*=arb(comb(n,r)).sqrt()
+    projector=a*a.conjugate().transpose()
+    j_plus=acb_mat(n+1,n+1)
+    for r in range(1,n+1):
+        j_plus[r-1,r]=arb(r*(n+1-r)).sqrt()
+    j_minus=j_plus.transpose()
+    components=[]
+    for rank in (4,5,6):
+        highest=acb_mat(n+1,n+1)
+        for r in range(n+1-rank):
+            value=acb(1)
+            for i in range(rank):
+                value*=j_plus[r+i,r+i+1]
+            highest[r,r+rank]=value
+        def hermitian_overlap(tensor):
+            return sum(tensor[r,s].conjugate()*projector[r,s]
+                       for r in range(n+1) for s in range(n+1))
+        squared_norm=sum(abs(highest[r,s])**2 for r in range(n+1) for s in range(n+1))
+        tensor=highest/squared_norm.sqrt()
+        component=acb_mat(n+1,n+1)
+        for order in range(rank,-1,-1):
+            summand=tensor*hermitian_overlap(tensor)
+            component+=summand+summand.conjugate().transpose() if order else summand
+            if order:
+                tensor=(j_minus*tensor-tensor*j_minus)/arb((rank+order)*(rank-order+1)).sqrt()
+        components.append(component)
+    X,Y,Z=components
+    product=(X*Y-Y*X)*Z
+    trace=sum(product[r,r] for r in range(n+1))
+    if not trace.real.contains(0):
+        raise ArithmeticError('Expected a purely imaginary trace')
+    return -trace.imag
+
+
+def verify_isolated_classes(baseline, second):
+    additional=json.loads((HERE/'n25-witnesses.json').read_text())
+    indices=[record['representativeIndex'] for record in additional]
+    if indices!=list(range(3,len(additional)+3)):
+        raise ArithmeticError('Unexpected class indices')
+    verified=[]
+    for index,record in enumerate([baseline,second,*additional],1):
+        if verify['check'](record)!=(25,3,3):
+            raise ArithmeticError('Expected a maximal third-order subspace on 25 qubits')
+        entries,scale,x=box(record)
+        invariant=purity(25,6,3,amplitudes(25,3,entries,x,scale))
+        if not all(invariant>other or invariant<other for other,_ in verified):
+            raise ArithmeticError('Two purity intervals overlap')
+        orbit=regular_quotient(record)
+        if orbit['localQuotientDimension']!=0:
+            raise ArithmeticError('The verified orbit is not isolated')
+        chirality=projector_chirality(record)
+        if not (chirality>0 or chirality<0):
+            raise ArithmeticError('Could not distinguish an orbit from its spin time reverse')
+        report={'index':index,'sixQubitPurity':str(invariant),'timeReversalOddInvariant':str(chirality),**orbit}
+        if 'numericalSeed' in record:
+            report.update(numericalSeed=record['numericalSeed'],numericalStart=record['numericalStart'])
+        verified.append((invariant,report))
+        print(f'N=25, t=3: isolated class {index}, reduced purity {invariant}')
+    return [report for _,report in verified]
+
+
 def records(file):
     return {(r['n'],r['t']):r for r in json.loads(file.read_text())}
 
@@ -189,7 +257,10 @@ def verify_all():
             report['firstLocalQuotient']=regular_quotient(first)
             report['secondLocalQuotient']=regular_quotient(second)
         pairs.append(report)
-    return {'analyticCurves':curves,'separatedPairs':pairs}
+    isolated=verify_isolated_classes(baseline[25,3],alternate[25,3])
+    return {'analyticCurves':curves,'separatedPairs':pairs,
+            'isolatedN25Representatives':isolated,
+            'isolatedN25ClassesLowerBound':2*len(isolated)}
 
 
 if __name__=='__main__':

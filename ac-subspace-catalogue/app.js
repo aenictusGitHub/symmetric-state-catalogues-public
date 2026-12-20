@@ -125,8 +125,12 @@
       html+=`<label class="witness-label" for="subspace-select">Representative subspace<select id="subspace-select">${candidates.map(s=>`<option value="${escape(s.id)}"${s.id===subspace.id?' selected':''}>${escape(s.label||s.id)} · k = ${s.dimension} · ${s.evidence==='exact'?'exact':'numerical'}</option>`).join('')}</select></label><div class="subspace-metadata"><span>Dimension ${subspace.dimension}</span><span>AC order ${subspace.t}</span><span>${subspace.evidence==='exact'?'Exact construction':'Numerical construction'}</span></div>`;
       if(subspace.notes)html+=`<p class="detail-note">${escape(subspace.notes)}</p>`;
       if(subspace.exactnessKind==='isolated-algebraic-root'){
+        const coefficientDescription=subspace.algebraicDefinition?.spinTimeReversal?
+          'The coefficients follow by spin time reversal of the certified algebraic basis. The decimals approximate those exact coefficients.':
+          'The named parameters are the unique real solution of a rational polynomial system inside a certified isolating box. The decimals approximate that root.';
+
         const proofUrl=subspace.references?.find(ref=>/\.(?:html|md)(?:#|$)/.test(ref.url))?.url||`research/algebraic-k3/index.html#n${subspace.n}`;
-        html+=`<div class="reported-dimension"><strong>Exact algebraic coefficients</strong><p>The named parameters are the unique real solution of a rational polynomial system inside a certified isolating box. Existence and all whole-subspace identities are proved exactly; the decimals are approximations of that root.</p><a href="${escape(proofUrl)}">Defining equations, parameter box and proof ↗</a></div>`;
+        html+=`<div class="reported-dimension"><strong>Exact algebraic coefficients</strong><p>${coefficientDescription}</p><a href="${escape(proofUrl)}">Defining equations, parameter box and proof ↗</a></div>`;
       }
       const verification=subspace.verification||{};
       html+=`<p class="subspace-evidence">${verification.exact===true?'The basis orthonormality and all cross-reduction identities are verified exactly.':subspace.evidence==='exact'?'This is an exact source construction; see the attached evidence.':'The basis and its cross reductions are checked numerically; the reported dimension is not a rigorous lower bound.'}</p>`;

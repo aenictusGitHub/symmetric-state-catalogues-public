@@ -31,9 +31,9 @@ The searches at orders two and five leave intervals $[5,6]$ and $[1,2]$.
 
 ## Maximal subspaces modulo rotations
 
-Exact bases give two isolated rotation classes at $N=25,t=3$ and
-continuous families at $N=26,t=3,4$. The reduced purity of the normalized
-projector separates the classes. [Families, proof and verifier](research/rotation-moduli/README.md)
+Exact bases give at least 32 isolated rotation classes at $N=25,t=3$ and
+continuous families at $N=26,t=3,4$. Reduced purity and a time-reversal-odd
+invariant distinguish the classes. [Families, proof and verifier](research/rotation-moduli/README.md)
 
 [Follow-up searches for the open cases at 21–24 and 26 qubits](research/n21-24-numerical/OPEN-CASES.md)
 
