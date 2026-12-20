@@ -3,12 +3,41 @@
 Requires Python 3, NumPy and SymPy. No source code from the builder is imported.
 """
 from pathlib import Path
-import json,hashlib,math,importlib.util,os
+import json,hashlib,math,importlib.util,os,runpy,shutil
+from fractions import Fraction
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit,unquote
 import numpy as np
 import sympy as s
 from sympy.physics.wigner import wigner_6j
 ROOT=Path(__file__).resolve().parents[1]
+
+def verify_companion_line(record, source):
+ """Verify the companion certificate and reconstruct the exported basis."""
+ n,t,k=(record[key] for key in ('n','t','dimension'))
+ assert k==1 and (source['n'],source['achievedOrder'])==(n,t), record['id']
+ basis=record['basis'][0]
+ definition=source['implicitAlgebraicDefinition']
+ assert basis['implicitAlgebraicDefinition']==definition
+ assert basis['coefficients']==source['coefficients']
+ companion=ROOT.parent/'anticoherent-state-catalogue'
+ certificate=(companion/definition['certificateUrl']).resolve()
+ assert certificate.is_relative_to(companion/'research')
+ verifier=certificate.with_name('verify_independently.py')
+ with TemporaryDirectory() as work:
+  folder=Path(work)
+  shutil.copyfile(certificate,folder/'certificate.json')
+  shutil.copyfile(verifier,folder/verifier.name)
+  checked=runpy.run_path(str(folder/verifier.name))
+  assert checked['report']['passed'] and (checked['n'],checked['t'])==(n,t)
+ center,scales=checked['x0'],checked['scales']
+ assert checked['active']==definition['activeVariables'] and checked['fixed']==definition['fixedVariables']
+ assert checked['radius']==Fraction(definition['radius'])
+ for r,(real,imag) in enumerate(basis['coefficients']):
+  factor=math.sqrt(math.comb(n,r))/scales[r]
+  assert abs(complex(real,imag)-factor*complex(center[r],center[n+1+r]))<3e-14
+ return (t+1)**2
+
 
 def verify_general_entry_bound(n,t):
  """Independent all-shift counting and exact equality tests; no bounds.py import."""
@@ -105,7 +134,6 @@ def numerical(rows,n,t):
 
 def main():
  raw=(ROOT/'data/catalogue.json').read_bytes();data=json.loads(raw)
- import runpy
  runpy.run_path(str(ROOT/'research/pi-codes/verify.py'),run_name='__main__')
  updates=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
  update_bases={row['id']:row for row in [*updates['records'](),*updates['n25_records'](),*updates['n26_records'](),*updates['rotation_records']()]}
@@ -232,6 +260,7 @@ def main():
   assert not set(records)&set(algebraic_geometry)
   algebraic_geometry.update(records);parity_geometry_reports[str(n)]=parity_report
  pure=json.loads((ROOT/'research/pure-catalogue.json').read_text());pure_entries={(e['n'],e['t']):e for e in pure['entries']}
+ companion_lines={'line-'+state['id']:state for state in pure['states'] if state.get('implicitAlgebraicDefinition')}
  paper=json.loads((ROOT/'research/paper/findings.json').read_text());paper_by_id={e['id']:e for e in paper['exactWitnesses']}
  proofids={p['id'] for p in data['proofs']};byid={r['id']:r for r in data['subspaces']};assert len(byid)==len(data['subspaces'])
  exact=[];numeric=[];scalar_count=0;max_exact_float_error=0;basis_count=0
@@ -256,8 +285,15 @@ def main():
    scalar_count+=count
    exact.append({'id':rec['id'],'n':n,'t':t,'dimension':k,'orthonormal':True,
                  'allOrderedCrossEntriesExactlyVerified':True,'scalarEntriesChecked':count})
+  elif rec['id'] in companion_lines:
+   assert rec['evidence']=='exact'
+   count=verify_companion_line(rec,companion_lines[rec['id']])
+   assert check['orthonormalityError']<1e-8 and check['maxCrossReductionFrobeniusError']<1e-8
+   scalar_count+=count
+   exact.append({'id':rec['id'],'n':n,'t':t,'dimension':k,'orthonormal':True,
+                 'allOrderedCrossEntriesExactlyVerified':True,'scalarEntriesChecked':count})
   elif rec['evidence']=='exact':
-   assert all(len(b.get('exactCoefficients',[]))==n+1 for b in rec['basis'])
+   assert all(len(b.get('exactCoefficients',[]))==n+1 for b in rec['basis']),rec['id']
    expressions=[b['exactCoefficients'] for b in rec['basis']]
    parameters={};center={}
    if rec['id'] in algebraic_cases:
