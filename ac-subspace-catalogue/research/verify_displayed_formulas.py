@@ -172,7 +172,7 @@ def main():
  raw=(ROOT/'data/catalogue.json').read_bytes();data=json.loads(raw);reports=[];total=0
  for rec in data['subspaces']:
   targets={'radical-n12-k2-t2','radical-n13-k2-t3','radical-n18-k2-t3','cyclic-radical-n7-k3-t1','mod3-time-reversal-n11-d2-t2','mod4-reflection-n16-d3-t2'}
-  if rec['id'] not in targets and not rec['id'].startswith('molien-'):continue
+  if rec['id'] not in targets and not rec['id'].startswith(('molien-','triangle-')):continue
   env,explicit=phases(rec.get('derivationLatex',''))
   phase_names=[name for name in env if not name.startswith('\\')]
   for name in phase_names:
@@ -187,7 +187,7 @@ def main():
     total+=1
    basis_reports.append({'id':basis['id'],'normalizationFactorOnLeft':str(scale),'displayedTerms':terms,'allDisplayedAndOmittedCoefficientsMatchExactly':True,'coefficientsChecked':len(exact)})
   reports.append({'id':rec['id'],'scalarDefinitionsParsedFromDisplay':{name:str(value) for name,value in env.items()},'unitPhasesVerified':phase_names,'everyPhaseUnitModulusVerified':True,'basis':basis_reports})
- assert len(reports)==6+sum(r['id'].startswith('molien-') for r in data['subspaces']),('Missing compact-formula records',len(reports))
+ assert len(reports)==6+sum(r['id'].startswith(('molien-','triangle-')) for r in data['subspaces']),('Missing compact-formula records',len(reports))
  for identifier in ['radical-n14-k3-t2','algebraic-n15-k3-t2','algebraic-n17-k3-t2']:
   rec=next(r for r in data['subspaces']if r['id']==identifier)
   report,count=verify_new_record(rec);reports.append(report);total+=count

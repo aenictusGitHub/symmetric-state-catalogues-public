@@ -5,11 +5,13 @@
   <meta name="theme-color" content="#f5f4ee"><meta name="description" content="Anticoherent subspaces of symmetric qubits: exact dimension bounds, explicit orthonormal bases, numerical records and reproducible evidence.">
   <title>Anticoherent subspaces · A research catalogue</title>
   <link rel="stylesheet" href="styles.css?v=62c73a5db14a"><link rel="stylesheet" href="majorana-viewer.css?v=611ee25c74b5"><link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="subspace-sphere-detail.css?v=f82a2333d552"><link rel="stylesheet" href="subspace-viewer.css?v=8e64010af590">
-  <script src="vendor/katex/katex.min.js" defer></script><script src="data/catalogue.js?v=4ddf361fb1e5" defer></script>
+  <link rel="stylesheet" href="dimension-plots.css?v=42153e620965">
+  <script src="analytical-bounds.js?v=89c1230ae277" defer></script><script src="dimension-plots.js?v=8e5ae11bb1eb" defer></script>
+  <script src="vendor/katex/katex.min.js" defer></script><script src="data/catalogue.js?v=5a8ca31fc4e6" defer></script>
   <script src="majorana-symmetry.js" defer></script><script src="symmetry-groups.js" defer></script><script src="point-groups.js" defer></script><script src="majorana-hull.js?v=487d893d323f" defer></script>
   <script defer src="majorana-latex.js?v=803b894287ce"></script>
   <script src="majorana-svg.js?v=2280954933a0" defer></script>
-  <script src="husimi-rendering.js?v=83d16bdf964a" defer></script><script src="subspace-sphere-layout.js?v=26840219db3f" defer></script><script src="subspace-render-geometry.js?v=13d95677b2a3" defer></script><script src="spin-wigner.js?v=b7c53701d070" defer></script><script src="subspace-sphere-detail.js?v=69ec24fc1507" defer></script><script src="operator-math.js?v=3e4df6fd3363" defer></script><script src="data/operator-exact-weights.js?v=fdb9153acefa" defer></script><script src="../sector-length-sets/data/export-fonts.js" defer></script><script src="subspace-svg-export.js?v=b2edc0ec581d" defer></script><script src="subspace-viewer.js?v=061bde174677" defer></script><script src="majorana-viewer.js?v=5caaa6730684" defer></script><script src="app.js?v=667673b4c8a5" defer></script>
+  <script src="husimi-rendering.js?v=83d16bdf964a" defer></script><script src="subspace-sphere-layout.js?v=26840219db3f" defer></script><script src="subspace-render-geometry.js?v=13d95677b2a3" defer></script><script src="spin-wigner.js?v=b7c53701d070" defer></script><script src="subspace-sphere-detail.js?v=69ec24fc1507" defer></script><script src="operator-math.js?v=3e4df6fd3363" defer></script><script src="data/operator-exact-weights.js?v=fdb9153acefa" defer></script><script src="../sector-length-sets/data/export-fonts.js" defer></script><script src="subspace-svg-export.js?v=b2edc0ec581d" defer></script><script src="subspace-viewer.js?v=061bde174677" defer></script><script src="majorana-viewer.js?v=5caaa6730684" defer></script><script src="app.js?v=592f62d6241a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to catalogue</a>
@@ -18,6 +20,35 @@
     <section class="intro" aria-labelledby="page-title"><div class="intro-copy"><p class="eyebrow">Symmetric qubits · Every vector in the span</p><h1 id="page-title">Anticoherent<br><em>subspaces</em></h1><p class="intro-description">How large can a subspace be if every pure state in it is anticoherent? Explore dimension bounds by qubit number and order, inspect explicit bases, and distinguish exact constructions from numerical evidence.</p></div><div class="intro-aside"><span class="section-number" aria-hidden="true">n × t → k</span><p>The largest dimension.<br>The evidence behind each bound.</p><a class="text-link" href="../anticoherent-state-catalogue/index.html">Pure-state catalogue <span aria-hidden="true">↗</span></a></div></section>
     <section id="catalogue" class="catalogue-section" aria-labelledby="catalogue-title">
       <div class="section-heading"><div><p class="eyebrow">01 / The catalogue</p><h2 id="catalogue-title">Largest AC-subspace dimension</h2></div><a class="download-link" href="data/catalogue.json" download>Download catalogue <span aria-hidden="true">↓</span></a></div>
+      <details id="dimension-plots" class="acp">
+        <summary><svg aria-hidden="true" width="21" height="19" viewBox="0 0 21 19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1v16h18M5 12l5-6 4 3 5-7"/><circle cx="10" cy="6" r="1.3"/><circle cx="14" cy="9" r="1.3"/></svg>Dimension graphs &amp; analytical bounds</summary>
+        <div class="acp-body">
+          <div class="acp-strip">
+            <div class="acp-tabs" role="group" aria-label="Graph axes">
+              <button type="button" data-mode="n" aria-pressed="true"><i>k</i> vs <i>n</i></button>
+              <button type="button" data-mode="t" aria-pressed="false"><i>k</i> vs <i>t</i></button>
+              <button type="button" data-mode="xyz" aria-pressed="false">3D view</button>
+            </div>
+            <label id="acp-fixed"><span>Order t</span> <select id="acp-value"></select></label>
+            <label id="acp-span"><input type="checkbox" id="acp-full">Through n = 100</label>
+            <div class="acp-orbit" hidden><label>Rotate <input type="range" min="-180" max="180" step="1" value="-26" id="acp-angle"></label><button type="button" id="acp-reset">Reset</button></div>
+            <button type="button" id="acp-save">Download SVG ↓</button>
+          </div>
+          <div class="acp-main">
+            <div class="acp-view">
+              <div id="acp-plot" role="group" aria-label="Anticoherent dimensions"></div>
+              <div class="acp-legend"><span><b>●</b> Exact maximum</span><span><b>↕</b> Rigorous interval</span><span><b>×</b> No AC state</span></div>
+              <div id="acp-readout" aria-live="polite"></div>
+              <p id="acp-context"></p>
+            </div>
+            <div class="acp-options">
+              <h3>Analytical bounds</h3>
+              <div id="acp-curves"></div>
+              <details id="acp-formulas"><summary>Formulas &amp; proofs</summary><div></div></details>
+            </div>
+          </div>
+        </div>
+      </details>
       <div class="toolbar"><label class="filter-label" for="n-filter">Qubits <select id="n-filter"><option value="all">All</option></select></label><label class="filter-label" for="status-filter">Evidence <select id="status-filter"><option value="all">All cells</option><option value="proven">Exact maximum</option><option value="range">Bounds only</option><option value="impossible">No AC state</option><option value="conjectures">Paper conjectures</option><option value="conjectures-open">Unresolved paper conjectures</option><option value="numerical">With numerical example</option></select></label><p id="result-count" class="result-count" aria-live="polite">Loading source records…</p></div>
       <div class="catalogue-layout"><div class="matrix-panel"><div class="matrix-heading"><span>Qubit number <i>n</i> / Anticoherence order <i>t</i></span><span class="matrix-instruction">Cells show dimension k</span></div><div id="subspace-table" class="table-scroll" role="region" aria-label="Anticoherent subspace dimension table" tabindex="0"><div class="empty-state"><h3>Loading the catalogue</h3><p>Dimension bounds and explicit bases will appear here.</p></div></div><div class="legend" aria-label="Evidence legend"><span><i class="legend-dot exists" aria-hidden="true"></i>Exact maximum</span><span><i class="legend-dot unknown" aria-hidden="true"></i>Rigorous interval</span><span><i class="legend-dot impossible" aria-hidden="true"></i>No AC state</span><span><i class="legend-dot numerical" aria-hidden="true"></i>Num. = numerical example</span></div><p class="coverage-note">A value of 0 excludes every nonzero AC subspace. A rigorous interval records proved lower and upper bounds. For unresolved cells, “Num.” shows a numerically achieved dimension. This badge is omitted once the optimum is proved. Select a cell for its constructions, bounds and evidence.</p><p class="coverage-note"><strong>First order is settled for every size:</strong> <span data-tex="k_{\max}(N,1)=\lfloor N/3\rfloor+1"></span> for <span data-tex="N\ge4"></span>. <a href="research/t1-optimality/index.html">Read the general proof ↗</a></p><p class="coverage-note"><a href="research/t1-barycenter-survey/index.html">Majorana barycenter survey: N = 2–20 ↗</a> · Candidate extrema inside selected maximal first-order AC subspaces, with explicit states and spheres.</p><p id="coverage-note" class="coverage-note"></p></div><aside id="result-detail" class="detail-panel" aria-label="Selected subspace result" aria-live="polite"><p class="eyebrow">Selected pair</p><p>Select a cell for its dimension bounds and representatives.</p></aside></div>
     </section>

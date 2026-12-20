@@ -39,10 +39,11 @@ def witness_records(certificate):
     all_records = json.loads((HERE.parents[1] / certificate).read_text())
     for item in all_records:
         n, t, k = verifier['check'](item)
-        entries, _, scale = verifier['witness_amplitudes'](item)
+        entries, positions, scale = verifier['witness_amplitudes'](item)
+        center = verifier['expanded_center'](item, positions, scale)
         rows = [[[0.0,0.0] for _ in range(n+1)] for _ in range(k)]
         for (r,a,part),(i,sign) in entries.items():
-            value = sign*item['center'][i]/item['denominator']
+            value = sign*center[i]/item['denominator']
             rows[a][r][part] = value*sqrt(comb(n,r))/scale[r]
         key = f'n{n}-k{k}-t{t}'
         params={'n':n,'t':t,'k':k}
@@ -59,6 +60,7 @@ def witness_records(certificate):
 
 def records():
     yield from witness_records(PATH+'witnesses.json')
+    yield from witness_records(PATH+'high-order.json')
 
 
 def n25_records():
@@ -117,7 +119,7 @@ def rotation_proof_record(math):
 def open_search_proof_record():
     return {'id':OPEN_SEARCH_PROOF,'title':'Follow-up searches at 21–24 and 26 qubits',
             'summary':'The numerical searches tested every open upper endpoint at the selected orders.',
-            'bodyHtml':'<p>The numerical survey lists the tested dimensions and the smallest cross-reduction errors. The rigorous intervals are unchanged.</p>',
+            'bodyHtml':'<p>The numerical survey lists the tested dimensions and the smallest cross-reduction errors. The later four-copy certificates settle (21,4) and (26,5).</p>',
             'references':[{'label':'Search methods, residuals and rigorous intervals','url':OPEN_SEARCH_PATH+'OPEN-CASES.md'},
                           {'label':'Trial bases and counts','url':OPEN_SEARCH_PATH+'open-cases.json'}]}
 
@@ -127,12 +129,12 @@ def n26_proof_record(math):
     return {
         'id': N26_PROOF,
         'title': 'Twenty-six qubits at orders two through five',
-        'summary': 'Certified bases give exact maxima at orders three and four. The numerical searches at orders two and five leave a gap of one dimension.',
+        'summary': 'Certified bases give exact maxima at orders three and four. The four-copy proof settles order five. Order two remains open.',
         'formulaLatex': r'K(26,3)=3,\qquad K(26,4)=2',
-        'bodyHtml': '<p>The certified roots of 144 and 100 quadratic equations define the two orthonormal Dicke bases. The rational verifier checks every ordered cross reduction and the contraction inequalities. The auxiliary-spin bound '+math(r'6k\le 22')+' gives the order-three maximum. At order four the spin-tensor bound gives '+math(r'9k\le 27')+' and the channel eigenvalues exclude equality. Its quadratic discriminant is '+math(r'12\,702\,400')+', which lies strictly between consecutive squares.</p><p>The largest dimensions with witnesses at orders two and five are five and one, respectively. Their rigorous upper bounds are six and two.</p>',
+        'bodyHtml': '<p>The certified roots of 144 and 100 quadratic equations define the two orthonormal Dicke bases. The rational verifier checks every ordered cross reduction and the contraction inequalities. The auxiliary-spin bound '+math(r'6k\le 22')+' gives the order-three maximum. At order four the spin-tensor bound gives '+math(r'9k\le 27')+' and the channel eigenvalues exclude equality. Its quadratic discriminant is '+math(r'12\,702\,400')+', which lies strictly between consecutive squares.</p><p>At order two the rigorous interval is [5,6]. At order five an exact line attains the upper bound from the four-copy exclusion.</p>',
         'references': [
             {'label':'Numerical survey, proofs and exact certificates','url':N26_PATH+'README.md'},
-            {'label':'Follow-up at the two open dimensions','url':N26_PATH+'follow-up.json'},
+            {'label':'Earlier follow-up searches','url':N26_PATH+'follow-up.json'},
             {'label':'Rational algebraic bases','url':N26_PATH+'witnesses.json'},
             {'label':'Order-three upper bound','url':'research/t3-spin5half-inertia/index.html'},
             {'label':'Order-four tensor-packing equality obstruction','url':'research/general-bounds/index.html#equality'},

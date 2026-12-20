@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "catalogueSha256": "d839af3a7f83f7b37e989bc328aed71a76cb8d92952694791d621b10a2c06fce",
+  "catalogueSha256": "7be3670b6dc3e87dbf8537fd406fe4d14709b70680998d67a140de6ce5258e7d",
   "method": "Strict independent parsing of actual displayed LaTeX, including scalar and phase definitions, Greek variables, complex conjugation, grouped ket sums, fractions and left-hand normalization factors; exact coefficient-wise comparison with saved exactCoefficients. Builder functions are not imported.",
-  "subspacesChecked": 14,
-  "basisFormulasChecked": 36,
-  "complexCoefficientsChecked": 763,
+  "subspacesChecked": 20,
+  "basisFormulasChecked": 58,
+  "complexCoefficientsChecked": 1586,
   "subspaces": [
     {
       "id": "radical-n12-k2-t2",
@@ -253,6 +253,50 @@
       ]
     },
     {
+      "id": "molien-octahedral-n32-d2-t3",
+      "scalarDefinitionsParsedFromDisplay": {},
+      "unitPhasesVerified": [],
+      "everyPhaseUnitModulusVerified": true,
+      "basis": [
+        {
+          "id": "molien-octahedral-n32-d2-t3-basis-1",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 7,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 33
+        },
+        {
+          "id": "molien-octahedral-n32-d2-t3-basis-2",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 9,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 33
+        }
+      ]
+    },
+    {
+      "id": "molien-octahedral-n40-d2-t3",
+      "scalarDefinitionsParsedFromDisplay": {},
+      "unitPhasesVerified": [],
+      "everyPhaseUnitModulusVerified": true,
+      "basis": [
+        {
+          "id": "molien-octahedral-n40-d2-t3-basis-1",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 9,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 41
+        },
+        {
+          "id": "molien-octahedral-n40-d2-t3-basis-2",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 11,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 41
+        }
+      ]
+    },
+    {
       "id": "molien-octahedral-n42-d2-t3",
       "scalarDefinitionsParsedFromDisplay": {},
       "unitPhasesVerified": [],
@@ -307,6 +351,164 @@
           "displayedTerms": 10,
           "allDisplayedAndOmittedCoefficientsMatchExactly": true,
           "coefficientsChecked": 43
+        }
+      ]
+    },
+    {
+      "id": "triangle-n31-k4-t2",
+      "scalarDefinitionsParsedFromDisplay": {},
+      "unitPhasesVerified": [],
+      "everyPhaseUnitModulusVerified": true,
+      "basis": [
+        {
+          "id": "triangle-n31-k4-t2-basis-1",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 32
+        },
+        {
+          "id": "triangle-n31-k4-t2-basis-2",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 32
+        },
+        {
+          "id": "triangle-n31-k4-t2-basis-3",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 32
+        },
+        {
+          "id": "triangle-n31-k4-t2-basis-4",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 32
+        }
+      ]
+    },
+    {
+      "id": "triangle-n32-k4-t2",
+      "scalarDefinitionsParsedFromDisplay": {},
+      "unitPhasesVerified": [],
+      "everyPhaseUnitModulusVerified": true,
+      "basis": [
+        {
+          "id": "triangle-n32-k4-t2-basis-1",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 33
+        },
+        {
+          "id": "triangle-n32-k4-t2-basis-2",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 33
+        },
+        {
+          "id": "triangle-n32-k4-t2-basis-3",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 33
+        },
+        {
+          "id": "triangle-n32-k4-t2-basis-4",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 33
+        }
+      ]
+    },
+    {
+      "id": "triangle-n40-k5-t2",
+      "scalarDefinitionsParsedFromDisplay": {},
+      "unitPhasesVerified": [],
+      "everyPhaseUnitModulusVerified": true,
+      "basis": [
+        {
+          "id": "triangle-n40-k5-t2-basis-1",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 41
+        },
+        {
+          "id": "triangle-n40-k5-t2-basis-2",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 41
+        },
+        {
+          "id": "triangle-n40-k5-t2-basis-3",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 41
+        },
+        {
+          "id": "triangle-n40-k5-t2-basis-4",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 41
+        },
+        {
+          "id": "triangle-n40-k5-t2-basis-5",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 41
+        }
+      ]
+    },
+    {
+      "id": "triangle-n41-k5-t2",
+      "scalarDefinitionsParsedFromDisplay": {},
+      "unitPhasesVerified": [],
+      "everyPhaseUnitModulusVerified": true,
+      "basis": [
+        {
+          "id": "triangle-n41-k5-t2-basis-1",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 42
+        },
+        {
+          "id": "triangle-n41-k5-t2-basis-2",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 42
+        },
+        {
+          "id": "triangle-n41-k5-t2-basis-3",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 42
+        },
+        {
+          "id": "triangle-n41-k5-t2-basis-4",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 42
+        },
+        {
+          "id": "triangle-n41-k5-t2-basis-5",
+          "normalizationFactorOnLeft": "1",
+          "displayedTerms": 3,
+          "allDisplayedAndOmittedCoefficientsMatchExactly": true,
+          "coefficientsChecked": 42
         }
       ]
     },

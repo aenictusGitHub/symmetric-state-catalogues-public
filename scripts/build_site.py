@@ -18,8 +18,14 @@ DEST.mkdir()
 files = [ROOT / name for name in ("index.html", "styles.css", ".nojekyll")]
 for name in CATALOGUES:
     files.extend(f for f in (ROOT / name).rglob("*") if f.is_file() and not any(x in f.parts for x in ("__pycache__", "node_modules", ".git")) and f.name != ".DS_Store")
-# The analytical atlas mesh is a runtime script; keep it on Pages.
+# These downloads also have links generated at runtime, outside rewrite_link.
+ac_downloads = {ROOT / name / "data/catalogue.json" for name in ("anticoherent-state-catalogue", "ac-subspace-catalogue")}
+ac_downloads.update({
+    ROOT / "anticoherent-state-catalogue/research/n21-n22/n21-t5/certificate-bundle.zip",
+    ROOT / "anticoherent-state-catalogue/research/n23-n25/n25-t6/source-identity.json",
+})
 large = {f.resolve() for f in files if f.stat().st_size > LIMIT
+         and f not in ac_downloads
          and not (f.is_relative_to(ROOT / "sector-length-sets") and f.suffix in {".js", ".css"})}
 
 def rewrite_link(match, source):

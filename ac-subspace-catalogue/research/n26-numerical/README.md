@@ -5,9 +5,9 @@
 | 2 | 5 | 6 | Open |
 | 3 | 3 | 3 | Exact maximum |
 | 4 | 2 | 2 | Exact maximum |
-| 5 | 1 | 2 | Open |
+| 5 | 1 | 1 | Exact maximum |
 
-The two open rows already had exact witnesses at their recorded lower bounds.
+A [four-copy certificate](../four-copy-packing/README.md) rules out a plane at order five. Only the order-two row remains open.
 The one-dimensional order-five example is furnished by the exact order-six
 state in the catalogue. At orders three and four, the search found bases
 with maximum cross-reduction errors of $6.62\times10^{-13}$ and
@@ -36,7 +36,7 @@ Each maximum is taken over all ordered basis pairs for the
 orthonormalized numerical basis, including the diagonal reductions.
 The unsuccessful searches at orders two and five provide no exclusion.
 
-## Follow-up numerical optima at the open orders
+## Follow-up searches at orders two and five
 
 | AC order | Highest dimension attained | Next dimension tested | Smallest maximum residual at that dimension |
 | ---: | ---: | ---: | ---: |
@@ -53,9 +53,9 @@ all ordered reductions of the saved orthonormal bases. An
 80-digit independent Dicke contraction reproduced the best residuals
 and checked the bases at the already attained dimensions.
 
-The two upper endpoints remain above the numerical acceptance threshold
-of $10^{-10}$. The results support dimensions 5 and 1 numerically. The
-rigorous intervals remain $[5,6]$ and $[1,2]$, respectively.
+Both residuals exceed the numerical acceptance threshold of $10^{-10}$.
+Order two still has rigorous interval $[5,6]$. The subsequent four-copy
+proof establishes $K(26,5)=1$ independently of these searches.
 [Counts, best trial bases and checked residuals](follow-up.json)
 
 ## Exact certificates and optimality

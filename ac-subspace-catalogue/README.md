@@ -2,7 +2,7 @@
 
 A static, offline catalogue of the largest dimension of a pure anticoherent subspace in the symmetric n-qubit Hilbert space. Open `index.html`; no build or network connection is required. KaTeX, source records and the Majorana viewer are bundled locally.
 
-The grid covers n = 1–26 and selected larger cases up to n = 100, with orders t = 1–12. It is indexed by qubit number n and anticoherence order t. A single value is a proved maximum; an interval gives rigorous lower and upper bounds. Numerical dimensions are shown separately and never silently promoted to rigorous lower bounds. Unresolved grid cells show `Conj. k` and `Num. k` badges when available. If their values agree, only `Conj. k` is shown; proved maxima and proved exclusions omit both badges. The detail panel retains the paper’s Figure 2 values and numerical reports, with confirmed, attained-but-open, or unresolved status. All 33 applicable paper entries, including zero dimensions, remain included. Filters select qubit number, evidence, paper conjectures or cells with numerical reports.
+The grid covers n = 1–26 and selected larger cases up to n = 100, with orders t = 1–13. It is indexed by qubit number n and anticoherence order t. A single value is a proved maximum; an interval gives rigorous lower and upper bounds. Numerical dimensions are shown separately and never silently promoted to rigorous lower bounds. Unresolved grid cells show `Conj. k` and `Num. k` badges when available. If their values agree, only `Conj. k` is shown; proved maxima and proved exclusions omit both badges. The detail panel retains the paper’s Figure 2 values and numerical reports, with confirmed, attained-but-open, or unresolved status. All 33 applicable paper entries, including zero dimensions, remain included. Filters select qubit number, evidence, paper conjectures or cells with numerical reports.
 
 Select a cell to inspect a representative subspace, its exact orthonormal Dicke basis or numerical basis, the orthogonality and cross-reduction checks, exact reconstruction weights and phases when supplied, and the supporting proof/source records. Floating-point checks of decimal components are labelled separately from exact certificates. Numerical source vectors are normalized individually and are only approximately orthogonal to the reported accuracy. Every vector in an AC subspace must be anticoherent: checking the individual basis vectors alone is insufficient. The complete condition is `R_t(|u_a><u_b|) = δ_ab I/(t+1)`.
 
@@ -11,6 +11,66 @@ Each attached basis vector can be viewed on an interactive Majorana sphere with 
 `data/catalogue.json` is the downloadable dataset; `data/catalogue.js` contains the same records for direct local-file use. The selected-record download includes its representative basis and proof records. Links such as `#n=7&t=2&subspace=...` preserve the selected parameter pair and representative.
 
 Scientific provenance and reproducible calculations are linked from the catalogue's sources, proof records and accompanying research files. The site is ready for static hosting, including GitHub Pages.
+
+## Dimension plots
+
+Open **Dimension graphs & analytical bounds** above the matrix. Choose a fixed order or a fixed qubit number, or rotate the 3D view. Select a marker to open its proof or record. Arrow keys move between records and Enter opens the selection. **Download SVG** exports the current view with a legend.
+
+Filled dots show exact positive maxima, bars show rigorous intervals, and crosses mark proved exclusions. Gaps have no catalogue record. The curves are evaluated at integer arguments. The **Best general upper bound** is the minimum over 14 upper bounds, including unchecked ones. The first- and second-order constructions and seven Molien families give lower bounds. The table can contain sharper bounds from individual certificates. The 3D view samples the analytical bounds only at catalogued pairs.
+
+The [extra constructions](research/constructive_bounds.py) improve six lower bounds. A single phase triangle gives $K(31,2), K(32,2)\ge4$ and $K(40,2), K(41,2)\ge5$. Octahedral invariants give $K(32,3),K(40,3)\ge2$. All six intervals remain open.
+
+Run `node scripts/test_analytical_bounds.js` to check the bounds. With Playwright and Chromium installed, run `node scripts/test_dimension_plots.cjs` to check the offline controls and the exported SVG.
+
+## Extended bounds and exact lines
+
+Compared with the catalogue after the $N=21,t=4$ proof, **85 additional
+pairs have $K(N,t)=1$**. Four were open cells, $(26,5)$, $(32,7)$,
+$(35,6)$ and $(40,8)$. The other 81 extend the selection of pairs.
+In this table a range includes both endpoints.
+
+| Order $t$ | New plane exclusions, by $N$ | Exact lines meeting the general bound, by $N$ |
+|---|---|---|
+| 5 | 26–28 | |
+| 6 | 33–37 | 28, 30 |
+| 7 | 43–46 | 30, 32, 34, 36–39 |
+| 8 | 52–55 | 36, 40, 44–48 |
+| 9 | 65–67 | 48, 50, 52, 54–59 |
+| 10 | 75, 76 | 60, 62, 64–70 |
+| 11 | 90–93 | 70, 72, 74–83 |
+| 12 | | 84, 86, 88–96 |
+| 13 | | 96, 98, 100 |
+
+The first result column uses 25 additional plane exclusions. We extend
+the spin-weight approach of [van Meer et al., Appendix B.3, Eq. (77)](https://arxiv.org/pdf/2612.19024v1#page=24)
+by retaining the following extra information.
+
+* [Packing complements](research/packing-complements/README.md) give six
+  linear separations in rational arithmetic. Two also use transfers between
+  different output spins.
+* [Three copies of the projector](research/three-copy/README.md) give six
+  exclusions using two partial-transpose inequalities, with 693 spin
+  blocks certified by interval arithmetic.
+* [Four copies](research/four-copy-packing/README.md) give 13 exclusions
+  using a decomposable bivector and the Young component of shape $(2,2)$.
+  The verifier checks 1,001 spin blocks.
+
+The second result column uses the [general spin-tensor bound](research/general-bounds/index.html)
+alone for the upper bound. In both columns, dimension one is attained
+by a certified state. The [witness records](research/macwilliams-maxima/README.md)
+include 55 additional algebraic lines seeded by the Liège library.
+A state of order $s$ spans a line at every $t\le s$. A proof of
+$K(N,t)=1$ does not determine the maximum order of an individual state.
+
+Separate [pure-state exclusions](../anticoherent-state-catalogue/research/three-copy-pure/README.md)
+give $K(31,8)=K(32,8)=K(36,9)=0$. Thus $t_{\max}(32)=7$ and
+$t_{\max}(36)=8$, while $6\le t_{\max}(31)\le7$.
+
+The respective proof directories contain all coefficients and independent
+instructions for reproducing the certificates. The catalogue build checks
+the rational separations, the exact lines, and the hashes, dimensions and
+strict margins of the saved interval reports. Run the linked three- and
+four-copy verifiers to reconstruct all interval matrices from the coefficients.
 
 ## Exact dimension maxima from packing and MacWilliams bounds
 
@@ -26,7 +86,7 @@ exact bases attaining the existing upper bounds.
 [Proof, bases and search results](research/n25-t3-t4/README.md)
 
 At $N=26$, rational certificates give $K(26,3)=3$ and $K(26,4)=2$.
-The searches at orders two and five leave intervals $[5,6]$ and $[1,2]$.
+A four-copy certificate gives $K(26,5)=1$. Order two remains in $[5,6]$.
 [Proof, bases and numerical survey](research/n26-numerical/README.md)
 
 At $N=21$, a four-copy positive certificate excludes every AC4 plane.

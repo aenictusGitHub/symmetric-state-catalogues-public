@@ -18,6 +18,13 @@
   const symmetrySummary = (state,compact=false) => window.MajoranaViewer?.groupSummary?.(constellation(state),compact)||'';
   const symmetryLabel = state => {const label=window.MajoranaViewer?.groupLabel?.(constellation(state));return label?` · ${label}`:'';};
   const entries = new Map(data.entries.map(e => [`${e.n}:${e.t}`,e]));
+  const evidence = new Set(data.entries.map(entry=>entry.status));
+  for (const key of Object.keys(labels)) {
+    if (!evidence.has(key)) {
+      $('status-filter').querySelector(`option[value="${key}"]`)?.remove();
+      document.querySelector(`.legend-dot.${key}`)?.parentElement.remove();
+    }
+  }
   const proofs = new Map((data.proofs || []).map(p => [p.id,p]));
   const designComparison = data.sphericalDesignComparison;
   const designRows = new Map((designComparison?.rows || []).map(row => [row.n,row]));
@@ -212,6 +219,11 @@
         const next=witness.verification.nextOrderWitness;
         content+=`<details class="coefficient-details"><summary>Why the AC order is exactly ${witness.achievedOrder}</summary><p>The next reduction has a nonzero deviation from the symmetric maximally mixed state:</p>${math(`\\left(\\rho_{${next.order}}-\\frac{I_{${next.order+1}}}{${next.order+1}}\\right)_{${next.row},${next.column}}=${next.differenceLatex}\\ne0`,true)}<p class="micro-copy">Matrix indices count Dicke excitations from zero.</p></details>`;
       }
+      if(!numeric && witness.verification?.nextOrderInterval) {
+        const next=witness.verification.nextOrderInterval;
+        const component=next.part==='real'?'Re':'Im';
+        content+=`<details class="coefficient-details"><summary>Why the AC order is exactly ${witness.achievedOrder}</summary><p>The isolating box gives a strict bound on the next reduction for this state.</p>${math(`\\left|\\operatorname{${component}}\\left(\\rho_{${next.order}}-\\frac{I_{${next.order+1}}}{${next.order+1}}\\right)_{${next.row},${next.column}}\\right|>10^{-10}`,true)}<p class="micro-copy">Matrix indices count Dicke excitations from zero.</p></details>`;
+      }
       if(witness.provenance)content+=`<p class="provenance">${escape(witness.provenance)}</p>`;
       content+=coefficients(witness);
       if(witness.notes)content+=`<details class="coefficient-details"><summary>Construction notes</summary><p class="detail-note">${escape(witness.notes)}</p></details>`;
@@ -249,7 +261,12 @@
   }
   function renderConstructions() {
     const best=new Map();
-    [...states.values()].forEach(st=>{if((st.n>=11 || st.achievedOrder>=4) && (!best.has(st.n)||st.achievedOrder>best.get(st.n).achievedOrder))best.set(st.n,st);});
+    for (const st of states.values()) {
+      if (st.n<11 && st.achievedOrder<4) continue;
+      const previous=best.get(st.n);
+      if (!previous || st.achievedOrder>previous.achievedOrder ||
+          (st.achievedOrder===previous.achievedOrder && isNumerical(previous) && !isNumerical(st))) best.set(st.n,st);
+    }
     $('construction-list').innerHTML=[...best.values()].sort((a,b)=>a.n-b.n).map(st=>`<article class="construction-card"><p class="eyebrow">N = ${st.n} / ${isNumerical(st)?'numerical order':'order'} ${st.achievedOrder}</p><h3>${escape(st.label||st.stateName)}</h3>${symmetrySummary(st)}${maximumOrderTag(st)}<p>${escape(st.provenance||(isNumerical(st)?'Numerical library representative with checked reduced-state residuals.':'Exact representative with verified symmetric reductions.'))}</p><button type="button" class="text-link" data-state-link="${escape(st.id)}">Inspect the state <span aria-hidden="true">↗</span></button></article>`).join('')||'<p class="muted">Source-linked constructions will appear here.</p>';
     $('general-constructions').innerHTML=(data.constructions||[]).map(c=>`<article class="general-construction"><h3>${escape(c.title)}</h3><p>${escape(c.text||'')}</p>${c.formulaLatex?`<div class="construction-formula">${math(c.formulaLatex,true)}</div>`:''}${c.references?.length?`<ul class="detail-sources">${referenceLinks(c.references)}</ul>`:''}</article>`).join('');
   }

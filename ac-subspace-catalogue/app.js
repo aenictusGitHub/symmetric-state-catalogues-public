@@ -94,7 +94,7 @@
   }
   function majoranaRecord(vector,subspace,index){return {id:vector.id||`${subspace.id}-basis-${index+1}`,n:vector.n||subspace.n,label:`Basis vector ${index+1} · ${vector.label||subspace.label||subspace.id}`,points:vector.points||vector.majoranaPoints||[],evidence:`Majorana representation of this basis vector only; it does not describe the entire subspace. ${vector.evidence||'Coordinates are a numerical rendering of the saved Dicke components.'}`};}
   // Resize coefficient parentheses without changing Dicke indices or existing sized delimiters.
-  function stateFormula(tex){return String(tex).replace(/(^|[=+\-])\(([\s\S]*?)\)(?=\|D_)/g,'$1\\left($2\\right)');}
+  function stateFormula(tex){return String(tex).replace(/\+\-/g,'-').replace(/(^|[=+\-])\(([\s\S]*?)\)(?=\|D_)/g,'$1\\left($2\\right)');}
   function basisVector(vector,subspace,index){
     const record=majoranaRecord(vector,subspace,index),hasPoints=record.points.length>0;
     const group=hasPoints?window.MajoranaViewer?.groupSummary?.(record,true)||'':'';
@@ -109,6 +109,7 @@
   function renderDetail(){
     window.MajoranaViewer?.close();window.SubspaceViewer?.close();const entry=getEntry();
     if(!entry||!matches(entry)){$('result-detail').innerHTML='<p class="eyebrow">Selected pair</p><p>No cells match the current filters.</p>';return;}
+    charts?.sync(entry);
     const status=stateStatus(entry),candidates=(entry.subspaceIds||[]).map(id=>subspaces.get(id)).filter(s=>s&&s.n===entry.n&&s.t>=entry.t),subspace=candidates.find(s=>s.id===selected.subspaceId)||candidates[0];selected.subspaceId=subspace?.id||null;
     let html=`<div class="detail-heading"><p class="eyebrow">Selected pair</p><span class="badge ${status}">${labels[status]}</span></div><h3>${entry.n} ${entry.n===1?'qubit':'qubits'} <span class="detail-separator">/</span> order ${entry.t}</h3><div class="dimension-metric">${math(rangeLatex(entry),true)}</div><p class="dimension-description">${status==='impossible'?'No nonzero subspace satisfies this AC order.':status==='proven'?'The lower and upper dimension bounds coincide.':entry.lower>0?'An exact construction or theorem supplies the lower bound; a general exclusion supplies the upper bound.':'No positive rigorous lower bound is recorded; the upper bound limits every possible AC subspace.'}</p>`;
     html+=conjectureCard(entry);
@@ -164,6 +165,10 @@
     $('coverage-note').textContent=typeof data.scope==='string'?data.scope:'';
   }
   function revealProof(){if(location.hash.startsWith('#proof-')){const target=document.getElementById(location.hash.slice(1));if(target?.tagName==='DETAILS')target.open=true;}}
+  const charts=window.DimensionPlots?.init(data,(entry,focus)=>{
+    if(entry!==getEntry() || !matches(entry))select(entry.n,entry.t);
+    if(focus)$('result-detail').scrollIntoView({block:'start'});
+  });
   $('n-filter').innerHTML='<option value="all">All</option>'+numbers.map(n=>`<option value="${n}">${n}</option>`).join('');
   $('n-filter').addEventListener('change',event=>{nFilter=event.target.value;ensureSelection();renderMatrix();renderDetail();updateHash();});
   $('status-filter').addEventListener('change',event=>{filter=event.target.value;ensureSelection();renderMatrix();renderDetail();updateHash();});

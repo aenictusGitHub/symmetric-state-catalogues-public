@@ -33,6 +33,15 @@ function session(name,withCoordinates=true){
    const comparison=env.data.sphericalDesignComparison;
    assert(comparison.rows.length===100,'spherical-design comparison covers all100 point counts');
    assert(JSON.stringify(comparison.mismatchNumbers)==='[29,87,94]','only three recorded-order differences');
+   for (const [n,t] of [[32,7],[36,8]]) {
+    const row=comparison.rows.find(r=>r.n===n);
+    assert(row.acRigorousLower===t && row.acRigorousUpper===t && row.acMaximumStatus==='proven','exact pure order at N='+n);
+    env.api.select(n,t);
+    const detail=env.elements.get('result-detail').innerHTML;
+    assert(detail.includes('Proved maximum AC order') && detail.includes('three-copy-pure/n'+n+'-t'+(t+1)+'.json'),'pure maximum links the relevant certificate');
+   }
+   const partial=comparison.rows.find(r=>r.n===31);
+   assert(partial.acRigorousLower===6 && partial.acRigorousUpper===7 && partial.acMaximumStatus==='conjectured','N=31 remains open at order seven');
    const matrix=env.elements.get('state-table').innerHTML;
    const badges=[...matrix.matchAll(/<button[^>]*data-n="(\d+)" data-t="(\d+)"[^>]*>([\s\S]*?)<\/button>/g)].filter(m=>m[3].includes('design-gap-badge'));
    assert(JSON.stringify(badges.map(m=>`${m[1]}:${m[2]}`))==='["29:5","87:11","94:12"]','comparison badges occur only on differing row maxima');
@@ -51,7 +60,7 @@ function session(name,withCoordinates=true){
    assert(body.includes('true maxima are not proved to differ'),'comparison does not claim unequal true maxima');
    assert(body.includes('https://neilsloane.com/sphdesigns/index.html'),'comparison links primary benchmark');
    assert(body.includes('Exact state; maximum 11–15'),'N=87 has exact order-eleven attainment and open maximality');
-   assert(body.includes('Numerical record; rigorous bounds 9–16'),'N=94 retains numerical evidence with separate rigorous bounds');
+   assert(body.includes('Exact state; maximum 12–16'),'N=94 has exact order-twelve attainment and open maximality');
    for(const row of comparison.rows.filter(row=>!row.ordersMatch)){
     assert(body.includes(`href="#n=${row.n}&amp;t=${row.acOrder}"`),'comparison links row maximum');
     env.changeHash(`#n=${row.n}&t=${row.acOrder}`);
@@ -79,6 +88,9 @@ function session(name,withCoordinates=true){
       if(maximum){
        assert(detail.includes(`${maximum.status==='proven'?'Proved':'Conjectured'} maximum AC order: <strong>${maximum.order}</strong>`),'maximum order status shown '+id);
       }else assert(!detail.includes('<p class="maximum-order-tag'),'no maximum badge on lower/superseded state '+id);
+      if(st.verification?.nextOrderInterval){
+       assert(detail.includes('Why the AC order is exactly') && detail.includes('isolating box gives a strict bound'),'strict algebraic order visible '+id);
+      }
       if(st.status==='numerical'){
        assert(detail.includes('Numerical') && detail.includes('residual'),'numerical evidence visible '+id);
        assert(!detail.includes('Exact reduced-state verification'),'numerical witness never labelled exact '+id);

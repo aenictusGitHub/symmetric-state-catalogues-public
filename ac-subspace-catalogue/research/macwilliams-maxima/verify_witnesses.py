@@ -40,6 +40,25 @@ def witness_amplitudes(record):
     n, k = record['n'], record['k']
     parity = record.get('parity')
     time_reversal = record.get('timeReversal', False)
+    if 'stride' in record:
+        stride, residue = record['stride'], record['residue']
+        reflection = record.get('reflection', 0)
+        if k != 1 or stride < 1 or not 0 <= residue < stride or reflection not in (-1, 0, 1):
+            raise ValueError('Invalid cyclic or dihedral line')
+        if reflection and (n - 2*residue) % stride:
+            raise ValueError('The support must be closed under reflection')
+        entries, positions = {}, []
+        scale = [isqrt(comb(n, r)) for r in range(n+1)]
+        for r in range(residue, n+1, stride):
+            if reflection and (2*r > n or (2*r == n and reflection < 0)):
+                continue
+            for part in range(2):
+                i = len(positions)
+                positions.append((r, 0, part))
+                entries[r, 0, part] = (i, 1)
+                if reflection and 2*r < n:
+                    entries[n-r, 0, part] = (i, reflection)
+        return entries, positions, scale
     if not record.get('kramersPair', False):
         return amplitudes(n, k, parity, time_reversal)
 
@@ -51,6 +70,49 @@ def witness_amplitudes(record):
         target = n-r
         entries[target, 1, part] = (i, (-1)**(target+part))
     return entries, positions, scale
+
+
+
+def tetrahedral_map(scale, positions):
+    """Expand four degree-36 binary forms into scaled Dicke coordinates."""
+    A = [0, 1, 0, 0, 0, -1, 0]
+    B = [1, 0, 0, 0, 14, 0, 0, 0, 1]
+    C = [1, 0, 0, 0, -33, 0, 0, 0, -33, 0, 0, 0, 1]
+    forms = []
+    for a, b, c in [(0, 3, 1), (2, 3, 0), (4, 0, 1), (6, 0, 0)]:
+        coefficients = [1]
+        for factor in [A]*a + [B]*b + [C]*c:
+            expanded = [0]*(len(coefficients)+len(factor)-1)
+            for i, x in enumerate(coefficients):
+                for j, y in enumerate(factor):
+                    expanded[i+j] += x*y
+            coefficients = expanded
+        forms.append(coefficients)
+    return [[F(v[r]*scale[r], comb(36, r)) if part == im else F(0)
+             for v in forms for im in range(2)] for r, _, part in positions]
+
+
+def substitute_forms(polys, matrix):
+    """Pull quadratic polynomials back through a rational linear map."""
+    terms = {i: [(j,v) for j,v in enumerate(row) if v] for i,row in enumerate(matrix)}
+    terms[-1] = [(-1, F(1))]
+    result = []
+    for poly in polys:
+        out = defaultdict(F)
+        for (i,j), value in poly.items():
+            for a,x in terms[i]:
+                for b,y in terms[j]:
+                    out[tuple(sorted((a,b)))] += value*x*y
+        result.append({k:v for k,v in out.items() if v})
+    return result
+
+
+def expanded_center(record, positions, scale):
+    """Return unscaled integer-centre coordinates, expanding any binary forms."""
+    if not record.get('tetrahedral'):
+        return record['center']
+    matrix = tetrahedral_map(scale, positions)
+    return [float(Fraction(str(sum(x*y for x,y in zip(row, record['center']))))) for row in matrix]
 
 
 def equations(n, t, k, entries, scale):
@@ -175,14 +237,23 @@ def check(record):
     selected=record['equations']
     x=[F(v,record['denominator']) for v in record['center']]
     radius=F(record['radius'])
-    if len(x)!=len(positions) or not 0 < radius or len(sel)!=len(selected) or len(set(sel))!=len(sel):
+    tetrahedral = record.get('tetrahedral', False)
+    if tetrahedral and (n,t,k,record.get('stride'),record.get('residue'),record.get('reflection')) != (36,8,1,2,0,1):
+        raise ValueError('Unexpected support for tetrahedral line')
+    count = 8 if tetrahedral else len(positions)
+    if len(x)!=count or not 0 < radius or len(sel)!=len(selected) or len(set(sel))!=len(sel):
         raise ValueError('Invalid isolating-box dimensions')
     if any(not 0<=i<len(x) for i in sel) or any(not 0<=i<len(polys) for i in selected):
         raise ValueError('Index out of bounds')
-    if k==1 and record.get('parity') is None and set(selected)==set(range(len(polys))):
+    if k==1 and not tetrahedral and record.get('parity') is None and set(selected)==set(range(len(polys))):
         check_full_pure_bands(n,t)
     else:
-        independent_rows(polys,reduced_equations(n,t,k,entries,scale),selected)
+        reduced = reduced_equations(n,t,k,entries,scale)
+        if tetrahedral:
+            matrix = tetrahedral_map(scale, positions)
+            polys = substitute_forms(polys, matrix)
+            reduced = substitute_forms(reduced, matrix)
+        independent_rows(polys,reduced,selected)
     J,y,var=evaluate([polys[i] for i in selected],x,sel)
     inverse=fmpq_mat([[F(x,record['inverseDenominator']) for x in row] for row in record['inverse']])
     product_at_center=inverse*J
@@ -208,3 +279,4 @@ def verify_file(path=None):
 
 if __name__=='__main__':
     verify_file()
+    verify_file(Path(__file__).with_name('high-order.json'))

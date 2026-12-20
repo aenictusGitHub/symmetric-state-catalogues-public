@@ -20,8 +20,14 @@ The [two rank-two exclusions](ac-subspace-catalogue/research/pi-codes/proof.pdf)
 
 ## Exact AC subspace maxima
 
-The AC-subspace catalogue now records 31 additional exact dimensions, and
-the pure-state catalogue adds 29 certified algebraic witnesses. The
+The [extension to higher orders](ac-subspace-catalogue/README.md#extended-bounds-and-exact-lines)
+establishes 85 additional positive maxima of dimension one. It includes
+25 new exclusions of AC planes. It also proves maximum pure-state orders
+7 and 8 for 32 and 36 qubits respectively. The optional [dimension graphs](ac-subspace-catalogue/README.md#dimension-plots)
+compare the recorded values with constructive lower bounds and 14 upper bounds.
+
+The earlier MacWilliams calculation gave 31 additional exact dimensions, and
+the pure-state catalogue added 29 certified algebraic witnesses. The
 [proof, certificates and verification scripts](ac-subspace-catalogue/research/macwilliams-maxima/README.md)
 document the attaining bases and the upper bounds. The plane exclusions
 combine the spin-tensor MacWilliams transform with the positivity of

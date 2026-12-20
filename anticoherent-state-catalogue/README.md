@@ -18,17 +18,91 @@ The highest primary Julia/website order at each size is labelled **Conj. max** u
 
 ## Certified witnesses from the Liège library
 
-The catalogue includes 29 new exact algebraic witnesses through order
-twelve. Each witness is defined by a rational isolating box. The proof
-verifies the reduced-state identities, and the displayed coefficients
-approximate the centre of the box. The companion AC-subspace catalogue
-uses 27 of these witnesses to attain dimension one at a specified order.
+The catalogue includes 84 certified algebraic lines through order 13.
+The 55 high-order certificates establish exact existence in all 133 cells
+previously supported only by numerical evidence. For lower orders,
+tracing out additional qubits gives the required symmetric reduction.
+The original numerical representatives retain their individual status.
+Each certificate specifies a rational quadratic system and an isolating box.
+The displayed coefficients approximate its unique root.
 [Proof and certificates](../ac-subspace-catalogue/research/macwilliams-maxima/README.md)
+· [High-order data](../ac-subspace-catalogue/research/macwilliams-maxima/high-order.json)
+
+| Individual AC order | Qubit numbers for the 55 additional certificates |
+|---:|:---|
+| 7 | 32, 34, 37–39, 43 |
+| 8 | 36, 40, 44–47, 53 |
+| 9 | 48, 50, 52, 54–59 |
+| 10 | 60, 62, 64–69 |
+| 11 | 70, 72, 74–83 |
+| 12 | 84, 86, 88–95 |
+| 13 | 96, 98, 100 |
+
+For each of these 55 witnesses, the [strict order check](scripts/verify_high_order.py)
+excludes the next order for that individual state. Let `m = t+1`. The real or
+imaginary part of the row-zero, column-j entry of `ρ_m − I/(m+1)` is
+`√binom(m,j) P(x)`, with P a rational quadratic polynomial. In a box of
+radius R around x, the variation of each monomial `x_i x_j` is bounded by
+`R (|x_i| + |x_j| + R)`. After summing those bounds with absolute
+coefficients, one component still exceeds `10⁻¹⁰` in magnitude. All tests
+are rational after squaring positive quantities. Global optimality of the
+order needs a separate exclusion for all pure states.
+
+Run `python3 scripts/build_data.py` with python-flint installed to check
+both existence and the strict-order tests. The latter can be rerun alone
+with `python3 scripts/verify_high_order.py`.
+
+### Reading the high-order certificates
+
+Write $b_r=\binom Nr$ and $d_r=\lfloor\sqrt{b_r}\rfloor$.
+The coordinates $x_r,y_r$ encode normalized Dicke amplitudes
+$c_r=\sqrt{b_r}(x_r+i y_r)/d_r$. Excitations are ordered increasingly
+with the real part first. Each coordinate of the rational centre is
+the corresponding integer in `center` divided by `denominator`. Only indices in `variables`
+vary inside the isolating box. The certificates use four parametrizations.
+
+* 16 witnesses use unrestricted complex coefficients.
+* 30 use `stride` $s$ and `residue` $a$. Only excitations $r\equiv a\pmod{s}$ occur.
+* 8 impose `reflection` as well. Only $2r\le N$ is stored and
+  $c_{N-r}=c_r$ fixes the other half.
+* At $N=36$ the additional `tetrahedral` map stores four complex
+  numbers $\alpha,\beta,\gamma,\delta$. Define
+  $A=z-z^5$, $B=1+14z^4+z^8$, and $C=1-33z^4-33z^8+z^{12}$. Then
+  $\sqrt{b_r}c_r$ is the coefficient of $z^r$ in
+  $\alpha B^3 C+\beta A^2 B^3+\gamma A^4 C+\delta A^6$.
+  This linear substitution is applied before the rational checks.
+
+When all moment equations are selected, the verifier can check the
+reduction identities by interpolation. For a displacement $0\le q\le t$
+and a reduction row $0\le i\le t-q$, the factor
+$\binom{N-t}{r-i}/(b_r(N-r)^{\underline{q}})$ is a polynomial in $r$
+of degree at most $t-q$ on $r=0,\ldots,N-q$. Here the numerator is zero
+outside its range and the underlined exponent denotes a falling factorial.
+The verifier recovers the binomial-basis coefficients and checks every
+grid point and each diagonal normalization exactly. For dependent
+equations it verifies the full rational row span instead.
+
+
+## Maximum pure AC orders at 32 and 36 qubits
+
+The [three-copy certificates](research/three-copy-pure/README.md)
+exclude order 8 at 31 and 32 qubits and order 9 at 36 qubits.
+Together with the algebraic witnesses, they prove
+$t_{\max}(32)=7$ and $t_{\max}(36)=8$. For 31 qubits the bounds
+are $6\le t_{\max}(31)\le7$. The verifier checks the exclusions
+without any symmetry restriction on the individual constellations.
+
+## Rectangular packing complements
+
+Applying the spin-weight transform to the complement of the packed
+error spaces tightens the upper bound by one at 15 qubit numbers.
+The verifier reconstructs the inequalities with rational arithmetic.
+[Derivation and certificates](../ac-subspace-catalogue/research/packing-complements/README.md)
 · [van Meer et al., equation (77)](https://arxiv.org/pdf/2612.19024v1#page=24)
 
 ## Evidence
 
-The original core at n=2–12, t=1–6 comprises 26 exact existence results and 30 proved exclusions. The expanded table contains exact witnesses, numerical witnesses, proved exclusions and unresolved cells. A failed numerical search is never treated as a proof of impossibility.
+The original core at n=2–12, t=1–6 comprises 26 exact existence results and 30 proved exclusions. The expanded table contains 797 existence results with exact witnesses, 723 proved exclusions and 209 unresolved cells. Numerical representatives remain selectable. A failed numerical search is never treated as a proof of impossibility.
 
 The analytical representatives have their normalization and every reduced matrix through the claimed order checked symbolically. The dataset includes multiple representatives at some sizes and independently derived radical states at n=11, 14 and 17. A witness proves existence, not the largest achievable order.
 
@@ -92,7 +166,7 @@ The supplied Julia formulas add exact representatives at n=13,15,16,18,20 and si
 
 ## Cross-check with the AC-subspace catalogue
 
-The two catalogues share compatible existence and exclusion statements. The cross-check imports the already certified fourth-order radical states at n=14 and n=17; `research/cross-catalogue/import_exact.py` independently verifies every reduced matrix through order five. Both imported representatives have exactly order four. The later three-copy exclusion proves this is globally maximal at n=14; maximality at n=17 remains unresolved. Their Majorana coordinates use the source's exact square-free factorization and are checked by reconstructing the Dicke vector from the imported points.
+The two catalogues share compatible existence and exclusion statements. The cross-check imports the already certified fourth-order radical states at n=14 and n=17; `research/cross-catalogue/import_exact.py` independently verifies every reduced matrix through order five. Both imported representatives have exactly order four. Separate three-copy exclusions prove this is globally maximal at both sizes. Their Majorana coordinates use the source's exact square-free factorization and are checked by reconstructing the Dicke vector from the imported points.
 
 The same update applies the general rectangular-tensor bounds and their exact equality obstructions. Former unknown cells (15,6), (16,6), (16,7), (18,7) and (20,7) are now proved impossible. In particular, the sixth-order sixteen-qubit exclusion proves that the existing fifth-order sixteen-qubit state has globally maximum AC order. Full proofs and independent certificates are linked to the sibling AC-subspace catalogue.
 

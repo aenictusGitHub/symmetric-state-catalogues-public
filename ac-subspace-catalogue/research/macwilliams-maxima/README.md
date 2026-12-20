@@ -98,5 +98,69 @@ one-dimensional witnesses are exact roots certified from Liège
 library representatives. These equalities concern dimension at
 fixed order.
 
-Run `python3 verify_planes.py` and `python3 verify_witnesses.py`
-from this directory. The witness verifier uses python-flint.
+## High-order line certificates
+
+The [55 additional certificates](high-order.json) give normalized vectors
+of orders 7 through 13. Each vector spans a one-dimensional AC subspace
+through its verified order. It also supplies lower orders by partial trace.
+An upper bound on the subspace dimension is needed to show maximality.
+The [pure-state catalogue](../../../anticoherent-state-catalogue/README.md#certified-witnesses-from-the-liège-library)
+lists the qubit counts by order and checks a nonzero entry of the next
+reduced-state deviation by rational interval arithmetic.
+
+The coordinates follow the same binomial scaling as above. Sixteen records
+use unrestricted coefficients. Thirty have support in a single residue
+class, $r\equiv a\pmod s$, using the supplied residue and stride. Eight
+further records also enforce $c_{N-r}=c_r$. The remaining record at
+$(N,t)=(36,8)$ uses four complex parameters. With
+$A=z-z^5$, $B=1+14z^4+z^8$ and $C=1-33z^4-33z^8+z^{12}$, define
+
+$$
+\sqrt{\binom{36}{r}}\,c_r=[z^r]\bigl(
+\alpha B^3 C+\beta A^2 B^3+\gamma A^4 C+\delta A^6\bigr).
+$$
+
+The verifier substitutes this rational linear map into both the moment
+and reduction equations in scaled variables. Thus imposing symmetry
+only restricts the search for examples. The certificates still check
+the full AC conditions.
+
+For lines with all nonzero moment equations selected, a smaller rational
+test replaces the row reduction. On a Dicke band at displacement $q$, the
+reduction equation for indices $i,i+q$ has binomial weights. Dividing by
+the common factor in the moment equations leaves
+
+$$
+\frac{\binom{N-t}{r-i}}{\binom Nr(N-r)^{\underline q}}
+=\frac{r^{\underline i}(N-r-q)^{\underline{t-i-q}}}
+       {N^{\underline t}} .
+$$
+
+An underlined power denotes a falling factorial. The right side has degree
+at most $t-q$ in $r$. Interpolation in the basis $\binom rp$ therefore
+expresses the reduction entry as a combination of the selected moment
+conditions. The verifier checks the identity at every allowed index,
+including zero weights, and checks the diagonal constant term separately.
+For dependent systems the full row-span test applies.
+
+## Additional pure-state constructions
+
+The [companion line verifier](additional_lines.py) imports the states at
+$(27,5)$, $(28,6)$ and $(30,7)$ from the
+[27–30 qubit constructions](../../../anticoherent-state-catalogue/research/n27-n30/index.html).
+It checks the two radical reductions symbolically and reruns the independent
+rational contraction test for the 28-qubit line. It also compares the
+displayed amplitudes with the exact forms or the rational box centre.
+
+## Verification
+
+Run the following commands in this directory.
+
+```sh
+python3 verify_planes.py
+python3 verify_witnesses.py
+python3 additional_lines.py
+```
+
+The witness verifier uses python-flint and checks all 38 original records
+and all 55 additional records. The companion line verifier uses SymPy.

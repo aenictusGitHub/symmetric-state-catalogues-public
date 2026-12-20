@@ -154,6 +154,36 @@ proofs.append({
  'bodyHtml':math_body(r'<p>For a pure symmetric state, the Casimir identity of van Meer et al. is the condition \(p_{N-1}=0\). Imposing every forbidden channel, together with nonnegativity of the remaining spin probabilities and squared multipole norms, gives a stronger test.</p><p>For each qubit count we supply a rational certificate excluding the first order above the stated bound. Any higher order would also satisfy the excluded conditions. Feasibility at the preceding order only concerns these linear constraints. An actual state requires a separate witness.</p>'),
  'references':[{'title':'Upper bounds by qubit number, proof and certificates','url':'./research/casimir/index.html'},
                {'title':'van Meer et al. · Lemma A.4, Eq. (63)','url':'https://arxiv.org/pdf/2612.19024v1#page=19'}]})
+packing_path = '../ac-subspace-catalogue/research/packing-complements/'
+packing = runpy.run_path(str(ROOT / packing_path / 'verify.py'))
+packing_bounds = {n:t-1 for n,t in packing['pure_bounds']()}
+proofs.append({
+    'id':'packing-complement',
+    'title':'Pure-state bounds from rectangular packing complements',
+    'summary':'A rational inequality excludes the indicated order and all higher orders at each listed qubit number.',
+    'formulaLatex':r'Q_{\perp}=I_{\mathrm{sym},N-h}-\sum_{i=0}^{\lfloor(t-h)/2\rfloor}Q_i',
+    'bodyHtml':math_body(r'<p>For a hypothetical pure AC state the rectangular spin tensors send the state to mutually orthogonal vectors. Their spin sectors have projectors \(Q_i\). Applying the weight transform of van Meer et al. to the unused orthogonal complement \(Q_{\perp}\) and its overlaps with the occupied sectors gives additional nonnegative linear forms in the original spin weights. The certificate combines them into a strictly negative expression for every admissible distribution, a contradiction.</p>'),
+    'references':[{'title':'Proof and excluded orders','url':packing_path+'README.md'},
+                  {'title':'Rational certificates','url':packing_path+'pure.json'},
+                  {'title':'Exact bound verifier','url':packing_path+'verify.py'},
+                  {'title':'van Meer et al. · Appendix B.3, Eq. (77)','url':'https://arxiv.org/pdf/2612.19024v1#page=24'}]})
+triple_path = './research/three-copy-pure/'
+triple = runpy.run_path(str(ROOT / triple_path / 'verify.py'))
+triple_bounds = {n:t-1 for n,t in triple['bounds']()}
+assert triple_bounds == {31:7, 32:7, 36:8}
+def triple_certificate(n):
+    t = triple_bounds[n]+1
+    return {'title':f'Three-copy certificate for N={n}, t={t}', 'url':triple_path+f'n{n}-t{t}.json'}
+proofs.append({
+    'id':'three-copy-pure',
+    'title':'Three-copy bounds at 31, 32 and 36 qubits',
+    'summary':'A positive partial transpose and the vanishing spin moments exclude order eight at 31 and 32 qubits and order nine at 36 qubits.',
+    'formulaLatex':r't_{\max}(31)\le7,\qquad t_{\max}(32)=7,\qquad t_{\max}(36)=8',
+    'bodyHtml':math_body(r'<p>For a hypothetical pure state, rotational averaging of three copies of its projector produces a trace-one positive matrix with positive partial transpose. The low-rank spin moments impose linear identities. In the total-spin decomposition, the certificate combines those identities with a positive test on the partial transpose to force the trace to vanish.</p><p>The algebraic states at 32 and 36 qubits attain the resulting upper bounds. At 31 qubits the exact sixth-order witness leaves order seven unresolved.</p>'),
+    'references':[{'title':'Proof of the three-copy bounds','url':triple_path+'README.md'},
+                  *[triple_certificate(n) for n in sorted(triple_bounds)],
+                  {'title':'Verification report','url':triple_path+'verification.json'},
+                  {'title':'Certificate verifier','url':triple_path+'verify.py'}]})
 proof_by_id={p['id']:p for p in proofs}
 MAX_N=read('research/library42/config.json')['maxQubits']
 MAX_ORDER=next(t for t in range(1,MAX_N+2) if ((t//2+1)**2 if t%2==0 else (t//2+1)*(t//2+2))>MAX_N)
@@ -162,15 +192,20 @@ core=list(range(1,MAX_N+1));states=witnesses['states'];extended=[];entries=[]
 new_root = ROOT.parent/'ac-subspace-catalogue/research/macwilliams-maxima'
 new_results = runpy.run_path(str(new_root/'representatives.py'))
 new_path = '../ac-subspace-catalogue/'+new_results['PATH']
+strict_orders = runpy.run_path(str(ROOT/'scripts/verify_high_order.py'))['strict_orders']
+strict_lines = dict(strict_orders(new_root))
 proof_id = new_results['EXISTENCE']
 proof = {
     'id':proof_id,
     'title':'Exact algebraic witnesses from the Liège library',
-    'summary':'A rational contraction certifies the indicated order for each of seven algebraic states.',
+    'summary':'A rational contraction certifies existence through the indicated order for the listed algebraic states.',
     'formulaLatex':r'\rho_t=I_{\mathrm{sym},t}/(t+1)',
-    'bodyHtml':math_body(r'<p>Each witness is the unique root of a rational quadratic system in an explicit isolating box. Exact row reduction checks that the defining equations imply every normalized Dicke reduced-matrix entry.</p>'),
+    'bodyHtml':math_body(r'<p>Each witness is the unique root of a rational quadratic system in an explicit isolating box. Rational interpolation or exact row reduction proves every Dicke reduction identity. For the 55 high-order witnesses, interval arithmetic also bounds a specified entry of \(\rho_{t+1}-I/(t+2)\) away from zero throughout the box. This proves the individual order. A global maximum requires an independent exclusion.</p>'),
     'references':[{'title':'Proof and reproduction instructions','url':new_path+'README.md'},
-                  {'title':'Rational witness data','url':new_path+'witnesses.json'}],
+                  {'title':'Rational witness data','url':new_path+'witnesses.json'},
+                  {'title':'High-order rational witness data','url':new_path+'high-order.json'},
+                  {'title':'Exact witness verifier','url':new_path+'verify_witnesses.py'},
+                  {'title':'Strict order verifier','url':'./scripts/verify_high_order.py'}],
     'kind':'exact algebraic existence',
 }
 proofs.append(proof)
@@ -183,10 +218,13 @@ for state in new_results['records']():
     coefficients=state['rows'][0]
     seed=next(st for st in states if st['id']==state['seed'])
     geometry={}
-    if n>42 and seed.get('majoranaPoints'):
-        # The geometry builder verifies reconstruction against the certified centre.
+    close_to_seed = all(abs(a-b)<1e-12 for pair,original in zip(coefficients,seed['coefficients'])
+                        for a,b in zip(pair,original))
+    if n>42 and close_to_seed and seed.get('majoranaPoints'):
+        # A reoriented symmetry-adapted state needs fresh Majorana roots.
         geometry={'majoranaPoints':seed['majoranaPoints'],'partition':seed['partition']}
-    definition=dict(state['definition'],certificate=new_path+'witnesses.json')
+    certificate='../ac-subspace-catalogue/'+state['certificate']
+    definition=dict(state['definition'],certificate=certificate)
     states.append({
         'id':state_id,'n':n,'achievedOrder':t,'witnessesOrders':list(range(1,t+1)),
         'label':f'Certified algebraic witness through AC order {t}',
@@ -199,13 +237,20 @@ for state in new_results['records']():
         'coefficientConvention':'Normalized Dicke basis. The coefficient parameters are given by the isolating box.',
         'normalization':'Verified exactly by the Gram equations.',
         'references':[{'title':'Exact witness and verifier','url':new_path+'README.md'},
-                      {'title':'Rational coordinate box','url':new_path+'witnesses.json'},
-                      {'title':'Liège numerical starting state','url':f'index.html#n={n}&t={t}&state={state["seed"]}'}],
+                      {'title':'Rational coordinate box','url':certificate},
+                      {'title':'Liège numerical starting state','url':f'./index.html#n={n}&t={t}&state={state["seed"]}'}],
         'provenance':'Exact algebraic construction from a Liège library starting state.',
         'notes':'The displayed Dicke coefficients approximate the centre of the isolating box.',
         'verification':{'exactAC':True,'exactNormalization':True,'method':'Rational contraction and exact Dicke partial trace identities.',
                         'reductions':[{'t':q,'identityVerified':True,'frobeniusDistanceSquared':'0','purity':f'1/{q+1}'} for q in range(1,t+1)]},
     })
+
+    if certificate.endswith('/high-order.json'):
+        witness = states[-1]
+        verification = witness['verification']
+        verification['reductions'].append({'t':t+1, 'identityVerified':False})
+        verification['nextOrderInterval'] = strict_lines[n,t]
+        witness['references'].append({'title':'Strict order verifier','url':'./scripts/verify_high_order.py'})
 
 # Preserve the public site's Dicke formula formatting when rebuilding.
 simplifier=ROOT.parent/'scripts/simplify_state_formulas.py'
@@ -215,7 +260,7 @@ if simplifier.exists():
         if state.get('stateLatex'):state['stateLatex']=simplify_formula(state['stateLatex'])
 for n in core+extended:
  for t in range(1,min(n,MAX_ORDER)+1):
-    candidates=sorted([s for s in states if s['n']==n and s['achievedOrder']>=t],key=lambda s:(s['achievedOrder']!=t,s.get('status')=='numerical',s['achievedOrder'],s['id']))
+    candidates=sorted([s for s in states if s['n']==n and s['achievedOrder']>=t],key=lambda s:(s.get('status')=='numerical',s['achievedOrder']!=t,s['achievedOrder'],s['id']))
     proof=None
     if 2*t>n:proof='schmidt-rank'
     elif (t//2+1)**2>n+1:proof='tensor-gram-even'
@@ -244,6 +289,8 @@ for n in core+extended:
     elif n==16 and t>=6:proof='n16-t6-rectangular-equality'
     elif n==20 and t>=7:proof='n20-t7-rectangular-equality'
     elif (t%2==0 and n<(t//2+1)**2) or (t%2==1 and n<(t//2+1)*(t//2+2)):proof='rectangular-tensor-pure'
+    elif n in triple_bounds and t>triple_bounds[n]:proof='three-copy-pure'
+    elif n in packing_bounds and t>packing_bounds[n]:proof='packing-complement'
     elif n in casimir_bounds and t>casimir_bounds[n]:proof='casimir-two-copy'
     entry={'id':f'n{n}-t{t}','n':n,'t':t,'stateIds':[s['id'] for s in candidates]}
     exact_candidates=[s for s in candidates if s.get('status')!='numerical']
@@ -266,9 +313,14 @@ for n in core+extended:
         if (n,t)==(11,4):
             claim=next(r for r in restrictions['reportedExclusionsWithoutLocatedProof'] if r['N']==n and r['t']==t)
             entry['notes']+=' The numerical survey explicitly distinguishes failed convergence from nonexistence.';entry['references']=refs(claim['references'])
-    if proof=='casimir-two-copy':
-        entry['orderUpperBound']=casimir_bounds[n]
-        entry['notes']=f'The two-copy certificate gives t ≤ {casimir_bounds[n]} for {n} qubits.'
+    if proof=='three-copy-pure':
+        entry['orderUpperBound']=triple_bounds[n]
+        entry['notes']=f'The three-copy certificate gives t ≤ {triple_bounds[n]} for {n} qubits.'
+    if proof in ('casimir-two-copy', 'packing-complement'):
+        bound = min(packing_bounds.get(n,n), casimir_bounds.get(n,n))
+        entry['orderUpperBound']=bound
+        source = 'packing complement' if n in packing_bounds else 'two-copy'
+        entry['notes']=f'The {source} certificate gives t ≤ {bound} for {n} qubits.'
     entries.append(entry)
 
 for state in states:
@@ -279,6 +331,10 @@ for state in states:
     state['verification']['globalMaximumOrderProven']=bool(next_entry and next_entry['status']=='impossible')
     if state['verification']['globalMaximumOrderProven']:
         state['verification']['maximumOrderProofId']=next_entry['proofId']
+        if next_entry['proofId']=='three-copy-pure':
+            state['notes']+=f" This witness attains the maximum. A three-copy positivity certificate excludes order {next_entry['t']}."
+            state['references'].extend([{'title':'Proof of the maximum AC order','url':triple_path+'README.md'},
+                                        triple_certificate(state['n'])])
         if state['n']==27:state['notes']='This exact radical state has globally maximum AC order five. An independently validated six-copy partial-transpose positivity certificate excludes every sixth-order pure symmetric state, for arbitrary complex amplitudes.'
         if state['n']==28:state['notes']='This exact algebraic state has globally maximum AC order six. A rigorous four-copy positivity certificate excludes every seventh-order pure symmetric state, for arbitrary complex amplitudes. Its components are defined by a certified isolated polynomial root; the displayed decimals and Majorana coordinates render that exact state.'
         if state['n']==30:state['notes']='This explicit octahedral radical state has globally maximum AC order seven. An independently reconstructed exact rational three-copy positivity certificate excludes every eighth-order pure symmetric state, for arbitrary complex amplitudes.'
@@ -331,7 +387,7 @@ for n in core:
 
 caveats=[
  'Conj. max marks the highest currently proposed AC order in the Julia or primary website library at that qubit number. Lower-order library states are not proposed global maxima. Proved max requires both an exact attaining state and a proved exclusion of the next order; coefficient evidence remains separately exact or numerical.',
- 'The table asks for at least the selected order. Exact representatives of the requested order are preferred; when only a higher-order witness is available, its own order is shown explicitly. Blue cells are numerical evidence, not exact existence proofs or maximum-order claims.',
+ 'The table asks for at least the selected order. Exact representatives of the requested order are preferred; when only a higher-order witness is available, its own order is shown explicitly. The numerical Liège representatives remain available alongside the certified ones.',
  'Full anticoherence requires every multipole rank 1,…,t to vanish. Cancelling only even multipoles, or attaining an even-sector lower bound, does not suffice.',
  'The symmetric t-body identity has dimension t+1, not 2^t. These states are distinct from absolutely maximally entangled qubit states.',
  'PRResearch 4, 013178 (2022), PDF p.17 Table IV labels a nine-qubit state order 3 although its rank-three multipole and reduced matrix are nonzero. Its verified order is 2.',
@@ -339,7 +395,7 @@ caveats=[
  'Blank cells in the 2017 numerical survey mean failed convergence. Restricted cyclic-construction thresholds in the 2015 paper are not universal existence thresholds.',
  'The eleven-qubit third-order representative with radical complex amplitudes is independently derived and exactly checked here; it is not attributed to the rounded numerical vector in the 2017 appendix.'
 ]
-data={'schemaVersion':'1.0','title':'Pure anticoherent symmetric states','compiledDate':'2026-12-20','scope':f'Pure symmetric states for every qubit number n=1–{MAX_N} and AC orders t=1–{MAX_ORDER}. Exact witnesses, high-precision numerical library states, proved exclusions and unresolved cells are distinguished. Orders above {MAX_ORDER} are excluded throughout this range by the displayed general bounds.','coreNumbers':core,'extendedNumbers':extended,'orders':list(range(1,MAX_ORDER+1)),'entries':entries,'states':states,'rowMaximumOrders':row_maximum_orders,'sources':sources,'proofs':proofs,'sourceCaveats':caveats,'definition':witnesses['definition'],'definitionReferences':witnesses['definitionReferences'],'constructions':[
+data={'schemaVersion':'1.0','title':'Pure anticoherent symmetric states','compiledDate':'2026-12-20','scope':f'Pure symmetric states for every qubit number n=1–{MAX_N} and AC orders t=1–{MAX_ORDER}. Every existence cell has an exact witness. The original numerical library states remain available in the representative list. Orders above {MAX_ORDER} are excluded throughout this range by the displayed general bounds.','coreNumbers':core,'extendedNumbers':extended,'orders':list(range(1,MAX_ORDER+1)),'entries':entries,'states':states,'rowMaximumOrders':row_maximum_orders,'sources':sources,'proofs':proofs,'sourceCaveats':caveats,'definition':witnesses['definition'],'definitionReferences':witnesses['definitionReferences'],'constructions':[
  {'title':'Order one at every size','text':'For every n ≥ 2, the GHZ / spin-cat state is first-order anticoherent.','formulaLatex':r'|\psi_n\rangle=\frac{|D_n^{(0)}\rangle+|D_n^{(n)}\rangle}{\sqrt2}'},
  {'title':'Order three for every even n ≥ 8','text':'The support gaps remove all off-diagonal moments through rank three; symmetric weights give the required diagonal moments.','formulaLatex':r'|\psi_n\rangle=\sqrt{\frac{n+2}{6n}}\bigl(|D_n^{(0)}\rangle+|D_n^{(n)}\rangle\bigr)+\sqrt{\frac{2(n-1)}{3n}}|D_n^{(n/2)}\rangle','references':[{'file':'PRA92_052333(2015).pdf','page':9,'location':'Eq. (48)'}]},
  {'title':'Every fixed order eventually occurs','text':'The constructive quadrature argument proves existence for sufficiently large n at every fixed t. Its restricted search thresholds are not minimal universal thresholds.','references':[{'file':'PRA92_052333(2015).pdf','page':10,'location':'Sec. VI; proof continues on PDF p.11'}]}

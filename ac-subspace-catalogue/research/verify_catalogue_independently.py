@@ -136,7 +136,11 @@ def main():
  raw=(ROOT/'data/catalogue.json').read_bytes();data=json.loads(raw)
  runpy.run_path(str(ROOT/'research/pi-codes/verify.py'),run_name='__main__')
  updates=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
- update_bases={row['id']:row for row in [*updates['records'](),*updates['n25_records'](),*updates['n26_records'](),*updates['rotation_records']()]}
+ update_bases={row['id']:row for row in [*updates['records'](),*updates['n25_records'](),*updates['n26_records'](),*updates['rotation_records'](),*runpy.run_path(str(ROOT/'research/macwilliams-maxima/additional_lines.py'))['records']()]}
+ ext=runpy.run_path(str(ROOT/'research/extended_maxima.py'))
+ extra_planes=ext['plane_proofs']()
+ extra_zeros=ext['zero_bounds']()
+ extra_maxima=ext['maxima'](extra_planes)
  n21_folder=ROOT/'research/n21-t4'
  n21_t4=runpy.run_path(str(n21_folder/'verify.py'))
  n21_t4_exclusion=n21_t4['verify'](n21_folder/'certificate.json',n21_t4['ANGULAR'])
@@ -528,6 +532,15 @@ def main():
    assert updates['PROOF'] in entry['proofIds']
    upper=min(upper,1)
   else:assert 'shadowMacWilliamsUpper' not in entry['piCodeBound']
+  if (n,t) in extra_planes:
+   assert entry['piCodeBound']['planeExclusion']==extra_planes[n,t]
+   upper=min(upper,1)
+  if (n,t) in extra_maxima:
+   assert upper==lower==1 and extra_maxima[n,t] in entry['proofIds'],(n,t,lower,upper)
+  if (n,t) in extra_zeros:
+   assert 'three-copy-pure' in entry['proofIds'] and lower==0
+   upper=0
+   zero_exclusions+=1
   purecell=pure_entries.get((n,t));pureproof=None
   if purecell and purecell['status']=='impossible':upper=0;pureproof='pure-'+purecell['proofId'];assert pureproof in entry['proofIds'];zero_exclusions+=1
   assert entry['lower']==lower and entry['upper']==upper and lower<=upper,(entry['id'],lower,upper,entry['lower'],entry['upper'])
@@ -549,7 +562,7 @@ def main():
   if expected_status=='proven':positive_tight+=1
   entrychecks.append({'id':entry['id'],'lower':lower,'upper':upper,'status':expected_status,'numericEvidenceExcludedFromLowerBound':True,'schmidtUpper':schmidt,'tensorGramUpper':gram,'pureExclusion':pureproof})
  assert len({(e['n'],e['t']) for e in data['entries']})==len(data['entries'])
- expected_pairs={(n,t) for n in data['numbers'] if n<=42 for t in data['orders'] if t<=min(n,8)}
+ expected_pairs={(n,t) for n in ext['TABLE'] for t in range(1,min(n,8)+1)} | set(extra_maxima) | extra_zeros
  expected_pairs.update((n,t) for n,t in updates['EXACT_MAXIMA'] if n>42)
  assert {(e['n'],e['t']) for e in data['entries']}==expected_pairs
  local_reference_paths=set()
@@ -599,6 +612,8 @@ def main():
  assert (cell['lower'],cell['upper'],cell['conjectureStatus'])==(5,5,'confirmed')
  for id in ['family51-n18','sparse-third-n18']:assert byid[id]['t']==4
  report={'passed':True,'catalogueSha256':hashlib.sha256(raw).hexdigest(),'exactSubspacesChecked':len(exact),'numericalSubspacesChecked':len(numeric),'individualBasisVectorsChecked':basis_count,'entriesChecked':len(entrychecks),'paperWitnessesAssociated':len(paper_by_id),'uniqueLocalReferencePathsChecked':len(local_reference_paths),'exactCrossMatrixElementsChecked':scalar_count,'maximumExactFormulaVsSavedCoefficientError':max_exact_float_error,'pureExclusionsApplied':zero_exclusions,'provedPositiveMaxima':positive_tight,'method':'Independent exact normalized-Dicke splitting and full cross-reduction matrices; no builder functions imported. Every lower bound recomputed from exact subspaces only, each upper bound recomputed from Schmidt and tensor-Gram inequalities plus supplied pure-state exclusions, and all proof associations checked.','exactSubspaces':exact,'numericalSubspaces':numeric,'entries':entrychecks,'limitations':['Numerical basis checks remain approximate and do not establish exact existence or maximality.','The linked pure-state exclusion proofs are reused rather than reproved by this audit.','Individual Majorana coordinates are tested separately by reconstructing the vectors.']}
+ report['extendedMaxima']={'verifiedMatches':len(extra_maxima),'planeExclusions':len(extra_planes),
+   'pureExclusions':sorted(extra_zeros),'intervalReports':'Certificate hashes, dimensions and positive rational margins checked. Recompute the dual matrices with the verifiers in research/three-copy and research/four-copy-packing.'}
  report['n21FourthOrderExclusion']=n21_t4_exclusion
  report['n12RankOneComplementExclusion']=n12_exclusion
  report['n9FourCopyWedgeExclusion']=n9_exclusion
