@@ -1,0 +1,3949 @@
+{
+  "n": 26,
+  "t": 5,
+  "dimension": 2,
+  "method": "Unrestricted complex orthonormal-subspace least squares with an analytic Jacobian; independent normalized-Dicke reduced-matrix check after QR.",
+  "seed": 2605020,
+  "jacobianDirectionalError": 2.1531754157422256e-10,
+  "attempts": [
+    {
+      "seedName": "random-0",
+      "residualL2": 0.48997566951739124,
+      "nfev": 116,
+      "status": 2,
+      "seconds": 0.13178687496110797,
+      "orthonormalityFrobenius": 5.698925641942331e-16,
+      "maxCrossReductionFrobenius": 0.03836953996808067,
+      "allOrderedCrossReductions": [
+        0.02932220088530579,
+        0.03836953996808067,
+        0.03836953996808067,
+        0.016312991279500828
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "molien-octahedral-n24-d2-t3-pad0",
+      "residualL2": 0.4899756695172544,
+      "nfev": 109,
+      "status": 2,
+      "seconds": 0.12733454210683703,
+      "orthonormalityFrobenius": 4.773042108319163e-16,
+      "maxCrossReductionFrobenius": 0.035059601097840724,
+      "allOrderedCrossReductions": [
+        0.0239304608712142,
+        0.035059601097840724,
+        0.035059601097840724,
+        0.03223861432658388
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "molien-octahedral-n24-d2-t3-pad1",
+      "residualL2": 0.5163162857385063,
+      "nfev": 773,
+      "status": 2,
+      "seconds": 0.8578356252983212,
+      "orthonormalityFrobenius": 7.55650205134235e-16,
+      "maxCrossReductionFrobenius": 0.034785383016924486,
+      "allOrderedCrossReductions": [
+        0.0324190939097669,
+        0.034785383016924486,
+        0.034785383016924486,
+        0.03253319529029539
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "molien-octahedral-n24-d2-t3-pad2",
+      "residualL2": 0.4899756695172109,
+      "nfev": 112,
+      "status": 2,
+      "seconds": 0.1274859169498086,
+      "orthonormalityFrobenius": 9.193395018282387e-16,
+      "maxCrossReductionFrobenius": 0.03507850286747433,
+      "allOrderedCrossReductions": [
+        0.024088096342949717,
+        0.03507850286747433,
+        0.03507850286747433,
+        0.0320797053594673
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n21-k2-t3-pad0",
+      "residualL2": 0.48997566951736093,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.12862358335405588,
+      "orthonormalityFrobenius": 6.488305436933461e-16,
+      "maxCrossReductionFrobenius": 0.03494791836688736,
+      "allOrderedCrossReductions": [
+        0.023883358860923926,
+        0.03494791836688736,
+        0.03494791836688736,
+        0.03251491255768517
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n21-k2-t3-pad2",
+      "residualL2": 0.48997566951668203,
+      "nfev": 85,
+      "status": 2,
+      "seconds": 0.10144870774820447,
+      "orthonormalityFrobenius": 4.504384980219213e-16,
+      "maxCrossReductionFrobenius": 0.03627699282139173,
+      "allOrderedCrossReductions": [
+        0.03627699282139173,
+        0.03420584096045245,
+        0.03420584096045245,
+        0.020353063469863042
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n21-k2-t3-pad5",
+      "residualL2": 0.4899756695173719,
+      "nfev": 88,
+      "status": 2,
+      "seconds": 0.10113433375954628,
+      "orthonormalityFrobenius": 8.91928001956401e-16,
+      "maxCrossReductionFrobenius": 0.0367479129642522,
+      "allOrderedCrossReductions": [
+        0.021740796323763193,
+        0.03352071777548992,
+        0.03352071777548992,
+        0.0367479129642522
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n22-k2-t3-pad0",
+      "residualL2": 0.48997566951674026,
+      "nfev": 71,
+      "status": 2,
+      "seconds": 0.07905712490901351,
+      "orthonormalityFrobenius": 4.447959378120031e-16,
+      "maxCrossReductionFrobenius": 0.036043789410659846,
+      "allOrderedCrossReductions": [
+        0.018181262455770213,
+        0.03493303193502076,
+        0.03493303193502076,
+        0.036043789410659846
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n22-k2-t3-pad2",
+      "residualL2": 0.48997566951734994,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.11688512517139316,
+      "orthonormalityFrobenius": 4.0384175820349255e-16,
+      "maxCrossReductionFrobenius": 0.039809745019241345,
+      "allOrderedCrossReductions": [
+        0.020436907588369798,
+        0.039809745019241345,
+        0.039809745019241345,
+        0.02197838862668112
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n22-k2-t3-pad4",
+      "residualL2": 0.4899756695171048,
+      "nfev": 103,
+      "status": 2,
+      "seconds": 0.11462641693651676,
+      "orthonormalityFrobenius": 6.320473570490454e-16,
+      "maxCrossReductionFrobenius": 0.03639671985197212,
+      "allOrderedCrossReductions": [
+        0.030667508016975046,
+        0.03639671985197211,
+        0.03639671985197212,
+        0.02191826563575595
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n23-k2-t3-pad0",
+      "residualL2": 0.4899756695171676,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.1106735416688025,
+      "orthonormalityFrobenius": 7.857102393248512e-16,
+      "maxCrossReductionFrobenius": 0.03943656723528493,
+      "allOrderedCrossReductions": [
+        0.026685185299779327,
+        0.03943656723528493,
+        0.03943656723528493,
+        0.015740524118813194
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n23-k2-t3-pad1",
+      "residualL2": 0.4899756695167922,
+      "nfev": 94,
+      "status": 2,
+      "seconds": 0.10878258291631937,
+      "orthonormalityFrobenius": 4.970609261033278e-16,
+      "maxCrossReductionFrobenius": 0.03494853890825668,
+      "allOrderedCrossReductions": [
+        0.027336794299405148,
+        0.03494853890825668,
+        0.03494853890825668,
+        0.029668931901358542
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "numerical-search-n23-k2-t3-pad3",
+      "residualL2": 0.48997566951683796,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.10603329073637724,
+      "orthonormalityFrobenius": 3.481138268945075e-16,
+      "maxCrossReductionFrobenius": 0.033135358628417384,
+      "allOrderedCrossReductions": [
+        0.03264377182425959,
+        0.03313535862841738,
+        0.033135358628417384,
+        0.028439919619360706
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n21-k2-t3-pad0",
+      "residualL2": 0.489975669517361,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.12870370782911777,
+      "orthonormalityFrobenius": 1.1757603276335279e-16,
+      "maxCrossReductionFrobenius": 0.03494791836686492,
+      "allOrderedCrossReductions": [
+        0.023883358861100174,
+        0.03494791836686492,
+        0.03494791836686492,
+        0.03251491255760391
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n21-k2-t3-pad2",
+      "residualL2": 0.4899756695166821,
+      "nfev": 85,
+      "status": 2,
+      "seconds": 0.10229087481275201,
+      "orthonormalityFrobenius": 1.458704758831567e-16,
+      "maxCrossReductionFrobenius": 0.036276992821393246,
+      "allOrderedCrossReductions": [
+        0.036276992821393246,
+        0.03420584096045114,
+        0.034205840960451143,
+        0.02035306346986463
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n21-k2-t3-pad5",
+      "residualL2": 0.48997566951737187,
+      "nfev": 88,
+      "status": 2,
+      "seconds": 0.1015907502733171,
+      "orthonormalityFrobenius": 4.448310973504493e-16,
+      "maxCrossReductionFrobenius": 0.03674791296375207,
+      "allOrderedCrossReductions": [
+        0.021740796323391338,
+        0.03352071777588467,
+        0.03352071777588466,
+        0.03674791296375207
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n22-k2-t3-pad0",
+      "residualL2": 0.4899756695167401,
+      "nfev": 71,
+      "status": 2,
+      "seconds": 0.08069166587665677,
+      "orthonormalityFrobenius": 4.477864771740658e-16,
+      "maxCrossReductionFrobenius": 0.03604378940671326,
+      "allOrderedCrossReductions": [
+        0.018181262453692972,
+        0.034933031937597205,
+        0.034933031937597205,
+        0.03604378940671326
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n22-k2-t3-pad2",
+      "residualL2": 0.4899756695173499,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.11739949975162745,
+      "orthonormalityFrobenius": 6.772745138381074e-16,
+      "maxCrossReductionFrobenius": 0.03980974503368841,
+      "allOrderedCrossReductions": [
+        0.020436907532074465,
+        0.0398097450336884,
+        0.03980974503368841,
+        0.021978388626691634
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n22-k2-t3-pad4",
+      "residualL2": 0.4899756695171091,
+      "nfev": 103,
+      "status": 2,
+      "seconds": 0.11247425014153123,
+      "orthonormalityFrobenius": 4.484882203987233e-16,
+      "maxCrossReductionFrobenius": 0.036398723367130154,
+      "allOrderedCrossReductions": [
+        0.03066700799536203,
+        0.036398723367130154,
+        0.036398723367130154,
+        0.021912310421466134
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n23-k2-t3-pad0",
+      "residualL2": 0.48997566951716753,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.10857358388602734,
+      "orthonormalityFrobenius": 9.3524187873746e-16,
+      "maxCrossReductionFrobenius": 0.03943656723543821,
+      "allOrderedCrossReductions": [
+        0.026685185299596858,
+        0.039436567235438195,
+        0.03943656723543821,
+        0.01574052411835469
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n23-k2-t3-pad1",
+      "residualL2": 0.4899756695167923,
+      "nfev": 94,
+      "status": 2,
+      "seconds": 0.1113570830784738,
+      "orthonormalityFrobenius": 9.57109532173707e-16,
+      "maxCrossReductionFrobenius": 0.03494853890965794,
+      "allOrderedCrossReductions": [
+        0.02733679429288084,
+        0.03494853890965794,
+        0.03494853890965794,
+        0.029668931904068708
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n23-k2-t3-pad3",
+      "residualL2": 0.48997566951683813,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.10791787505149841,
+      "orthonormalityFrobenius": 2.404935984283925e-16,
+      "maxCrossReductionFrobenius": 0.03313535862833468,
+      "allOrderedCrossReductions": [
+        0.03264377182461265,
+        0.03313535862833467,
+        0.03313535862833468,
+        0.028439919619148345
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n25-k2-t4-pad0",
+      "residualL2": 0.4899756695172428,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.09943066723644733,
+      "orthonormalityFrobenius": 7.050378219787776e-16,
+      "maxCrossReductionFrobenius": 0.036136173855113626,
+      "allOrderedCrossReductions": [
+        0.036136173855113626,
+        0.033804187598722495,
+        0.0338041875987225,
+        0.021887834744713744
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "isolated-n25-k2-t4-pad1",
+      "residualL2": 0.48997566951724314,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.09749108320102096,
+      "orthonormalityFrobenius": 3.0099724090700236e-16,
+      "maxCrossReductionFrobenius": 0.036275391485914035,
+      "allOrderedCrossReductions": [
+        0.0217210955835693,
+        0.033783402347235626,
+        0.03378340234723563,
+        0.036275391485914035
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n21-t3-k2-pad0",
+      "residualL2": 0.489975669517361,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.12819999968633056,
+      "orthonormalityFrobenius": 4.448986065836556e-16,
+      "maxCrossReductionFrobenius": 0.034947918365383794,
+      "allOrderedCrossReductions": [
+        0.02388335887275711,
+        0.034947918365383794,
+        0.034947918365383794,
+        0.032514912552225654
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n21-t3-k2-pad2",
+      "residualL2": 0.489975669516682,
+      "nfev": 85,
+      "status": 2,
+      "seconds": 0.1023582499474287,
+      "orthonormalityFrobenius": 1.127699427716871e-16,
+      "maxCrossReductionFrobenius": 0.03627699282133993,
+      "allOrderedCrossReductions": [
+        0.03627699282133993,
+        0.034205840960495226,
+        0.034205840960495226,
+        0.020353063469811722
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n21-t3-k2-pad5",
+      "residualL2": 0.4899756695173719,
+      "nfev": 88,
+      "status": 2,
+      "seconds": 0.10084974998608232,
+      "orthonormalityFrobenius": 9.158624759374224e-16,
+      "maxCrossReductionFrobenius": 0.03674791296501975,
+      "allOrderedCrossReductions": [
+        0.02174079632432167,
+        0.033520717774888104,
+        0.033520717774888104,
+        0.03674791296501975
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n22-t3-k2-pad0",
+      "residualL2": 0.48997566951674015,
+      "nfev": 71,
+      "status": 2,
+      "seconds": 0.08233520807698369,
+      "orthonormalityFrobenius": 7.143450750434129e-16,
+      "maxCrossReductionFrobenius": 0.03604378940686331,
+      "allOrderedCrossReductions": [
+        0.018181262453792243,
+        0.03493303193749396,
+        0.03493303193749396,
+        0.03604378940686331
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n22-t3-k2-pad2",
+      "residualL2": 0.48997566951734994,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.12294554198160768,
+      "orthonormalityFrobenius": 1.470421509626103e-16,
+      "maxCrossReductionFrobenius": 0.03980974504513524,
+      "allOrderedCrossReductions": [
+        0.020436907488469047,
+        0.03980974504513524,
+        0.039809745045135236,
+        0.021978388625770992
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n22-t3-k2-pad4",
+      "residualL2": 0.4899756695171092,
+      "nfev": 103,
+      "status": 2,
+      "seconds": 0.11643704213202,
+      "orthonormalityFrobenius": 6.518569952692307e-16,
+      "maxCrossReductionFrobenius": 0.036398725116130896,
+      "allOrderedCrossReductions": [
+        0.030667007290578214,
+        0.03639872511613089,
+        0.036398725116130896,
+        0.02191230559678774
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n23-t3-k2-pad0",
+      "residualL2": 0.48997566951716764,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.10893324995413423,
+      "orthonormalityFrobenius": 1.1324083215132386e-15,
+      "maxCrossReductionFrobenius": 0.039436567224598346,
+      "allOrderedCrossReductions": [
+        0.026685185312449955,
+        0.039436567224598346,
+        0.03943656722459833,
+        0.015740524150881726
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n23-t3-k2-pad1",
+      "residualL2": 0.4899756695167923,
+      "nfev": 94,
+      "status": 2,
+      "seconds": 0.11033062497153878,
+      "orthonormalityFrobenius": 5.153733447059129e-16,
+      "maxCrossReductionFrobenius": 0.03494853890289675,
+      "allOrderedCrossReductions": [
+        0.027336794325806737,
+        0.03494853890289675,
+        0.03494853890289675,
+        0.029668931889659664
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "local-n23-t3-k2-pad3",
+      "residualL2": 0.4899756695168381,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.10580658400431275,
+      "orthonormalityFrobenius": 9.903559386886678e-16,
+      "maxCrossReductionFrobenius": 0.03313535862837424,
+      "allOrderedCrossReductions": [
+        0.03264377182454689,
+        0.03313535862837423,
+        0.03313535862837424,
+        0.02843991961913153
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-1",
+      "residualL2": 0.4899756695168052,
+      "nfev": 98,
+      "status": 2,
+      "seconds": 0.10567816672846675,
+      "orthonormalityFrobenius": 2.3693435948244906e-16,
+      "maxCrossReductionFrobenius": 0.038143835280698084,
+      "allOrderedCrossReductions": [
+        0.01568625203425865,
+        0.03814383528069808,
+        0.038143835280698084,
+        0.03023881552090779
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-2",
+      "residualL2": 0.4899756695167281,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.1011150423437357,
+      "orthonormalityFrobenius": 2.490846591622553e-16,
+      "maxCrossReductionFrobenius": 0.035459750725728455,
+      "allOrderedCrossReductions": [
+        0.024094125609013792,
+        0.0334097716937642,
+        0.0334097716937642,
+        0.035459750725728455
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-3",
+      "residualL2": 0.48997566951735555,
+      "nfev": 100,
+      "status": 2,
+      "seconds": 0.11913566710427403,
+      "orthonormalityFrobenius": 1.1685002068697647e-16,
+      "maxCrossReductionFrobenius": 0.035726427274394096,
+      "allOrderedCrossReductions": [
+        0.0336578922823798,
+        0.035726427274394096,
+        0.035726427274394096,
+        0.019614775799732857
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-4",
+      "residualL2": 0.4899756695167293,
+      "nfev": 109,
+      "status": 2,
+      "seconds": 0.12945487489923835,
+      "orthonormalityFrobenius": 9.218551889200055e-16,
+      "maxCrossReductionFrobenius": 0.03909519426791126,
+      "allOrderedCrossReductions": [
+        0.027528071293065472,
+        0.03909519426791126,
+        0.03909519426791126,
+        0.01599018028533027
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-5",
+      "residualL2": 0.4899756695174518,
+      "nfev": 115,
+      "status": 2,
+      "seconds": 0.1252849162556231,
+      "orthonormalityFrobenius": 7.850937218294221e-16,
+      "maxCrossReductionFrobenius": 0.035250720668636694,
+      "allOrderedCrossReductions": [
+        0.03265886140122502,
+        0.035250720668636694,
+        0.035250720668636694,
+        0.022771039379628898
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-6",
+      "residualL2": 0.4899756695173695,
+      "nfev": 82,
+      "status": 2,
+      "seconds": 0.10165550000965595,
+      "orthonormalityFrobenius": 2.291085860597184e-16,
+      "maxCrossReductionFrobenius": 0.03415808575500594,
+      "allOrderedCrossReductions": [
+        0.03415808575500594,
+        0.03315798565021964,
+        0.03315798565021964,
+        0.026545612157835293
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-7",
+      "residualL2": 0.48997566951679494,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.11689870804548264,
+      "orthonormalityFrobenius": 8.095803743782665e-16,
+      "maxCrossReductionFrobenius": 0.039240866429516845,
+      "allOrderedCrossReductions": [
+        0.015354842832292399,
+        0.039240866429516845,
+        0.039240866429516845,
+        0.027475159028748457
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-8",
+      "residualL2": 0.4899756695173794,
+      "nfev": 88,
+      "status": 2,
+      "seconds": 0.10040129069238901,
+      "orthonormalityFrobenius": 9.210545936215894e-16,
+      "maxCrossReductionFrobenius": 0.03640411966833489,
+      "allOrderedCrossReductions": [
+        0.03640411966833489,
+        0.034670017481466454,
+        0.034670017481466454,
+        0.01846799939301824
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-9",
+      "residualL2": 0.48997566951719046,
+      "nfev": 79,
+      "status": 2,
+      "seconds": 0.08705562492832541,
+      "orthonormalityFrobenius": 7.026465198405267e-16,
+      "maxCrossReductionFrobenius": 0.034312782127864414,
+      "allOrderedCrossReductions": [
+        0.02989742591060671,
+        0.034312782127864414,
+        0.034312782127864414,
+        0.028666295340527358
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-10",
+      "residualL2": 0.4899756695171493,
+      "nfev": 80,
+      "status": 2,
+      "seconds": 0.08274679118767381,
+      "orthonormalityFrobenius": 8.678125809581512e-16,
+      "maxCrossReductionFrobenius": 0.03799431781712207,
+      "allOrderedCrossReductions": [
+        0.02629534031041978,
+        0.03799431781712207,
+        0.03799431781712207,
+        0.02217578268166983
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-11",
+      "residualL2": 0.489975669517395,
+      "nfev": 83,
+      "status": 2,
+      "seconds": 0.09355879202485085,
+      "orthonormalityFrobenius": 4.480950664129078e-16,
+      "maxCrossReductionFrobenius": 0.0373038643482166,
+      "allOrderedCrossReductions": [
+        0.021747477036234877,
+        0.0373038643482166,
+        0.0373038643482166,
+        0.028534873430480806
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-12",
+      "residualL2": 0.48997566951681387,
+      "nfev": 90,
+      "status": 2,
+      "seconds": 0.09987141704186797,
+      "orthonormalityFrobenius": 5.983377854290344e-16,
+      "maxCrossReductionFrobenius": 0.037327372495131024,
+      "allOrderedCrossReductions": [
+        0.037327372495131024,
+        0.03344502908418768,
+        0.03344502908418768,
+        0.020973173867754748
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-13",
+      "residualL2": 0.4899756695168302,
+      "nfev": 221,
+      "status": 2,
+      "seconds": 0.2528097089380026,
+      "orthonormalityFrobenius": 5.982457687279441e-16,
+      "maxCrossReductionFrobenius": 0.03499037443237215,
+      "allOrderedCrossReductions": [
+        0.03499037443237215,
+        0.033777337439447386,
+        0.033777337439447386,
+        0.023753017901742147
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-14",
+      "residualL2": 0.48997566951672133,
+      "nfev": 99,
+      "status": 2,
+      "seconds": 0.11352158291265368,
+      "orthonormalityFrobenius": 2.6730609082625943e-16,
+      "maxCrossReductionFrobenius": 0.03664813506670365,
+      "allOrderedCrossReductions": [
+        0.020616453693041756,
+        0.03392803076822959,
+        0.03392803076822959,
+        0.03664813506670365
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-15",
+      "residualL2": 0.489975669516834,
+      "nfev": 91,
+      "status": 2,
+      "seconds": 0.09930579084903002,
+      "orthonormalityFrobenius": 4.990290891795565e-16,
+      "maxCrossReductionFrobenius": 0.03717576616343491,
+      "allOrderedCrossReductions": [
+        0.02735932191547913,
+        0.03717576616343491,
+        0.03717576616343491,
+        0.023616498222863852
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-16",
+      "residualL2": 0.4899756695173735,
+      "nfev": 78,
+      "status": 2,
+      "seconds": 0.08853700011968613,
+      "orthonormalityFrobenius": 8.874276997229507e-16,
+      "maxCrossReductionFrobenius": 0.03781159446267125,
+      "allOrderedCrossReductions": [
+        0.01972148609173615,
+        0.03781159446267125,
+        0.03781159446267125,
+        0.028670158844611993
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-17",
+      "residualL2": 0.4899756695172434,
+      "nfev": 101,
+      "status": 2,
+      "seconds": 0.11116087529808283,
+      "orthonormalityFrobenius": 5.015707090311584e-16,
+      "maxCrossReductionFrobenius": 0.034932539890516125,
+      "allOrderedCrossReductions": [
+        0.022649667211434917,
+        0.034932539890516125,
+        0.034932539890516125,
+        0.03341821104618753
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-18",
+      "residualL2": 0.48997566951721455,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.09045166708528996,
+      "orthonormalityFrobenius": 4.0238316401712907e-16,
+      "maxCrossReductionFrobenius": 0.03977703051078735,
+      "allOrderedCrossReductions": [
+        0.022395854089696732,
+        0.03977703051078735,
+        0.03977703051078734,
+        0.020108473968268065
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-19",
+      "residualL2": 0.4899756695173665,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.11193550005555153,
+      "orthonormalityFrobenius": 5.144142777045036e-16,
+      "maxCrossReductionFrobenius": 0.037317284481178443,
+      "allOrderedCrossReductions": [
+        0.021157417772224858,
+        0.033392606414006404,
+        0.0333926064140064,
+        0.037317284481178443
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-20",
+      "residualL2": 0.4899756695167206,
+      "nfev": 97,
+      "status": 2,
+      "seconds": 0.12037583300843835,
+      "orthonormalityFrobenius": 6.378890124977952e-16,
+      "maxCrossReductionFrobenius": 0.034674617932941874,
+      "allOrderedCrossReductions": [
+        0.03430420582445467,
+        0.034674617932941874,
+        0.034674617932941874,
+        0.022111359304622318
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-21",
+      "residualL2": 0.48997566951680643,
+      "nfev": 87,
+      "status": 2,
+      "seconds": 0.10348958428949118,
+      "orthonormalityFrobenius": 8.283857651566343e-16,
+      "maxCrossReductionFrobenius": 0.03676395260938892,
+      "allOrderedCrossReductions": [
+        0.03286647358305046,
+        0.03676395260938892,
+        0.03676395260938892,
+        0.016940047005647746
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-22",
+      "residualL2": 0.48997566951721594,
+      "nfev": 122,
+      "status": 2,
+      "seconds": 0.14773866720497608,
+      "orthonormalityFrobenius": 2.4951089572088217e-16,
+      "maxCrossReductionFrobenius": 0.03542472220486883,
+      "allOrderedCrossReductions": [
+        0.03542472220486883,
+        0.03531616129788478,
+        0.03531616129788477,
+        0.017915788854343244
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-23",
+      "residualL2": 0.48997566951724925,
+      "nfev": 69,
+      "status": 2,
+      "seconds": 0.07183116627857089,
+      "orthonormalityFrobenius": 4.498099995880036e-16,
+      "maxCrossReductionFrobenius": 0.03717863043070438,
+      "allOrderedCrossReductions": [
+        0.018869681591792368,
+        0.034146970561362615,
+        0.034146970561362615,
+        0.03717863043070438
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-24",
+      "residualL2": 0.4899756695173878,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.11980000045150518,
+      "orthonormalityFrobenius": 2.9096236388747106e-16,
+      "maxCrossReductionFrobenius": 0.035655761481977105,
+      "allOrderedCrossReductions": [
+        0.024173417201001673,
+        0.03327657446000141,
+        0.03327657446000141,
+        0.035655761481977105
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-25",
+      "residualL2": 0.48997566951680216,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.0994794168509543,
+      "orthonormalityFrobenius": 2.284359424704477e-16,
+      "maxCrossReductionFrobenius": 0.03653238211885564,
+      "allOrderedCrossReductions": [
+        0.01865332114867182,
+        0.03455276752637722,
+        0.03455276752637721,
+        0.03653238211885564
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-26",
+      "residualL2": 0.48997566951718347,
+      "nfev": 68,
+      "status": 2,
+      "seconds": 0.07532787509262562,
+      "orthonormalityFrobenius": 4.464503468061605e-16,
+      "maxCrossReductionFrobenius": 0.036520568628268114,
+      "allOrderedCrossReductions": [
+        0.033354438980236836,
+        0.036520568628268114,
+        0.03652056862826811,
+        0.017038971828009807
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-27",
+      "residualL2": 0.48997566951672855,
+      "nfev": 85,
+      "status": 2,
+      "seconds": 0.09937979187816381,
+      "orthonormalityFrobenius": 6.493593739780003e-16,
+      "maxCrossReductionFrobenius": 0.033251209544542734,
+      "allOrderedCrossReductions": [
+        0.03030053348872303,
+        0.033251209544542734,
+        0.03325120954454273,
+        0.030674758451592506
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-28",
+      "residualL2": 0.48997566951682825,
+      "nfev": 109,
+      "status": 2,
+      "seconds": 0.1278898329474032,
+      "orthonormalityFrobenius": 4.971568053755447e-16,
+      "maxCrossReductionFrobenius": 0.03692374775781332,
+      "allOrderedCrossReductions": [
+        0.016689312242199824,
+        0.03692374775781332,
+        0.03692374775781332,
+        0.03263570731238028
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-29",
+      "residualL2": 0.48997566951675775,
+      "nfev": 270,
+      "status": 2,
+      "seconds": 0.32372641703113914,
+      "orthonormalityFrobenius": 8.97392221752422e-16,
+      "maxCrossReductionFrobenius": 0.034572009845633245,
+      "allOrderedCrossReductions": [
+        0.027615685119613227,
+        0.034572009845633245,
+        0.034572009845633245,
+        0.03028655112803208
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-30",
+      "residualL2": 0.4899756695171315,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.12503070896491408,
+      "orthonormalityFrobenius": 7.177361816461791e-16,
+      "maxCrossReductionFrobenius": 0.03362229282382935,
+      "allOrderedCrossReductions": [
+        0.03362229282382935,
+        0.03328187512215088,
+        0.03328187512215088,
+        0.02691698483241537
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-31",
+      "residualL2": 0.48997566951679666,
+      "nfev": 100,
+      "status": 2,
+      "seconds": 0.10639741690829396,
+      "orthonormalityFrobenius": 4.624731835585492e-16,
+      "maxCrossReductionFrobenius": 0.033122808930181984,
+      "allOrderedCrossReductions": [
+        0.02922884986349603,
+        0.033122808930181984,
+        0.03312280893018198,
+        0.0319653273986163
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-32",
+      "residualL2": 0.4899756695168109,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.11938866693526506,
+      "orthonormalityFrobenius": 5.562994445036878e-16,
+      "maxCrossReductionFrobenius": 0.035918126564660285,
+      "allOrderedCrossReductions": [
+        0.03351271347283416,
+        0.03591812656466028,
+        0.035918126564660285,
+        0.01915785021033056
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-33",
+      "residualL2": 0.4899756695173952,
+      "nfev": 86,
+      "status": 2,
+      "seconds": 0.10118354205042124,
+      "orthonormalityFrobenius": 2.5802353673194013e-16,
+      "maxCrossReductionFrobenius": 0.03321103365207246,
+      "allOrderedCrossReductions": [
+        0.03321103365207246,
+        0.03310803800937699,
+        0.03310803800937699,
+        0.02784045848152739
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-34",
+      "residualL2": 0.4899756695168242,
+      "nfev": 101,
+      "status": 2,
+      "seconds": 0.12289545778185129,
+      "orthonormalityFrobenius": 6.024268850600319e-16,
+      "maxCrossReductionFrobenius": 0.033391825700252876,
+      "allOrderedCrossReductions": [
+        0.027165732515861504,
+        0.033391825700252876,
+        0.03339182570025287,
+        0.033201562664174414
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-35",
+      "residualL2": 0.4899756695172064,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.11283195810392499,
+      "orthonormalityFrobenius": 5.055126209550788e-16,
+      "maxCrossReductionFrobenius": 0.0372000597390692,
+      "allOrderedCrossReductions": [
+        0.018853757398467143,
+        0.037200059739069195,
+        0.0372000597390692,
+        0.030776547451535623
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-36",
+      "residualL2": 0.4899756695167153,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.1209745416417718,
+      "orthonormalityFrobenius": 2.631643850704732e-16,
+      "maxCrossReductionFrobenius": 0.03606930206995783,
+      "allOrderedCrossReductions": [
+        0.023538488487102584,
+        0.0332813311881789,
+        0.0332813311881789,
+        0.03606930206995783
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-37",
+      "residualL2": 0.4899756695167819,
+      "nfev": 98,
+      "status": 2,
+      "seconds": 0.1044482090510428,
+      "orthonormalityFrobenius": 4.569561096311944e-16,
+      "maxCrossReductionFrobenius": 0.03366364321797756,
+      "allOrderedCrossReductions": [
+        0.026967320443394248,
+        0.03324057418013846,
+        0.03324057418013846,
+        0.03366364321797756
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-38",
+      "residualL2": 0.4899756695173873,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.11312275007367134,
+      "orthonormalityFrobenius": 5.194481456875475e-16,
+      "maxCrossReductionFrobenius": 0.038670715429081716,
+      "allOrderedCrossReductions": [
+        0.02715358963391126,
+        0.038670715429081716,
+        0.038670715429081716,
+        0.018498174909518283
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-39",
+      "residualL2": 0.48997566951723537,
+      "nfev": 108,
+      "status": 2,
+      "seconds": 0.1293102498166263,
+      "orthonormalityFrobenius": 8.81806510992088e-16,
+      "maxCrossReductionFrobenius": 0.039593098989799416,
+      "allOrderedCrossReductions": [
+        0.02592725029702652,
+        0.039593098989799416,
+        0.03959309898979941,
+        0.01621419235343724
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-40",
+      "residualL2": 0.4899756695174499,
+      "nfev": 127,
+      "status": 2,
+      "seconds": 0.15040687518194318,
+      "orthonormalityFrobenius": 1.004749868646746e-15,
+      "maxCrossReductionFrobenius": 0.036697044288247736,
+      "allOrderedCrossReductions": [
+        0.036697044288247736,
+        0.033617703322592785,
+        0.033617703322592785,
+        0.02152614935470543
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-41",
+      "residualL2": 0.4899756695174121,
+      "nfev": 101,
+      "status": 2,
+      "seconds": 0.1187841659411788,
+      "orthonormalityFrobenius": 2.405816372796521e-16,
+      "maxCrossReductionFrobenius": 0.036719172694053066,
+      "allOrderedCrossReductions": [
+        0.036719172694053066,
+        0.034389093058247715,
+        0.034389093058247715,
+        0.01888997906665737
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-42",
+      "residualL2": 0.48997566951682153,
+      "nfev": 90,
+      "status": 2,
+      "seconds": 0.1024709576740861,
+      "orthonormalityFrobenius": 4.465421909331049e-16,
+      "maxCrossReductionFrobenius": 0.03555893767773623,
+      "allOrderedCrossReductions": [
+        0.017976053181902922,
+        0.035233310140244334,
+        0.03523331014024433,
+        0.03555893767773623
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-43",
+      "residualL2": 0.4899756695173813,
+      "nfev": 71,
+      "status": 2,
+      "seconds": 0.0854719583876431,
+      "orthonormalityFrobenius": 2.4886226424731926e-16,
+      "maxCrossReductionFrobenius": 0.04002972033576557,
+      "allOrderedCrossReductions": [
+        0.024143555967311197,
+        0.04002972033576557,
+        0.04002972033576557,
+        0.016813092210947945
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-44",
+      "residualL2": 0.48997566951655985,
+      "nfev": 54,
+      "status": 2,
+      "seconds": 0.05101200006902218,
+      "orthonormalityFrobenius": 3.188642154289627e-16,
+      "maxCrossReductionFrobenius": 0.035751647066518295,
+      "allOrderedCrossReductions": [
+        0.035751647066518295,
+        0.034878660589869076,
+        0.034878660589869076,
+        0.018950574814753686
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-45",
+      "residualL2": 0.4899756695167247,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.11456945911049843,
+      "orthonormalityFrobenius": 9.945747891879667e-16,
+      "maxCrossReductionFrobenius": 0.035368984694344775,
+      "allOrderedCrossReductions": [
+        0.035368984694344775,
+        0.03324101155614426,
+        0.03324101155614426,
+        0.024687126791944913
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-46",
+      "residualL2": 0.48997566951671945,
+      "nfev": 106,
+      "status": 2,
+      "seconds": 0.12257241597399116,
+      "orthonormalityFrobenius": 5.171125988312287e-16,
+      "maxCrossReductionFrobenius": 0.03669305505342423,
+      "allOrderedCrossReductions": [
+        0.02061821543113816,
+        0.03390322923304176,
+        0.033903229233041766,
+        0.03669305505342423
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-47",
+      "residualL2": 0.48997566951716715,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.09265087498351932,
+      "orthonormalityFrobenius": 4.46309080807993e-16,
+      "maxCrossReductionFrobenius": 0.03556288233519837,
+      "allOrderedCrossReductions": [
+        0.03556288233519837,
+        0.03397159799411613,
+        0.03397159799411613,
+        0.022304463309558355
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-48",
+      "residualL2": 0.48997566951677934,
+      "nfev": 81,
+      "status": 2,
+      "seconds": 0.09070795821025968,
+      "orthonormalityFrobenius": 2.299342921748615e-16,
+      "maxCrossReductionFrobenius": 0.03488776853326508,
+      "allOrderedCrossReductions": [
+        0.03406198306434587,
+        0.03488776853326508,
+        0.03488776853326508,
+        0.02181323642111346
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-49",
+      "residualL2": 0.4899756695174087,
+      "nfev": 91,
+      "status": 2,
+      "seconds": 0.11005833279341459,
+      "orthonormalityFrobenius": 3.389629487989036e-16,
+      "maxCrossReductionFrobenius": 0.038690517180666475,
+      "allOrderedCrossReductions": [
+        0.018203585254990252,
+        0.038690517180666475,
+        0.038690517180666475,
+        0.027295890405695248
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-50",
+      "residualL2": 0.4899756695167983,
+      "nfev": 101,
+      "status": 2,
+      "seconds": 0.11859129182994366,
+      "orthonormalityFrobenius": 4.938708740411121e-16,
+      "maxCrossReductionFrobenius": 0.034940442144474074,
+      "allOrderedCrossReductions": [
+        0.034940442144474074,
+        0.034812868984318984,
+        0.034812868984318984,
+        0.02063110659943414
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-51",
+      "residualL2": 0.4899756695168166,
+      "nfev": 103,
+      "status": 2,
+      "seconds": 0.1248221667483449,
+      "orthonormalityFrobenius": 4.977367662568939e-16,
+      "maxCrossReductionFrobenius": 0.03580872765419947,
+      "allOrderedCrossReductions": [
+        0.017939588652530085,
+        0.03580872765419947,
+        0.03580872765419947,
+        0.03440916182831692
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-52",
+      "residualL2": 0.48997566951676935,
+      "nfev": 88,
+      "status": 2,
+      "seconds": 0.1044853338971734,
+      "orthonormalityFrobenius": 4.1378957296451605e-16,
+      "maxCrossReductionFrobenius": 0.037413147886880424,
+      "allOrderedCrossReductions": [
+        0.02049119836702447,
+        0.03354634054427299,
+        0.03354634054427299,
+        0.037413147886880424
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-53",
+      "residualL2": 0.48997566951734467,
+      "nfev": 82,
+      "status": 2,
+      "seconds": 0.09591629216447473,
+      "orthonormalityFrobenius": 4.1383842000316064e-16,
+      "maxCrossReductionFrobenius": 0.03322655992058549,
+      "allOrderedCrossReductions": [
+        0.02963948856302445,
+        0.03322655992058549,
+        0.03322655992058549,
+        0.0313662126231671
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-54",
+      "residualL2": 0.4899756695168119,
+      "nfev": 347,
+      "status": 2,
+      "seconds": 0.4101556669920683,
+      "orthonormalityFrobenius": 5.043721122892991e-16,
+      "maxCrossReductionFrobenius": 0.040608616136999856,
+      "allOrderedCrossReductions": [
+        0.017156970897346788,
+        0.040608616136999856,
+        0.040608616136999856,
+        0.02186018657910055
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-55",
+      "residualL2": 0.48997566951679894,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.108988624997437,
+      "orthonormalityFrobenius": 6.308512671350714e-16,
+      "maxCrossReductionFrobenius": 0.03683693221943508,
+      "allOrderedCrossReductions": [
+        0.01655553656524429,
+        0.03683693221943508,
+        0.03683693221943508,
+        0.032898963598287485
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-56",
+      "residualL2": 0.4899756695167302,
+      "nfev": 109,
+      "status": 2,
+      "seconds": 0.1274159997701645,
+      "orthonormalityFrobenius": 4.509426968212447e-16,
+      "maxCrossReductionFrobenius": 0.035514336382703675,
+      "allOrderedCrossReductions": [
+        0.020295181453431885,
+        0.035514336382703675,
+        0.035514336382703675,
+        0.033703387381502525
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-57",
+      "residualL2": 0.4899756695173951,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.11803079210221767,
+      "orthonormalityFrobenius": 3.740222827660146e-16,
+      "maxCrossReductionFrobenius": 0.03741155318979015,
+      "allOrderedCrossReductions": [
+        0.020956676722914565,
+        0.03340315577835782,
+        0.033403155778357826,
+        0.03741155318979015
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-58",
+      "residualL2": 0.4899756695167558,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.11330924974754453,
+      "orthonormalityFrobenius": 6.967010876418894e-17,
+      "maxCrossReductionFrobenius": 0.03952452278204234,
+      "allOrderedCrossReductions": [
+        0.026508275593778177,
+        0.03952452278204234,
+        0.03952452278204233,
+        0.015597572232108246
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-59",
+      "residualL2": 0.48997566951718113,
+      "nfev": 109,
+      "status": 2,
+      "seconds": 0.11826504208147526,
+      "orthonormalityFrobenius": 7.132243144184207e-16,
+      "maxCrossReductionFrobenius": 0.03640496452304625,
+      "allOrderedCrossReductions": [
+        0.01931082508880306,
+        0.03640496452304625,
+        0.03640496452304625,
+        0.032354258718819
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-60",
+      "residualL2": 0.48997566951742905,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.10746724996715784,
+      "orthonormalityFrobenius": 7.140005635243018e-16,
+      "maxCrossReductionFrobenius": 0.036981406766565236,
+      "allOrderedCrossReductions": [
+        0.023954575917434447,
+        0.036981406766565236,
+        0.03698140676656523,
+        0.02759126233490886
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-61",
+      "residualL2": 0.4899756695173646,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.10898170806467533,
+      "orthonormalityFrobenius": 1.651150145730654e-16,
+      "maxCrossReductionFrobenius": 0.0348039362156378,
+      "allOrderedCrossReductions": [
+        0.029415785059299322,
+        0.0348039362156378,
+        0.0348039362156378,
+        0.027971986198378127
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-62",
+      "residualL2": 0.4899756695166975,
+      "nfev": 126,
+      "status": 2,
+      "seconds": 0.15213841712102294,
+      "orthonormalityFrobenius": 5.015366170034327e-16,
+      "maxCrossReductionFrobenius": 0.036561092347062035,
+      "allOrderedCrossReductions": [
+        0.01848632664758244,
+        0.03458244680428485,
+        0.03458244680428485,
+        0.036561092347062035
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-63",
+      "residualL2": 0.48997566951672483,
+      "nfev": 115,
+      "status": 2,
+      "seconds": 0.13604820799082518,
+      "orthonormalityFrobenius": 4.630979493473892e-16,
+      "maxCrossReductionFrobenius": 0.039691379061048145,
+      "allOrderedCrossReductions": [
+        0.016305988705631613,
+        0.039691379061048145,
+        0.039691379061048145,
+        0.025566630570484535
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-64",
+      "residualL2": 0.48997566951672744,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.11835920810699463,
+      "orthonormalityFrobenius": 4.084276533758227e-16,
+      "maxCrossReductionFrobenius": 0.03888965111966923,
+      "allOrderedCrossReductions": [
+        0.025469182004674993,
+        0.03888965111966923,
+        0.03888965111966923,
+        0.01992134143688741
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-65",
+      "residualL2": 0.4899756695168093,
+      "nfev": 115,
+      "status": 2,
+      "seconds": 0.13176541682332754,
+      "orthonormalityFrobenius": 5.1688628826019595e-16,
+      "maxCrossReductionFrobenius": 0.037668847889868094,
+      "allOrderedCrossReductions": [
+        0.01602256354578679,
+        0.037668847889868094,
+        0.037668847889868094,
+        0.031236870408666864
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-66",
+      "residualL2": 0.48997566951674115,
+      "nfev": 87,
+      "status": 2,
+      "seconds": 0.10156058380380273,
+      "orthonormalityFrobenius": 7.063745736010334e-16,
+      "maxCrossReductionFrobenius": 0.03603976916681997,
+      "allOrderedCrossReductions": [
+        0.03603976916681997,
+        0.0335021728733915,
+        0.0335021728733915,
+        0.0229497903373565
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-67",
+      "residualL2": 0.48997566951720606,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.11836687475442886,
+      "orthonormalityFrobenius": 4.0427545297817466e-16,
+      "maxCrossReductionFrobenius": 0.036793033034221954,
+      "allOrderedCrossReductions": [
+        0.036793033034221954,
+        0.033676381978977925,
+        0.033676381978977925,
+        0.02117602965162773
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-68",
+      "residualL2": 0.48997566951717214,
+      "nfev": 150,
+      "status": 2,
+      "seconds": 0.1686442499049008,
+      "orthonormalityFrobenius": 3.334908975510589e-16,
+      "maxCrossReductionFrobenius": 0.03549173272921878,
+      "allOrderedCrossReductions": [
+        0.03549173272921878,
+        0.03514838883157522,
+        0.03514838883157522,
+        0.01843549078955238
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-69",
+      "residualL2": 0.48997566951673444,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.11301579233258963,
+      "orthonormalityFrobenius": 9.608078098306204e-17,
+      "maxCrossReductionFrobenius": 0.03512004319740033,
+      "allOrderedCrossReductions": [
+        0.03301112154920365,
+        0.03512004319740032,
+        0.03512004319740033,
+        0.02266671571334706
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-70",
+      "residualL2": 0.4899756695167394,
+      "nfev": 217,
+      "status": 2,
+      "seconds": 0.24792666593566537,
+      "orthonormalityFrobenius": 5.209933332382262e-16,
+      "maxCrossReductionFrobenius": 0.0360152444799214,
+      "allOrderedCrossReductions": [
+        0.02161084668983633,
+        0.0360152444799214,
+        0.0360152444799214,
+        0.03176671765714574
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-71",
+      "residualL2": 0.48997566951670213,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.12017583288252354,
+      "orthonormalityFrobenius": 6.672191362639568e-16,
+      "maxCrossReductionFrobenius": 0.03367164607753592,
+      "allOrderedCrossReductions": [
+        0.027886454775871986,
+        0.03367164607753592,
+        0.03367164607753592,
+        0.03201773166244405
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-72",
+      "residualL2": 0.48997566951742166,
+      "nfev": 100,
+      "status": 2,
+      "seconds": 0.11281199986115098,
+      "orthonormalityFrobenius": 7.797504026881739e-16,
+      "maxCrossReductionFrobenius": 0.03608510881228751,
+      "allOrderedCrossReductions": [
+        0.03368363093725947,
+        0.03608510881228751,
+        0.03608510881228751,
+        0.018206901098486477
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-73",
+      "residualL2": 0.4899756695171739,
+      "nfev": 83,
+      "status": 2,
+      "seconds": 0.08962783357128501,
+      "orthonormalityFrobenius": 6.324982245149631e-16,
+      "maxCrossReductionFrobenius": 0.039666972304502855,
+      "allOrderedCrossReductions": [
+        0.01579905360999105,
+        0.039666972304502855,
+        0.039666972304502855,
+        0.025957640919865542
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-74",
+      "residualL2": 0.489975669516729,
+      "nfev": 108,
+      "status": 2,
+      "seconds": 0.1444213753566146,
+      "orthonormalityFrobenius": 1.1586870622769985e-16,
+      "maxCrossReductionFrobenius": 0.03323837019907555,
+      "allOrderedCrossReductions": [
+        0.02880203060272193,
+        0.03323837019907555,
+        0.03323837019907555,
+        0.032112513668903976
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-75",
+      "residualL2": 0.4899756695166945,
+      "nfev": 787,
+      "status": 2,
+      "seconds": 0.9345673341304064,
+      "orthonormalityFrobenius": 4.741350092628054e-16,
+      "maxCrossReductionFrobenius": 0.037965560796345756,
+      "allOrderedCrossReductions": [
+        0.01938510860347124,
+        0.03356473417173723,
+        0.033564734171737234,
+        0.037965560796345756
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-76",
+      "residualL2": 0.48997566951679977,
+      "nfev": 92,
+      "status": 2,
+      "seconds": 0.10682662483304739,
+      "orthonormalityFrobenius": 8.763609589949243e-16,
+      "maxCrossReductionFrobenius": 0.03617914985578314,
+      "allOrderedCrossReductions": [
+        0.019571648367101582,
+        0.034484535793876975,
+        0.03448453579387698,
+        0.03617914985578314
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-77",
+      "residualL2": 0.48997566951684157,
+      "nfev": 122,
+      "status": 2,
+      "seconds": 0.14104374963790178,
+      "orthonormalityFrobenius": 5.49078143095201e-17,
+      "maxCrossReductionFrobenius": 0.03501918407244978,
+      "allOrderedCrossReductions": [
+        0.02341715423963595,
+        0.03387951053592083,
+        0.03387951053592082,
+        0.03501918407244978
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-78",
+      "residualL2": 0.48997566951671473,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.11411241674795747,
+      "orthonormalityFrobenius": 7.775524948108687e-16,
+      "maxCrossReductionFrobenius": 0.03351491352251959,
+      "allOrderedCrossReductions": [
+        0.03351491352251959,
+        0.03310072991316229,
+        0.03310072991316229,
+        0.027491506503306517
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-79",
+      "residualL2": 0.4899756695167535,
+      "nfev": 99,
+      "status": 2,
+      "seconds": 0.11132437502965331,
+      "orthonormalityFrobenius": 3.1626976673954267e-16,
+      "maxCrossReductionFrobenius": 0.03608149542235628,
+      "allOrderedCrossReductions": [
+        0.028065400557989097,
+        0.03608149542235627,
+        0.03608149542235628,
+        0.026056350265356108
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-80",
+      "residualL2": 0.48997566951680976,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.10403399961069226,
+      "orthonormalityFrobenius": 6.709968721158662e-16,
+      "maxCrossReductionFrobenius": 0.03922776955062814,
+      "allOrderedCrossReductions": [
+        0.026929784155688842,
+        0.03922776955062814,
+        0.03922776955062814,
+        0.016355422527055047
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-81",
+      "residualL2": 0.48997566951721255,
+      "nfev": 97,
+      "status": 2,
+      "seconds": 0.11236225022003055,
+      "orthonormalityFrobenius": 1.2090897107962576e-16,
+      "maxCrossReductionFrobenius": 0.03778913525622322,
+      "allOrderedCrossReductions": [
+        0.019343833489318587,
+        0.0336760025563085,
+        0.0336760025563085,
+        0.03778913525622322
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-82",
+      "residualL2": 0.48997566951685007,
+      "nfev": 75,
+      "status": 2,
+      "seconds": 0.08353579184040427,
+      "orthonormalityFrobenius": 2.858213811339875e-17,
+      "maxCrossReductionFrobenius": 0.03439888411860263,
+      "allOrderedCrossReductions": [
+        0.029048435984866547,
+        0.03439888411860263,
+        0.034398884118602625,
+        0.02932525764258787
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-83",
+      "residualL2": 0.4899756695173674,
+      "nfev": 83,
+      "status": 2,
+      "seconds": 0.100016666110605,
+      "orthonormalityFrobenius": 4.553579368802155e-16,
+      "maxCrossReductionFrobenius": 0.03736929847933965,
+      "allOrderedCrossReductions": [
+        0.017486014109827724,
+        0.03736929847933965,
+        0.03736929847933965,
+        0.031171441158042205
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-84",
+      "residualL2": 0.4899756695171816,
+      "nfev": 81,
+      "status": 2,
+      "seconds": 0.09224837506189942,
+      "orthonormalityFrobenius": 2.4917304360249224e-16,
+      "maxCrossReductionFrobenius": 0.03664602775719669,
+      "allOrderedCrossReductions": [
+        0.03324716375155715,
+        0.036646027757196685,
+        0.03664602775719669,
+        0.016706586014037867
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-85",
+      "residualL2": 0.4899756695167229,
+      "nfev": 141,
+      "status": 2,
+      "seconds": 0.16394683392718434,
+      "orthonormalityFrobenius": 8.923232560645935e-16,
+      "maxCrossReductionFrobenius": 0.036447708908427925,
+      "allOrderedCrossReductions": [
+        0.02040399296266767,
+        0.0340997843944626,
+        0.0340997843944626,
+        0.036447708908427925
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-86",
+      "residualL2": 0.48997566951723837,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.12001112522557378,
+      "orthonormalityFrobenius": 1.13697998169174e-16,
+      "maxCrossReductionFrobenius": 0.034106665094966335,
+      "allOrderedCrossReductions": [
+        0.029173358053394067,
+        0.034106665094966335,
+        0.034106665094966335,
+        0.029878669893244378
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-87",
+      "residualL2": 0.4899756695173813,
+      "nfev": 88,
+      "status": 2,
+      "seconds": 0.1029330831952393,
+      "orthonormalityFrobenius": 2.2323857581555474e-16,
+      "maxCrossReductionFrobenius": 0.03760356317994908,
+      "allOrderedCrossReductions": [
+        0.026075704199455516,
+        0.03760356317994908,
+        0.037603563179949076,
+        0.023713922113843412
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-88",
+      "residualL2": 0.4899756695172073,
+      "nfev": 85,
+      "status": 2,
+      "seconds": 0.10404920903965831,
+      "orthonormalityFrobenius": 5.699591347306922e-16,
+      "maxCrossReductionFrobenius": 0.035304131856761706,
+      "allOrderedCrossReductions": [
+        0.030339284236143356,
+        0.0353041318567617,
+        0.035304131856761706,
+        0.025634168216108175
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-89",
+      "residualL2": 0.48997566951673066,
+      "nfev": 107,
+      "status": 2,
+      "seconds": 0.12150087486952543,
+      "orthonormalityFrobenius": 6.807213335523863e-16,
+      "maxCrossReductionFrobenius": 0.03622791528375025,
+      "allOrderedCrossReductions": [
+        0.0207681124550634,
+        0.03622791528375025,
+        0.036227915283750245,
+        0.0318451048501745
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-90",
+      "residualL2": 0.4899756695172496,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.10144016705453396,
+      "orthonormalityFrobenius": 4.798351890232256e-16,
+      "maxCrossReductionFrobenius": 0.03963881323983004,
+      "allOrderedCrossReductions": [
+        0.023273112697057077,
+        0.03963881323983004,
+        0.03963881323983004,
+        0.01965299363940578
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-91",
+      "residualL2": 0.48997566951680094,
+      "nfev": 121,
+      "status": 2,
+      "seconds": 0.13333250023424625,
+      "orthonormalityFrobenius": 2.2887469214833375e-16,
+      "maxCrossReductionFrobenius": 0.03695049547810162,
+      "allOrderedCrossReductions": [
+        0.01766170138624944,
+        0.03695049547810162,
+        0.03695049547810162,
+        0.03205830451574589
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-92",
+      "residualL2": 0.4899756695167489,
+      "nfev": 122,
+      "status": 2,
+      "seconds": 0.13794720824807882,
+      "orthonormalityFrobenius": 4.442406689367409e-16,
+      "maxCrossReductionFrobenius": 0.036232328848096775,
+      "allOrderedCrossReductions": [
+        0.021451589084755925,
+        0.036232328848096775,
+        0.036232328848096775,
+        0.03137857598226679
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-93",
+      "residualL2": 0.4899756695167946,
+      "nfev": 116,
+      "status": 2,
+      "seconds": 0.13204995775595307,
+      "orthonormalityFrobenius": 3.1419077310532324e-16,
+      "maxCrossReductionFrobenius": 0.04035193829913552,
+      "allOrderedCrossReductions": [
+        0.01690692019536382,
+        0.04035193829913552,
+        0.04035193829913551,
+        0.022977096762786312
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-94",
+      "residualL2": 0.48997566951682187,
+      "nfev": 110,
+      "status": 2,
+      "seconds": 0.1245099576190114,
+      "orthonormalityFrobenius": 4.80187066731427e-16,
+      "maxCrossReductionFrobenius": 0.033500681981278466,
+      "allOrderedCrossReductions": [
+        0.030261902109992515,
+        0.033500681981278466,
+        0.033500681981278466,
+        0.030165787339591018
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-95",
+      "residualL2": 0.48997566951682947,
+      "nfev": 111,
+      "status": 2,
+      "seconds": 0.13086274964734912,
+      "orthonormalityFrobenius": 1.049054913288458e-15,
+      "maxCrossReductionFrobenius": 0.03631912994664148,
+      "allOrderedCrossReductions": [
+        0.021936161595200215,
+        0.03631912994664148,
+        0.03631912994664148,
+        0.030838212421862632
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-96",
+      "residualL2": 0.4899756695168274,
+      "nfev": 133,
+      "status": 2,
+      "seconds": 0.15224162489175797,
+      "orthonormalityFrobenius": 4.990511660115741e-16,
+      "maxCrossReductionFrobenius": 0.03640963588882084,
+      "allOrderedCrossReductions": [
+        0.03640963588882084,
+        0.03468835580223744,
+        0.03468835580223745,
+        0.018388126429324553
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-97",
+      "residualL2": 0.4899756695168229,
+      "nfev": 87,
+      "status": 2,
+      "seconds": 0.10418079188093543,
+      "orthonormalityFrobenius": 4.98080979825292e-16,
+      "maxCrossReductionFrobenius": 0.03703553325152589,
+      "allOrderedCrossReductions": [
+        0.03703553325152589,
+        0.03359510996726802,
+        0.03359510996726803,
+        0.021010777121728403
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-98",
+      "residualL2": 0.48997566951738575,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.10975416610017419,
+      "orthonormalityFrobenius": 5.559641573973067e-16,
+      "maxCrossReductionFrobenius": 0.03966297115075435,
+      "allOrderedCrossReductions": [
+        0.015437473524341463,
+        0.03966297115075435,
+        0.03966297115075435,
+        0.026186427459323553
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-99",
+      "residualL2": 0.48997566951677457,
+      "nfev": 116,
+      "status": 2,
+      "seconds": 0.12921437481418252,
+      "orthonormalityFrobenius": 6.345878868876284e-16,
+      "maxCrossReductionFrobenius": 0.037481997616633296,
+      "allOrderedCrossReductions": [
+        0.02750429563677088,
+        0.037481997616633296,
+        0.037481997616633296,
+        0.02245132931487599
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-100",
+      "residualL2": 0.4899756695167305,
+      "nfev": 109,
+      "status": 2,
+      "seconds": 0.1325853751040995,
+      "orthonormalityFrobenius": 3.1905844453636464e-16,
+      "maxCrossReductionFrobenius": 0.03519350739845663,
+      "allOrderedCrossReductions": [
+        0.024534960500114188,
+        0.03519350739845663,
+        0.03519350739845663,
+        0.03148362740750163
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-101",
+      "residualL2": 0.48997566951659766,
+      "nfev": 69,
+      "status": 2,
+      "seconds": 0.06757625006139278,
+      "orthonormalityFrobenius": 2.610478055348102e-16,
+      "maxCrossReductionFrobenius": 0.03445130104901565,
+      "allOrderedCrossReductions": [
+        0.02368077618997048,
+        0.03445130104901565,
+        0.03445130104901564,
+        0.033701388290711815
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-102",
+      "residualL2": 0.4899756695173848,
+      "nfev": 99,
+      "status": 2,
+      "seconds": 0.11212012497708201,
+      "orthonormalityFrobenius": 5.032080416930722e-16,
+      "maxCrossReductionFrobenius": 0.03580239123922807,
+      "allOrderedCrossReductions": [
+        0.03580239123922807,
+        0.03334542523583319,
+        0.03334542523583319,
+        0.023763467595586486
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-103",
+      "residualL2": 0.48997566951735533,
+      "nfev": 74,
+      "status": 2,
+      "seconds": 0.09167250012978911,
+      "orthonormalityFrobenius": 4.488945007698293e-16,
+      "maxCrossReductionFrobenius": 0.03400498518983789,
+      "allOrderedCrossReductions": [
+        0.024885177226947337,
+        0.03400498518983789,
+        0.03400498518983789,
+        0.03374014029153214
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-104",
+      "residualL2": 0.48997566951681765,
+      "nfev": 91,
+      "status": 2,
+      "seconds": 0.10627583274617791,
+      "orthonormalityFrobenius": 5.596743625431357e-16,
+      "maxCrossReductionFrobenius": 0.033359793386568096,
+      "allOrderedCrossReductions": [
+        0.030184969764713653,
+        0.033359793386568096,
+        0.033359793386568096,
+        0.030552656011039275
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-105",
+      "residualL2": 0.4899756695173741,
+      "nfev": 515,
+      "status": 2,
+      "seconds": 0.6190237500704825,
+      "orthonormalityFrobenius": 4.541308560961822e-16,
+      "maxCrossReductionFrobenius": 0.03307390791729435,
+      "allOrderedCrossReductions": [
+        0.028580290828461998,
+        0.033073907917294344,
+        0.03307390791729435,
+        0.032645805196786254
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-106",
+      "residualL2": 0.4899756695172399,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.09553420823067427,
+      "orthonormalityFrobenius": 2.492306816935287e-16,
+      "maxCrossReductionFrobenius": 0.038464385227063386,
+      "allOrderedCrossReductions": [
+        0.016923037632649896,
+        0.038464385227063386,
+        0.038464385227063386,
+        0.028721801566378997
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-107",
+      "residualL2": 0.4899756695173653,
+      "nfev": 82,
+      "status": 2,
+      "seconds": 0.09779391717165709,
+      "orthonormalityFrobenius": 7.5810686816543975e-16,
+      "maxCrossReductionFrobenius": 0.03875244562895993,
+      "allOrderedCrossReductions": [
+        0.016537455494815532,
+        0.03875244562895993,
+        0.03875244562895993,
+        0.028166569290004072
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-108",
+      "residualL2": 0.4899756695168313,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.10958054102957249,
+      "orthonormalityFrobenius": 8.933871549082865e-16,
+      "maxCrossReductionFrobenius": 0.03351542362024274,
+      "allOrderedCrossReductions": [
+        0.029214031767070464,
+        0.03351542362024274,
+        0.03351542362024274,
+        0.031149991137437605
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-109",
+      "residualL2": 0.4899756695167872,
+      "nfev": 113,
+      "status": 2,
+      "seconds": 0.12405624985694885,
+      "orthonormalityFrobenius": 8.009339528657498e-16,
+      "maxCrossReductionFrobenius": 0.038576564110513044,
+      "allOrderedCrossReductions": [
+        0.01803792565854443,
+        0.038576564110513044,
+        0.03857656411051304,
+        0.027725068575569535
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-110",
+      "residualL2": 0.48997566951736415,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.10317025007680058,
+      "orthonormalityFrobenius": 1.941440749328099e-16,
+      "maxCrossReductionFrobenius": 0.03738467928682288,
+      "allOrderedCrossReductions": [
+        0.03738467928682288,
+        0.03340408284051133,
+        0.03340408284051133,
+        0.021001604782823688
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-111",
+      "residualL2": 0.4899756695167864,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.0973008330911398,
+      "orthonormalityFrobenius": 8.979477852220517e-16,
+      "maxCrossReductionFrobenius": 0.03617498844766774,
+      "allOrderedCrossReductions": [
+        0.023375263197988043,
+        0.03328149677631566,
+        0.03328149677631566,
+        0.03617498844766774
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-112",
+      "residualL2": 0.4899756695167466,
+      "nfev": 78,
+      "status": 2,
+      "seconds": 0.09079608414322138,
+      "orthonormalityFrobenius": 4.146334794688667e-16,
+      "maxCrossReductionFrobenius": 0.037772150122684006,
+      "allOrderedCrossReductions": [
+        0.02019057313052217,
+        0.0334361643205914,
+        0.0334361643205914,
+        0.037772150122684006
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-113",
+      "residualL2": 0.4899756695167162,
+      "nfev": 87,
+      "status": 2,
+      "seconds": 0.10327937500551343,
+      "orthonormalityFrobenius": 4.97381590082264e-16,
+      "maxCrossReductionFrobenius": 0.037835731383411134,
+      "allOrderedCrossReductions": [
+        0.020003689920433956,
+        0.03345636204488667,
+        0.03345636204488667,
+        0.037835731383411134
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-114",
+      "residualL2": 0.4899756695167121,
+      "nfev": 83,
+      "status": 2,
+      "seconds": 0.10004883399233222,
+      "orthonormalityFrobenius": 6.688698435050097e-16,
+      "maxCrossReductionFrobenius": 0.03665574675486452,
+      "allOrderedCrossReductions": [
+        0.029679090050374342,
+        0.036655746754864514,
+        0.03665574675486452,
+        0.022410055365810373
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-115",
+      "residualL2": 0.4899756695171781,
+      "nfev": 111,
+      "status": 2,
+      "seconds": 0.12668474996462464,
+      "orthonormalityFrobenius": 1.1363687196549184e-16,
+      "maxCrossReductionFrobenius": 0.035185761691397976,
+      "allOrderedCrossReductions": [
+        0.035185761691397976,
+        0.034707822004757444,
+        0.034707822004757444,
+        0.020568008403881944
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-116",
+      "residualL2": 0.489975669516723,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.1113765831105411,
+      "orthonormalityFrobenius": 4.641282169943792e-16,
+      "maxCrossReductionFrobenius": 0.03585987976252221,
+      "allOrderedCrossReductions": [
+        0.01938601303856596,
+        0.03585987976252221,
+        0.03585987976252221,
+        0.03350626131583348
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-117",
+      "residualL2": 0.4899756695174485,
+      "nfev": 90,
+      "status": 2,
+      "seconds": 0.1036094999872148,
+      "orthonormalityFrobenius": 5.149358545757586e-16,
+      "maxCrossReductionFrobenius": 0.03828065054381003,
+      "allOrderedCrossReductions": [
+        0.027123712604968667,
+        0.03828065054381003,
+        0.03828065054381003,
+        0.02009565117712623
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-118",
+      "residualL2": 0.4899756695172014,
+      "nfev": 116,
+      "status": 2,
+      "seconds": 0.13042087480425835,
+      "orthonormalityFrobenius": 5.491514943794259e-16,
+      "maxCrossReductionFrobenius": 0.03981950897056375,
+      "allOrderedCrossReductions": [
+        0.02542749617042698,
+        0.03981950897056375,
+        0.03981950897056375,
+        0.01589354445544046
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-119",
+      "residualL2": 0.48997566951724336,
+      "nfev": 147,
+      "status": 2,
+      "seconds": 0.174622249789536,
+      "orthonormalityFrobenius": 5.566403108450201e-16,
+      "maxCrossReductionFrobenius": 0.03816624226369086,
+      "allOrderedCrossReductions": [
+        0.021855208402316174,
+        0.03816624226369086,
+        0.03816624226369086,
+        0.0260648175510144
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-120",
+      "residualL2": 0.4899756695167242,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.12430587504059076,
+      "orthonormalityFrobenius": 9.992798691914526e-16,
+      "maxCrossReductionFrobenius": 0.0360980891281089,
+      "allOrderedCrossReductions": [
+        0.01716434616739806,
+        0.0360980891281089,
+        0.0360980891281089,
+        0.0341992713400086
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-121",
+      "residualL2": 0.4899756695167184,
+      "nfev": 101,
+      "status": 2,
+      "seconds": 0.12094999989494681,
+      "orthonormalityFrobenius": 1.130334505254371e-16,
+      "maxCrossReductionFrobenius": 0.03599605303200134,
+      "allOrderedCrossReductions": [
+        0.020513921861149725,
+        0.03430606494078854,
+        0.034306064940788535,
+        0.03599605303200134
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-122",
+      "residualL2": 0.48997566951737354,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.09842412499710917,
+      "orthonormalityFrobenius": 4.981053789415798e-16,
+      "maxCrossReductionFrobenius": 0.036562267266913855,
+      "allOrderedCrossReductions": [
+        0.021681909516868655,
+        0.03364107446724152,
+        0.03364107446724152,
+        0.036562267266913855
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-123",
+      "residualL2": 0.48997566951716376,
+      "nfev": 92,
+      "status": 2,
+      "seconds": 0.10554133402183652,
+      "orthonormalityFrobenius": 1.2837623387719247e-16,
+      "maxCrossReductionFrobenius": 0.03767597357803768,
+      "allOrderedCrossReductions": [
+        0.03767597357803768,
+        0.03351835184678358,
+        0.03351835184678358,
+        0.020097514247893907
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-124",
+      "residualL2": 0.4899756695174443,
+      "nfev": 88,
+      "status": 2,
+      "seconds": 0.10277387499809265,
+      "orthonormalityFrobenius": 6.814840962519271e-16,
+      "maxCrossReductionFrobenius": 0.036072069545211805,
+      "allOrderedCrossReductions": [
+        0.0339612896271774,
+        0.0360720695452118,
+        0.036072069545211805,
+        0.01773669981315551
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-125",
+      "residualL2": 0.4899756695172324,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.1086287503130734,
+      "orthonormalityFrobenius": 7.135627184491212e-16,
+      "maxCrossReductionFrobenius": 0.03324889394233944,
+      "allOrderedCrossReductions": [
+        0.028105973612738422,
+        0.03324889394233944,
+        0.03324889394233944,
+        0.03270202667409915
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-126",
+      "residualL2": 0.4899756695173852,
+      "nfev": 83,
+      "status": 2,
+      "seconds": 0.10274866595864296,
+      "orthonormalityFrobenius": 9.953992223969084e-16,
+      "maxCrossReductionFrobenius": 0.03681180997878514,
+      "allOrderedCrossReductions": [
+        0.03681180997878514,
+        0.03336834131637794,
+        0.033368341316377934,
+        0.02209853796137417
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-127",
+      "residualL2": 0.4899756695167192,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.11866637505590916,
+      "orthonormalityFrobenius": 6.701527159819564e-16,
+      "maxCrossReductionFrobenius": 0.036413071913022586,
+      "allOrderedCrossReductions": [
+        0.027279017406520868,
+        0.036413071913022586,
+        0.036413071913022586,
+        0.02596883866132551
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-128",
+      "residualL2": 0.48997566951718274,
+      "nfev": 129,
+      "status": 2,
+      "seconds": 0.14335166616365314,
+      "orthonormalityFrobenius": 2.268428055981092e-16,
+      "maxCrossReductionFrobenius": 0.03542666208697662,
+      "allOrderedCrossReductions": [
+        0.03542666208697662,
+        0.035045373949766666,
+        0.035045373949766666,
+        0.018945818781228994
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-129",
+      "residualL2": 0.48997566951722094,
+      "nfev": 90,
+      "status": 2,
+      "seconds": 0.10089037520810962,
+      "orthonormalityFrobenius": 4.888088122033631e-16,
+      "maxCrossReductionFrobenius": 0.036572064438037954,
+      "allOrderedCrossReductions": [
+        0.033370854697662114,
+        0.036572064438037954,
+        0.036572064438037954,
+        0.016784015899172097
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-130",
+      "residualL2": 0.4899756695167911,
+      "nfev": 86,
+      "status": 2,
+      "seconds": 0.09304412500932813,
+      "orthonormalityFrobenius": 5.974325244820477e-17,
+      "maxCrossReductionFrobenius": 0.03608249388067766,
+      "allOrderedCrossReductions": [
+        0.018216018561451768,
+        0.03608249388067766,
+        0.03608249388067766,
+        0.03368427931819233
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-131",
+      "residualL2": 0.4899756695172165,
+      "nfev": 99,
+      "status": 2,
+      "seconds": 0.11640583304688334,
+      "orthonormalityFrobenius": 7.168752746003971e-16,
+      "maxCrossReductionFrobenius": 0.033439075471075774,
+      "allOrderedCrossReductions": [
+        0.03263138372498537,
+        0.033439075471075774,
+        0.033439075471075774,
+        0.0277344224324288
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-132",
+      "residualL2": 0.4899756695168232,
+      "nfev": 90,
+      "status": 2,
+      "seconds": 0.10619108332321048,
+      "orthonormalityFrobenius": 7.639569847986983e-16,
+      "maxCrossReductionFrobenius": 0.040689039018845,
+      "allOrderedCrossReductions": [
+        0.018088602945598477,
+        0.040689039018845,
+        0.040689039018845,
+        0.02078354113248686
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-133",
+      "residualL2": 0.4899756695173768,
+      "nfev": 99,
+      "status": 2,
+      "seconds": 0.11722237523645163,
+      "orthonormalityFrobenius": 6.285323012849886e-16,
+      "maxCrossReductionFrobenius": 0.03633978072748933,
+      "allOrderedCrossReductions": [
+        0.01805079263053678,
+        0.03633978072748933,
+        0.03633978072748933,
+        0.03321683163915953
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-134",
+      "residualL2": 0.4899756695167398,
+      "nfev": 92,
+      "status": 2,
+      "seconds": 0.10603354079648852,
+      "orthonormalityFrobenius": 5.017569522355684e-16,
+      "maxCrossReductionFrobenius": 0.03415895632863113,
+      "allOrderedCrossReductions": [
+        0.02505117940707512,
+        0.03415895632863113,
+        0.034158956328631127,
+        0.03330339804972469
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-135",
+      "residualL2": 0.4899756695172154,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.10230458294972777,
+      "orthonormalityFrobenius": 4.826758635082401e-16,
+      "maxCrossReductionFrobenius": 0.03656794567332895,
+      "allOrderedCrossReductions": [
+        0.03282855608208215,
+        0.036567945673328946,
+        0.03656794567332895,
+        0.017838316496987253
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-136",
+      "residualL2": 0.4899756695174442,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.10461445897817612,
+      "orthonormalityFrobenius": 4.983102404020396e-16,
+      "maxCrossReductionFrobenius": 0.03852547230402955,
+      "allOrderedCrossReductions": [
+        0.020619280426600137,
+        0.03852547230402954,
+        0.03852547230402955,
+        0.02601477273782035
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-137",
+      "residualL2": 0.4899756695167213,
+      "nfev": 111,
+      "status": 2,
+      "seconds": 0.12584587512537837,
+      "orthonormalityFrobenius": 2.4905125471664476e-16,
+      "maxCrossReductionFrobenius": 0.03472685348785065,
+      "allOrderedCrossReductions": [
+        0.033975772393880097,
+        0.03472685348785065,
+        0.03472685348785065,
+        0.022451886072496267
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-138",
+      "residualL2": 0.4899756695167185,
+      "nfev": 99,
+      "status": 2,
+      "seconds": 0.11053270800039172,
+      "orthonormalityFrobenius": 3.214917611937882e-16,
+      "maxCrossReductionFrobenius": 0.03776615641888716,
+      "allOrderedCrossReductions": [
+        0.019796432582641948,
+        0.03355717277176214,
+        0.03355717277176214,
+        0.03776615641888716
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-139",
+      "residualL2": 0.4899756695167978,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.10507912514731288,
+      "orthonormalityFrobenius": 2.240544172271319e-16,
+      "maxCrossReductionFrobenius": 0.034474698451107726,
+      "allOrderedCrossReductions": [
+        0.0318913892647331,
+        0.034474698451107726,
+        0.034474698451107726,
+        0.02600535377735884
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-140",
+      "residualL2": 0.48997566951726296,
+      "nfev": 86,
+      "status": 2,
+      "seconds": 0.10455704107880592,
+      "orthonormalityFrobenius": 4.2042953503352244e-16,
+      "maxCrossReductionFrobenius": 0.0380682608705106,
+      "allOrderedCrossReductions": [
+        0.0380682608705106,
+        0.03347395117610732,
+        0.03347395117610732,
+        0.01949726293221944
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-141",
+      "residualL2": 0.4899756695167597,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.11267583398148417,
+      "orthonormalityFrobenius": 2.306948065861045e-16,
+      "maxCrossReductionFrobenius": 0.04019882886080839,
+      "allOrderedCrossReductions": [
+        0.024194274515097175,
+        0.04019882886080839,
+        0.04019882886080839,
+        0.01590893238733335
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-142",
+      "residualL2": 0.4899756695167987,
+      "nfev": 80,
+      "status": 2,
+      "seconds": 0.09213329199701548,
+      "orthonormalityFrobenius": 2.240981589493142e-16,
+      "maxCrossReductionFrobenius": 0.035877170895367544,
+      "allOrderedCrossReductions": [
+        0.035877170895367544,
+        0.035045961531482483,
+        0.035045961531482483,
+        0.018075911742990176
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-143",
+      "residualL2": 0.48997566951714,
+      "nfev": 120,
+      "status": 2,
+      "seconds": 0.13632499985396862,
+      "orthonormalityFrobenius": 6.737291527238189e-16,
+      "maxCrossReductionFrobenius": 0.03419868109271297,
+      "allOrderedCrossReductions": [
+        0.026258432395511802,
+        0.03325126914280338,
+        0.03325126914280338,
+        0.03419868109271297
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-144",
+      "residualL2": 0.48997566951747495,
+      "nfev": 103,
+      "status": 2,
+      "seconds": 0.11575874965637922,
+      "orthonormalityFrobenius": 4.486731607669768e-16,
+      "maxCrossReductionFrobenius": 0.040119590271256764,
+      "allOrderedCrossReductions": [
+        0.01972073507888213,
+        0.040119590271256764,
+        0.04011959027125676,
+        0.021500643700299176
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-145",
+      "residualL2": 0.4899756695167205,
+      "nfev": 575,
+      "status": 2,
+      "seconds": 0.6765003753826022,
+      "orthonormalityFrobenius": 1.3138199226943663e-16,
+      "maxCrossReductionFrobenius": 0.03604776091640871,
+      "allOrderedCrossReductions": [
+        0.01819059338851695,
+        0.03492856832255776,
+        0.03492856832255776,
+        0.03604776091640871
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-146",
+      "residualL2": 0.4899756695168259,
+      "nfev": 499,
+      "status": 2,
+      "seconds": 0.5664866673760116,
+      "orthonormalityFrobenius": 1.2862404231102799e-15,
+      "maxCrossReductionFrobenius": 0.04084246764720532,
+      "allOrderedCrossReductions": [
+        0.019513358740268712,
+        0.04084246764720532,
+        0.04084246764720532,
+        0.018797961080974868
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-147",
+      "residualL2": 0.48997566951713384,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.10068341717123985,
+      "orthonormalityFrobenius": 4.990805954038149e-16,
+      "maxCrossReductionFrobenius": 0.036963224012897665,
+      "allOrderedCrossReductions": [
+        0.032651103299218685,
+        0.036963224012897665,
+        0.03696322401289766,
+        0.016483090006851716
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-148",
+      "residualL2": 0.48997566951677296,
+      "nfev": 115,
+      "status": 2,
+      "seconds": 0.12913320865482092,
+      "orthonormalityFrobenius": 4.469498535207463e-16,
+      "maxCrossReductionFrobenius": 0.03602947028811943,
+      "allOrderedCrossReductions": [
+        0.03602947028811943,
+        0.03335410107333074,
+        0.03335410107333075,
+        0.023393030814292254
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-149",
+      "residualL2": 0.48997566951736843,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.11544216703623533,
+      "orthonormalityFrobenius": 4.537187225064546e-16,
+      "maxCrossReductionFrobenius": 0.03375931312803986,
+      "allOrderedCrossReductions": [
+        0.025541869031683567,
+        0.03375931312803986,
+        0.03375931312803986,
+        0.033742833923080855
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-150",
+      "residualL2": 0.48997566951734445,
+      "nfev": 133,
+      "status": 2,
+      "seconds": 0.15935133304446936,
+      "orthonormalityFrobenius": 5.208807670818712e-16,
+      "maxCrossReductionFrobenius": 0.03485217802510591,
+      "allOrderedCrossReductions": [
+        0.022357455146020444,
+        0.03485217802510591,
+        0.03485217802510591,
+        0.03378082193553782
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-151",
+      "residualL2": 0.48997566951735066,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.10647637490183115,
+      "orthonormalityFrobenius": 2.547350114098897e-16,
+      "maxCrossReductionFrobenius": 0.03632466722712222,
+      "allOrderedCrossReductions": [
+        0.02527690367838438,
+        0.03632466722712222,
+        0.03632466722712222,
+        0.028150729982044462
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-152",
+      "residualL2": 0.48997566951675864,
+      "nfev": 87,
+      "status": 2,
+      "seconds": 0.10273558273911476,
+      "orthonormalityFrobenius": 7.861039824087749e-16,
+      "maxCrossReductionFrobenius": 0.034482309924305246,
+      "allOrderedCrossReductions": [
+        0.023702637557939978,
+        0.03405511756010152,
+        0.03405511756010152,
+        0.034482309924305246
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-153",
+      "residualL2": 0.4899756695167828,
+      "nfev": 102,
+      "status": 2,
+      "seconds": 0.11769616696983576,
+      "orthonormalityFrobenius": 2.5018467816993845e-16,
+      "maxCrossReductionFrobenius": 0.04023631345659503,
+      "allOrderedCrossReductions": [
+        0.023813518296485894,
+        0.04023631345659502,
+        0.04023631345659503,
+        0.01628936023346418
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-154",
+      "residualL2": 0.4899756695174135,
+      "nfev": 89,
+      "status": 2,
+      "seconds": 0.1102355420589447,
+      "orthonormalityFrobenius": 7.787391218745953e-16,
+      "maxCrossReductionFrobenius": 0.03488409746480137,
+      "allOrderedCrossReductions": [
+        0.02514725552133297,
+        0.03488409746480137,
+        0.03488409746480137,
+        0.031688517644666084
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-155",
+      "residualL2": 0.4899756695173512,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.11319162510335445,
+      "orthonormalityFrobenius": 4.970395398916474e-16,
+      "maxCrossReductionFrobenius": 0.037429263141342234,
+      "allOrderedCrossReductions": [
+        0.037429263141342234,
+        0.03394181316850054,
+        0.03394181316850054,
+        0.019112960498996447
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-156",
+      "residualL2": 0.48997566951720695,
+      "nfev": 76,
+      "status": 2,
+      "seconds": 0.09218949964269996,
+      "orthonormalityFrobenius": 4.465569858068635e-16,
+      "maxCrossReductionFrobenius": 0.03823237054252156,
+      "allOrderedCrossReductions": [
+        0.029791660274656812,
+        0.03823237054252156,
+        0.03823237054252156,
+        0.016105131151237042
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-157",
+      "residualL2": 0.4899756695167138,
+      "nfev": 85,
+      "status": 2,
+      "seconds": 0.10864687524735928,
+      "orthonormalityFrobenius": 4.774372559537258e-16,
+      "maxCrossReductionFrobenius": 0.03563094960758052,
+      "allOrderedCrossReductions": [
+        0.0342746304219138,
+        0.03563094960758052,
+        0.035630949607580516,
+        0.01888040177848022
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-158",
+      "residualL2": 0.4899756695173482,
+      "nfev": 161,
+      "status": 2,
+      "seconds": 0.20941550005227327,
+      "orthonormalityFrobenius": 2.413306564433964e-16,
+      "maxCrossReductionFrobenius": 0.03556392245518765,
+      "allOrderedCrossReductions": [
+        0.03376374877770031,
+        0.03556392245518765,
+        0.03556392245518765,
+        0.020019302465982797
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-159",
+      "residualL2": 0.48997566951733323,
+      "nfev": 92,
+      "status": 2,
+      "seconds": 0.11179804196581244,
+      "orthonormalityFrobenius": 3.1609307054893193e-16,
+      "maxCrossReductionFrobenius": 0.035777634843418324,
+      "allOrderedCrossReductions": [
+        0.018245372475270312,
+        0.03505292845238789,
+        0.03505292845238789,
+        0.035777634843418324
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-160",
+      "residualL2": 0.48997566951722,
+      "nfev": 87,
+      "status": 2,
+      "seconds": 0.10162129206582904,
+      "orthonormalityFrobenius": 3.1448125075153354e-16,
+      "maxCrossReductionFrobenius": 0.03676920260870769,
+      "allOrderedCrossReductions": [
+        0.0317255575648294,
+        0.03676920260870769,
+        0.03676920260870769,
+        0.01897068915312747
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-161",
+      "residualL2": 0.4899756695167281,
+      "nfev": 98,
+      "status": 2,
+      "seconds": 0.1177487913519144,
+      "orthonormalityFrobenius": 5.050199221701063e-16,
+      "maxCrossReductionFrobenius": 0.035372403565816744,
+      "allOrderedCrossReductions": [
+        0.018033607326967748,
+        0.03531239924154834,
+        0.035312399241548345,
+        0.035372403565816744
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-162",
+      "residualL2": 0.4899756695173725,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.10373133420944214,
+      "orthonormalityFrobenius": 5.571647570000051e-16,
+      "maxCrossReductionFrobenius": 0.03603667936223084,
+      "allOrderedCrossReductions": [
+        0.02253469171840619,
+        0.033644409280165384,
+        0.033644409280165384,
+        0.03603667936223084
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-163",
+      "residualL2": 0.48997566951741905,
+      "nfev": 95,
+      "status": 2,
+      "seconds": 0.11254054214805365,
+      "orthonormalityFrobenius": 5.081167093292107e-16,
+      "maxCrossReductionFrobenius": 0.03465273200239317,
+      "allOrderedCrossReductions": [
+        0.02648128088137628,
+        0.03465273200239317,
+        0.03465273200239317,
+        0.031104123362523894
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-164",
+      "residualL2": 0.489975669516816,
+      "nfev": 94,
+      "status": 2,
+      "seconds": 0.10775370802730322,
+      "orthonormalityFrobenius": 6.778274121804152e-16,
+      "maxCrossReductionFrobenius": 0.038304156427274444,
+      "allOrderedCrossReductions": [
+        0.02153286214814094,
+        0.038304156427274444,
+        0.038304156427274444,
+        0.02592812879496574
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-165",
+      "residualL2": 0.48997566951673605,
+      "nfev": 125,
+      "status": 2,
+      "seconds": 0.1432281667366624,
+      "orthonormalityFrobenius": 2.3135125155077824e-16,
+      "maxCrossReductionFrobenius": 0.03401848503120557,
+      "allOrderedCrossReductions": [
+        0.03129343684828629,
+        0.03401848503120557,
+        0.03401848503120557,
+        0.02786673966462642
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-166",
+      "residualL2": 0.48997566951670224,
+      "nfev": 120,
+      "status": 2,
+      "seconds": 0.13013983285054564,
+      "orthonormalityFrobenius": 6.672943526444964e-16,
+      "maxCrossReductionFrobenius": 0.03471807808706329,
+      "allOrderedCrossReductions": [
+        0.03471807808706329,
+        0.03362978003323002,
+        0.03362978003323002,
+        0.024557674326595624
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-167",
+      "residualL2": 0.4899756695168093,
+      "nfev": 118,
+      "status": 2,
+      "seconds": 0.13774358294904232,
+      "orthonormalityFrobenius": 8.067337962160221e-16,
+      "maxCrossReductionFrobenius": 0.037649366264383,
+      "allOrderedCrossReductions": [
+        0.03128346703999357,
+        0.037649366264383,
+        0.037649366264383,
+        0.01602323105002239
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-168",
+      "residualL2": 0.4899756695167131,
+      "nfev": 97,
+      "status": 2,
+      "seconds": 0.11020833300426602,
+      "orthonormalityFrobenius": 2.271892799672134e-16,
+      "maxCrossReductionFrobenius": 0.03832052878145586,
+      "allOrderedCrossReductions": [
+        0.020855707984864937,
+        0.03832052878145586,
+        0.03832052878145586,
+        0.026428442712828733
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-169",
+      "residualL2": 0.48997566951683086,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.10529491724446416,
+      "orthonormalityFrobenius": 1.5967284357035014e-16,
+      "maxCrossReductionFrobenius": 0.03393672975664014,
+      "allOrderedCrossReductions": [
+        0.03092035747359562,
+        0.03393672975664014,
+        0.03393672975664014,
+        0.028475865720585462
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-170",
+      "residualL2": 0.4899756695168217,
+      "nfev": 80,
+      "status": 2,
+      "seconds": 0.09763900004327297,
+      "orthonormalityFrobenius": 1.227224685333758e-16,
+      "maxCrossReductionFrobenius": 0.03529149287440895,
+      "allOrderedCrossReductions": [
+        0.02905554438124012,
+        0.03529149287440895,
+        0.03529149287440895,
+        0.027113568799798114
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-171",
+      "residualL2": 0.4899756695168093,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.10654162475839257,
+      "orthonormalityFrobenius": 4.589832580070583e-16,
+      "maxCrossReductionFrobenius": 0.034368338925961375,
+      "allOrderedCrossReductions": [
+        0.026529521064585504,
+        0.034368338925961375,
+        0.034368338925961375,
+        0.03168857297378493
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-172",
+      "residualL2": 0.48997566951673366,
+      "nfev": 83,
+      "status": 2,
+      "seconds": 0.10533824982121587,
+      "orthonormalityFrobenius": 2.369258943509288e-16,
+      "maxCrossReductionFrobenius": 0.037815536797297225,
+      "allOrderedCrossReductions": [
+        0.01715702206462086,
+        0.037815536797297225,
+        0.037815536797297225,
+        0.030264722915622936
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-173",
+      "residualL2": 0.4899756695173463,
+      "nfev": 60,
+      "status": 2,
+      "seconds": 0.06707141594961286,
+      "orthonormalityFrobenius": 3.518309526538293e-16,
+      "maxCrossReductionFrobenius": 0.03671136069246204,
+      "allOrderedCrossReductions": [
+        0.02133263271426779,
+        0.03671136069246204,
+        0.03671136069246203,
+        0.030328526559098002
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-174",
+      "residualL2": 0.489975669516731,
+      "nfev": 83,
+      "status": 2,
+      "seconds": 0.10289562493562698,
+      "orthonormalityFrobenius": 6.309618247080823e-16,
+      "maxCrossReductionFrobenius": 0.03577434389830963,
+      "allOrderedCrossReductions": [
+        0.017472072579006594,
+        0.03577434389830963,
+        0.03577434389830963,
+        0.03471981886742329
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-175",
+      "residualL2": 0.48997566951678256,
+      "nfev": 111,
+      "status": 2,
+      "seconds": 0.12374516669660807,
+      "orthonormalityFrobenius": 5.161904730273892e-16,
+      "maxCrossReductionFrobenius": 0.03732287385541712,
+      "allOrderedCrossReductions": [
+        0.029120204556889455,
+        0.03732287385541712,
+        0.03732287385541712,
+        0.020889437270222237
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-176",
+      "residualL2": 0.48997566951722854,
+      "nfev": 101,
+      "status": 2,
+      "seconds": 0.12026087520644069,
+      "orthonormalityFrobenius": 3.1753962422054665e-16,
+      "maxCrossReductionFrobenius": 0.036116934716046455,
+      "allOrderedCrossReductions": [
+        0.028029689627890812,
+        0.03611693471604645,
+        0.036116934716046455,
+        0.025996528569168988
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-177",
+      "residualL2": 0.48997566951672517,
+      "nfev": 116,
+      "status": 2,
+      "seconds": 0.1374523751437664,
+      "orthonormalityFrobenius": 7.037154024767709e-16,
+      "maxCrossReductionFrobenius": 0.03668899544855559,
+      "allOrderedCrossReductions": [
+        0.022015522209655473,
+        0.03346328882830291,
+        0.03346328882830291,
+        0.03668899544855559
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-178",
+      "residualL2": 0.48997566951713195,
+      "nfev": 85,
+      "status": 2,
+      "seconds": 0.08985183294862509,
+      "orthonormalityFrobenius": 5.99950137619312e-16,
+      "maxCrossReductionFrobenius": 0.039498535526867065,
+      "allOrderedCrossReductions": [
+        0.01572713646568226,
+        0.039498535526867065,
+        0.039498535526867065,
+        0.026509195019311576
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-179",
+      "residualL2": 0.4899756695171855,
+      "nfev": 108,
+      "status": 2,
+      "seconds": 0.12038183305412531,
+      "orthonormalityFrobenius": 5.711646832102387e-16,
+      "maxCrossReductionFrobenius": 0.040229625449812595,
+      "allOrderedCrossReductions": [
+        0.023605377400683684,
+        0.040229625449812595,
+        0.040229625449812595,
+        0.016621890605874816
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-180",
+      "residualL2": 0.48997566951674,
+      "nfev": 97,
+      "status": 2,
+      "seconds": 0.11035833321511745,
+      "orthonormalityFrobenius": 4.482332278965029e-16,
+      "maxCrossReductionFrobenius": 0.03778684208813113,
+      "allOrderedCrossReductions": [
+        0.019712328450008188,
+        0.03357027998680186,
+        0.03357027998680186,
+        0.03778684208813113
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-181",
+      "residualL2": 0.4899756695172202,
+      "nfev": 72,
+      "status": 2,
+      "seconds": 0.08278487529605627,
+      "orthonormalityFrobenius": 5.002578558658043e-16,
+      "maxCrossReductionFrobenius": 0.03676612588735764,
+      "allOrderedCrossReductions": [
+        0.021526547238674063,
+        0.03357980208968672,
+        0.03357980208968672,
+        0.03676612588735764
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-182",
+      "residualL2": 0.48997566951674937,
+      "nfev": 114,
+      "status": 2,
+      "seconds": 0.12910412484779954,
+      "orthonormalityFrobenius": 6.068474297036627e-16,
+      "maxCrossReductionFrobenius": 0.036475375606205805,
+      "allOrderedCrossReductions": [
+        0.036475375606205805,
+        0.03362820622703858,
+        0.03362820622703858,
+        0.02186740094961763
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-183",
+      "residualL2": 0.4899756695171336,
+      "nfev": 91,
+      "status": 2,
+      "seconds": 0.10460633412003517,
+      "orthonormalityFrobenius": 5.029154374581926e-16,
+      "maxCrossReductionFrobenius": 0.03789286704823326,
+      "allOrderedCrossReductions": [
+        0.025348573737882085,
+        0.03789286704823326,
+        0.037892867048233254,
+        0.023580876221243652
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-184",
+      "residualL2": 0.4899756695168161,
+      "nfev": 79,
+      "status": 2,
+      "seconds": 0.08792449999600649,
+      "orthonormalityFrobenius": 9.077770039392975e-16,
+      "maxCrossReductionFrobenius": 0.039859340809268784,
+      "allOrderedCrossReductions": [
+        0.016233041502380467,
+        0.039859340809268784,
+        0.039859340809268784,
+        0.025085871340771893
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-185",
+      "residualL2": 0.4899756695167701,
+      "nfev": 124,
+      "status": 2,
+      "seconds": 0.14796325005590916,
+      "orthonormalityFrobenius": 4.627575081559769e-16,
+      "maxCrossReductionFrobenius": 0.034358447380824504,
+      "allOrderedCrossReductions": [
+        0.030902362002373607,
+        0.034358447380824504,
+        0.034358447380824504,
+        0.027466109738585702
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-186",
+      "residualL2": 0.48997566951672067,
+      "nfev": 92,
+      "status": 2,
+      "seconds": 0.10918762488290668,
+      "orthonormalityFrobenius": 3.553380624792225e-16,
+      "maxCrossReductionFrobenius": 0.03903255995305703,
+      "allOrderedCrossReductions": [
+        0.028013845439298544,
+        0.039032559953057024,
+        0.03903255995305703,
+        0.015443185900842961
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-187",
+      "residualL2": 0.4899756695174514,
+      "nfev": 106,
+      "status": 2,
+      "seconds": 0.12437066668644547,
+      "orthonormalityFrobenius": 2.695872663417404e-16,
+      "maxCrossReductionFrobenius": 0.03431308336535564,
+      "allOrderedCrossReductions": [
+        0.02633258231274799,
+        0.03431308336535564,
+        0.03431308336535564,
+        0.03197136355548895
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-188",
+      "residualL2": 0.4899756695167287,
+      "nfev": 116,
+      "status": 2,
+      "seconds": 0.13696720777079463,
+      "orthonormalityFrobenius": 3.317214015373328e-16,
+      "maxCrossReductionFrobenius": 0.03954282948246285,
+      "allOrderedCrossReductions": [
+        0.019308611760724872,
+        0.03954282948246284,
+        0.03954282948246285,
+        0.02388002914853607
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-189",
+      "residualL2": 0.48997566951715654,
+      "nfev": 96,
+      "status": 2,
+      "seconds": 0.11632862500846386,
+      "orthonormalityFrobenius": 2.499454677804023e-16,
+      "maxCrossReductionFrobenius": 0.03562803094293657,
+      "allOrderedCrossReductions": [
+        0.018289762293627252,
+        0.03562803094293657,
+        0.03562803094293657,
+        0.034599393857069165
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-190",
+      "residualL2": 0.4899756695167261,
+      "nfev": 127,
+      "status": 2,
+      "seconds": 0.15703099966049194,
+      "orthonormalityFrobenius": 2.486735022326152e-16,
+      "maxCrossReductionFrobenius": 0.03803197028617758,
+      "allOrderedCrossReductions": [
+        0.01951488089408215,
+        0.03348945858313936,
+        0.03348945858313936,
+        0.03803197028617758
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-191",
+      "residualL2": 0.4899756695167619,
+      "nfev": 335,
+      "status": 2,
+      "seconds": 0.37687937496230006,
+      "orthonormalityFrobenius": 2.7354218551429324e-17,
+      "maxCrossReductionFrobenius": 0.037580412362505033,
+      "allOrderedCrossReductions": [
+        0.031368956714184444,
+        0.037580412362505033,
+        0.03758041236250503,
+        0.016179084797105794
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-192",
+      "residualL2": 0.4899756695171901,
+      "nfev": 73,
+      "status": 2,
+      "seconds": 0.08035583281889558,
+      "orthonormalityFrobenius": 2.324515433843815e-16,
+      "maxCrossReductionFrobenius": 0.036100924662068094,
+      "allOrderedCrossReductions": [
+        0.02352924432132176,
+        0.033267452525368155,
+        0.03326745252536815,
+        0.036100924662068094
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-193",
+      "residualL2": 0.4899756695166938,
+      "nfev": 84,
+      "status": 2,
+      "seconds": 0.09858216717839241,
+      "orthonormalityFrobenius": 4.092001266702009e-16,
+      "maxCrossReductionFrobenius": 0.037308128201099085,
+      "allOrderedCrossReductions": [
+        0.037308128201099085,
+        0.03372424361694339,
+        0.0337242436169434,
+        0.020094797023254556
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-194",
+      "residualL2": 0.4899756695167242,
+      "nfev": 101,
+      "status": 2,
+      "seconds": 0.1211415003053844,
+      "orthonormalityFrobenius": 3.227885130777564e-16,
+      "maxCrossReductionFrobenius": 0.03845541902353901,
+      "allOrderedCrossReductions": [
+        0.022085475512163763,
+        0.03845541902353901,
+        0.03845541902353901,
+        0.02499884538834273
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-195",
+      "residualL2": 0.48997566951668153,
+      "nfev": 79,
+      "status": 2,
+      "seconds": 0.09135633381083608,
+      "orthonormalityFrobenius": 7.776748564813824e-16,
+      "maxCrossReductionFrobenius": 0.0398852943518753,
+      "allOrderedCrossReductions": [
+        0.02358879141845513,
+        0.039885294351875294,
+        0.0398852943518753,
+        0.01822757566940959
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-196",
+      "residualL2": 0.4899756695173811,
+      "nfev": 140,
+      "status": 2,
+      "seconds": 0.16030683415010571,
+      "orthonormalityFrobenius": 4.004442250644724e-16,
+      "maxCrossReductionFrobenius": 0.038811571644760234,
+      "allOrderedCrossReductions": [
+        0.028314646739905285,
+        0.038811571644760234,
+        0.038811571644760234,
+        0.015998529349522228
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-197",
+      "residualL2": 0.489975669516794,
+      "nfev": 105,
+      "status": 2,
+      "seconds": 0.11710150027647614,
+      "orthonormalityFrobenius": 7.243137072230536e-16,
+      "maxCrossReductionFrobenius": 0.03399309026028399,
+      "allOrderedCrossReductions": [
+        0.03116064791736766,
+        0.03399309026028399,
+        0.03399309026028399,
+        0.028076723907222816
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-198",
+      "residualL2": 0.4899756695173812,
+      "nfev": 93,
+      "status": 2,
+      "seconds": 0.11021108319982886,
+      "orthonormalityFrobenius": 4.679685091563589e-16,
+      "maxCrossReductionFrobenius": 0.036073114786735826,
+      "allOrderedCrossReductions": [
+        0.018077007139761937,
+        0.036073114786735826,
+        0.036073114786735826,
+        0.03377914974629354
+      ],
+      "orderedComplexEntriesChecked": 144
+    },
+    {
+      "seedName": "random-199",
+      "residualL2": 0.48997566951740706,
+      "nfev": 104,
+      "status": 2,
+      "seconds": 0.11816195910796523,
+      "orthonormalityFrobenius": 7.152435021555746e-17,
+      "maxCrossReductionFrobenius": 0.03623844062685196,
+      "allOrderedCrossReductions": [
+        0.03623844062685196,
+        0.03400191672226402,
+        0.03400191672226402,
+        0.02109177807684379
+      ],
+      "orderedComplexEntriesChecked": 144
+    }
+  ],
+  "elapsedSeconds": 30.56681470805779,
+  "bestSeed": "random-105",
+  "maxCrossReductionFrobenius": 0.03307390791729435,
+  "found": false,
+  "bestBasis": [
+    [
+      [
+        -0.07153653383209524,
+        -0.01833783739174671
+      ],
+      [
+        0.26173344178809455,
+        -0.1538878834357765
+      ],
+      [
+        0.02324237352409843,
+        -0.03145887517344635
+      ],
+      [
+        -0.11920064250617823,
+        -0.23962859506909112
+      ],
+      [
+        -0.01085470750660567,
+        -0.05769441494704489
+      ],
+      [
+        0.2355609504111804,
+        -0.13190510676884049
+      ],
+      [
+        0.0673485573047657,
+        0.016286173533088196
+      ],
+      [
+        -0.09066876374825523,
+        -0.04918697661170608
+      ],
+      [
+        -0.03973393416695369,
+        0.11190012606911297
+      ],
+      [
+        0.21245210407606818,
+        -0.07115808030509663
+      ],
+      [
+        -0.16824908467083902,
+        0.33413097752833987
+      ],
+      [
+        0.03899658324936586,
+        0.14915478903218568
+      ],
+      [
+        0.1415469404175271,
+        0.13293600363125616
+      ],
+      [
+        -0.043296036220378385,
+        0.016532187343052788
+      ],
+      [
+        -0.05585203865557972,
+        -0.2420566598024144
+      ],
+      [
+        0.037627006346025886,
+        0.042849824299667605
+      ],
+      [
+        0.07298921168410206,
+        -0.05692213105113596
+      ],
+      [
+        -0.16580795234315548,
+        0.02625093253997518
+      ],
+      [
+        -0.25593267334314695,
+        0.1170129140085062
+      ],
+      [
+        0.04807348498232375,
+        -0.18379620492782717
+      ],
+      [
+        -0.05803936824209057,
+        0.01730078643913199
+      ],
+      [
+        0.057668226517623274,
+        -0.18300466946809263
+      ],
+      [
+        -0.32111097729039506,
+        -0.06947169295111852
+      ],
+      [
+        -0.0764815285993945,
+        -0.10583155713435019
+      ],
+      [
+        0.1077737971552179,
+        0.043170330242490604
+      ],
+      [
+        0.03127271018908248,
+        -0.045050783222776565
+      ],
+      [
+        -0.2387023554923504,
+        -0.11668219023469827
+      ]
+    ],
+    [
+      [
+        -0.2523840660759825,
+        0.00040391699200554524
+      ],
+      [
+        -0.051227368715632514,
+        0.08260255762541872
+      ],
+      [
+        -6.632795918785954e-05,
+        -0.127058542565453
+      ],
+      [
+        0.03358920074123208,
+        -0.10916950486319957
+      ],
+      [
+        0.2567798577050799,
+        0.10387007282929123
+      ],
+      [
+        -0.13431574561911677,
+        -0.2292406594118959
+      ],
+      [
+        -0.05450738312968172,
+        0.0019466660407957742
+      ],
+      [
+        -0.20470678989511665,
+        0.1056603869131233
+      ],
+      [
+        -0.23812792973187943,
+        -0.04291730271004234
+      ],
+      [
+        0.10340866345876314,
+        -0.000946990174086715
+      ],
+      [
+        0.06285363460508879,
+        -0.17740064314924783
+      ],
+      [
+        -0.03712163051910924,
+        0.058810540426951725
+      ],
+      [
+        -0.17394796163789056,
+        0.16181404800049434
+      ],
+      [
+        -0.011322848449506998,
+        0.05517866322220597
+      ],
+      [
+        -0.14663107021549654,
+        -0.030607403745645974
+      ],
+      [
+        0.08387752684100143,
+        0.14943493871465913
+      ],
+      [
+        -0.3948374241085556,
+        -0.11445312382020033
+      ],
+      [
+        -0.1444545475280869,
+        0.01714034574435081
+      ],
+      [
+        0.024677933376567956,
+        0.12267518128501138
+      ],
+      [
+        0.09782999058186627,
+        0.015041354365344092
+      ],
+      [
+        0.09069527978455563,
+        -0.10724022596833718
+      ],
+      [
+        0.1660170807139666,
+        0.22494643292842628
+      ],
+      [
+        0.021316102096058342,
+        0.057497652947515465
+      ],
+      [
+        -0.1221613604149177,
+        -0.19291854282686782
+      ],
+      [
+        -0.08109207310040734,
+        0.05605939227776362
+      ],
+      [
+        -0.1302420166690735,
+        -0.27782525674578995
+      ],
+      [
+        0.0035023590654315075,
+        -0.01016928088547584
+      ]
+    ]
+  ],
+  "scope": "Numerical candidate only. A failed finite search is not a proof of nonexistence."
+}

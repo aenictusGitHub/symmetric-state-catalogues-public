@@ -11,6 +11,9 @@ PROOF = 'macwilliams-and-packing-maxima'
 N25_PROOF = 'n25-ac3-ac4-maxima'
 N25_PATH = 'research/n25-t3-t4/'
 N25_MAXIMA = {(25,3):3, (25,4):2}
+N26_PROOF = 'n26-ac3-ac4-maxima'
+N26_PATH = 'research/n26-numerical/'
+N26_MAXIMA = {(26,3):3, (26,4):2}
 EXISTENCE = 'macwilliams-algebraic-witnesses'
 EXACT_MAXIMA = {
     (21,2):4, (21,3):2, (24,3):3, (25,2):5,
@@ -47,6 +50,26 @@ def records():
 
 def n25_records():
     yield from witness_records(N25_PATH+'witnesses.json')
+
+
+def n26_records():
+    yield from witness_records(N26_PATH+'witnesses.json')
+
+
+def n26_proof_record(math):
+    return {
+        'id': N26_PROOF,
+        'title': 'Twenty-six qubits at orders two through five',
+        'summary': 'Certified bases give exact maxima at orders three and four. The numerical searches at orders two and five leave a gap of one dimension.',
+        'formulaLatex': r'K(26,3)=3,\qquad K(26,4)=2',
+        'bodyHtml': '<p>The certified roots of 144 and 100 quadratic equations define the two orthonormal Dicke bases. The rational verifier checks every ordered cross reduction and the contraction inequalities. The auxiliary-spin bound '+math(r'6k\le 22')+' gives the order-three maximum. At order four the spin-tensor bound gives '+math(r'9k\le 27')+' and the channel eigenvalues exclude equality. Its quadratic discriminant is '+math(r'12\,702\,400')+', which lies strictly between consecutive squares.</p><p>The largest dimensions with witnesses at orders two and five are five and one, respectively. Their rigorous upper bounds are six and two.</p>',
+        'references': [
+            {'label':'Numerical survey, proofs and exact certificates','url':N26_PATH+'README.md'},
+            {'label':'Rational algebraic bases','url':N26_PATH+'witnesses.json'},
+            {'label':'Order-three upper bound','url':'research/t3-spin5half-inertia/index.html'},
+            {'label':'Order-four tensor-packing equality obstruction','url':'research/general-bounds/index.html#equality'},
+        ],
+    }
 
 
 def n25_proof_record(math):

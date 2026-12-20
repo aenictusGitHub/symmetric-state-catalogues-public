@@ -376,12 +376,17 @@ new_results=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives
 new_proof=new_results['PROOF']
 n25_maxima=new_results['N25_MAXIMA']
 n25_proof=new_results['N25_PROOF']
-maxima={**new_results['EXACT_MAXIMA'],**n25_maxima}
+n26_maxima=new_results['N26_MAXIMA']
+n26_proof=new_results['N26_PROOF']
+maxima={**new_results['EXACT_MAXIMA'],**n25_maxima,**n26_maxima}
+maximum_proofs={cell:new_proof for cell in new_results['EXACT_MAXIMA']}
+maximum_proofs.update({cell:n25_proof for cell in n25_maxima})
+maximum_proofs.update({cell:n26_proof for cell in n26_maxima})
 new_plane_exclusions=new_results['bounds']()
 new_basis_ids=set()
 companion_geometry=ROOT.parent/'anticoherent-state-catalogue/data/majorana.json'
 extended_geometry=json.loads(companion_geometry.read_text())['records'] if companion_geometry.is_file() else {}
-for st in [*new_results['records'](),*new_results['n25_records']()]:
+for st in [*new_results['records'](),*new_results['n25_records'](),*new_results['n26_records']()]:
  if st['n']==33:
   continue  # This witness is included in the companion pure-state catalogue.
  n,t,k=st['n'],st['t'],st['k']
@@ -557,6 +562,7 @@ pi_pairs=pi_codes.certified_pairs()
 proofs.extend(pi_codes.proof_records(plain_math))
 proofs.append(new_results['proof_record'](plain_math))
 proofs.append(new_results['n25_proof_record'](plain_math))
+proofs.append(new_results['n26_proof_record'](plain_math))
 entries=[]
 for n in numbers:
  for t in orders:
@@ -736,14 +742,21 @@ for n in numbers:
    if upper==1:notes='Exact MacWilliams and time-reversal inequalities exclude every AC plane.'
   if (n,t) in maxima:
    assert lower==upper==maxima[n,t],(n,t,lower,upper)
-   proof_id=n25_proof if (n,t) in n25_maxima else new_proof
+   proof_id=maximum_proofs[n,t]
    pids=[proof_id]+[pid for pid in pids if pid!=proof_id]
-   notes=('An exact algebraic basis attains the auxiliary-spin upper bound.' if n<=25 else
-          'An exact algebraic line attains the dimension-one upper bound proved by MacWilliams and time-reversal inequalities.')
+   if (n,t)==(26,4):
+    notes='An exact algebraic basis attains dimension two. The tensor-packing equality obstruction excludes dimension three.'
+   elif n<=26:
+    notes='An exact algebraic basis attains the auxiliary-spin upper bound.'
+   else:
+    notes='An exact algebraic line attains the dimension-one upper bound proved by MacWilliams and time-reversal inequalities.'
   elif any(st['id'] in new_basis_ids and st['dimension']==lower for st in exact):
    if new_proof not in pids:pids.append(new_proof)
    if lower<upper:notes=f'An exact algebraic basis proves dimension at least {lower}. The rigorous upper bound is {upper}.'
   assert lower<=upper,(n,t,lower,upper)
+  if n==26 and t in (2,5):
+   pids.append(n26_proof)
+   notes=f'An exact witness attains dimension {lower}. The numerical searches at dimension {upper} did not reach the acceptance threshold.'
   assert report<=upper or upper==0 and report==0,(n,t,report,upper)
   entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
 for entry in entries:

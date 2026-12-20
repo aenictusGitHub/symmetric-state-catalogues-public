@@ -25,6 +25,10 @@ orders three and four, respectively. Rational certificates establish
 exact bases attaining the existing upper bounds.
 [Proof, bases and search results](research/n25-t3-t4/README.md)
 
+At $N=26$, rational certificates give $K(26,3)=3$ and $K(26,4)=2$.
+The searches at orders two and five leave intervals $[5,6]$ and $[1,2]$.
+[Proof, bases and numerical survey](research/n26-numerical/README.md)
+
 ## Thirteen qubits: maximum pure-state order is three
 
 `research/n13-t4/index.html` proves `K(13,t)=0` for every `t>=4`, closing the formerly unresolved fourth- and fifth-order cells. A normalized fourth-order AC state would give a trace-one invariant four-copy moment on `Sym^4(V_(13/2))`, of dimension 2380. Its low-multipole contraction equations give 320 independent integer equations on 331 real invariant coordinates. The exact eleven-dimensional kernel is annihilated by the physical trace functional, so every solution has trace zero: a contradiction.
