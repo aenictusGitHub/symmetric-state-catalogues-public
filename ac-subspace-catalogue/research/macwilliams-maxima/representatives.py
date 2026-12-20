@@ -8,6 +8,9 @@ HERE = Path(__file__).resolve().parent
 PATH = 'research/macwilliams-maxima/'
 SOURCE = 'https://arxiv.org/pdf/2612.19024v1#page=24'
 PROOF = 'macwilliams-and-packing-maxima'
+N25_PROOF = 'n25-ac3-ac4-maxima'
+N25_PATH = 'research/n25-t3-t4/'
+N25_MAXIMA = {(25,3):3, (25,4):2}
 EXISTENCE = 'macwilliams-algebraic-witnesses'
 EXACT_MAXIMA = {
     (21,2):4, (21,3):2, (24,3):3, (25,2):5,
@@ -18,24 +21,50 @@ EXACT_MAXIMA = {
 }
 
 
-def records():
+def witness_records(certificate):
     verifier = runpy.run_path(str(HERE / 'verify_witnesses.py'))
-    all_records = json.loads((HERE / 'witnesses.json').read_text())
+    all_records = json.loads((HERE.parents[1] / certificate).read_text())
     for item in all_records:
         n, t, k = verifier['check'](item)
-        entries, _, scale = verifier['amplitudes'](n,k,item['parity'],item['timeReversal'])
+        entries, _, scale = verifier['witness_amplitudes'](item)
         rows = [[[0.0,0.0] for _ in range(n+1)] for _ in range(k)]
         for (r,a,part),(i,sign) in entries.items():
             value = sign*item['center'][i]/item['denominator']
             rows[a][r][part] = value*sqrt(comb(n,r))/scale[r]
         key = f'n{n}-k{k}-t{t}'
         yield {'id': 'isolated-' + key, 'n':n, 't':t, 'k':k, 'rows':rows,
-               'seed':item.get('seed'), 'certificate':PATH+'witnesses.json',
-               'definition':{'certificate':PATH+'witnesses.json',
+               'seed':item.get('seed'), 'certificate':certificate,
+               'definition':{'certificate':certificate,
                              'parameters':{'n':n,'t':t,'k':k},
                              'radius':item['radius'],
                              'method':'Unique root of the rational quadratic equations in the listed isolating box.'},
                'formula':r'c_{ra}=\frac{\sqrt{\binom{N}{r}}}{\lfloor\sqrt{\binom{N}{r}}\rfloor}(x_{ra}+i y_{ra})'}
+
+
+def records():
+    yield from witness_records(PATH+'witnesses.json')
+
+
+def n25_records():
+    yield from witness_records(N25_PATH+'witnesses.json')
+
+
+def n25_proof_record(math):
+    return {
+        'id': N25_PROOF,
+        'title': 'Twenty-five qubits: exact maxima at orders three and four',
+        'summary': 'Exact algebraic bases attain dimension three at order three and dimension two at order four.',
+        'formulaLatex': r'K(25,3)=3,\qquad K(25,4)=2',
+        'bodyHtml': '<p>The certified roots of 144 and 45 real quadratic equations define the two Dicke bases. The order-four basis consists of one vector and its spin time reverse. The verifier expands every ordered cross reduction and checks the rational contraction inequalities.</p><p>The auxiliary-spin bounds '+math(r'6k\le25-4')+' and '+math(r'7k\le25-5')+' give matching upper bounds.</p>',
+        'references': [
+            {'label':'Proof and reproduction instructions','url':N25_PATH+'README.md'},
+            {'label':'Rational algebraic bases','url':N25_PATH+'witnesses.json'},
+            {'label':'Order-three numerical search','url':N25_PATH+'n25-t3-k3.json'},
+            {'label':'Order-four numerical search','url':N25_PATH+'n25-t4-k2.json'},
+            {'label':'Order-three upper bound','url':'research/t3-spin5half-inertia/index.html'},
+            {'label':'Order-four upper bound','url':'research/n18-t4/index.html'},
+        ],
+    }
 
 
 def bounds():

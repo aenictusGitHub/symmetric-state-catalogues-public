@@ -108,7 +108,7 @@ def main():
  import runpy
  runpy.run_path(str(ROOT/'research/pi-codes/verify.py'),run_name='__main__')
  updates=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
- update_bases={row['id']:row for row in updates['records']()}
+ update_bases={row['id']:row for row in [*updates['records'](),*updates['n25_records']()]}
  plane_exclusions=updates['bounds']()
 
  n12_exclusion=verify_n12_exclusion()
@@ -516,7 +516,7 @@ def main():
     parsed=urlsplit(ref.get('url',''))
     if parsed.scheme or not parsed.path:continue
     target=(ROOT/unquote(parsed.path)).resolve();assert target.exists(),(obj['id'],ref['url']);local_reference_paths.add(str(target))
- known={(19,3):(2,2),(20,3):(2,2),(19,4):(1,1),(20,4):(1,1),(20,6):(0,0),(13,4):(0,0),(13,5):(0,0),(16,6):(0,0),(1,1):(0,0),(7,1):(3,3),(8,1):(3,3),(8,2):(1,1),(8,3):(1,1),(10,1):(4,4),(12,1):(5,5),(10,2):(2,2),(11,2):(2,2),(13,3):(2,2),(12,2):(2,2),(14,2):(3,3),(15,2):(3,3),(17,2):(3,3),(16,2):(3,3),(13,2):(2,2),(18,3):(2,2),(9,3):(0,0),(10,3):(1,1),(11,3):(1,1),(12,3):(1,1),(18,5):(1,1),(20,5):(1,1),(24,5):(1,1),(20,7):(0,0)}
+ known={(25,3):(3,3),(25,4):(2,2),(19,3):(2,2),(20,3):(2,2),(19,4):(1,1),(20,4):(1,1),(20,6):(0,0),(13,4):(0,0),(13,5):(0,0),(16,6):(0,0),(1,1):(0,0),(7,1):(3,3),(8,1):(3,3),(8,2):(1,1),(8,3):(1,1),(10,1):(4,4),(12,1):(5,5),(10,2):(2,2),(11,2):(2,2),(13,3):(2,2),(12,2):(2,2),(14,2):(3,3),(15,2):(3,3),(17,2):(3,3),(16,2):(3,3),(13,2):(2,2),(18,3):(2,2),(9,3):(0,0),(10,3):(1,1),(11,3):(1,1),(12,3):(1,1),(18,5):(1,1),(20,5):(1,1),(24,5):(1,1),(20,7):(0,0)}
  for key,interval in known.items():
   cell=next(e for e in data['entries'] if (e['n'],e['t'])==key);assert (cell['lower'],cell['upper'])==interval
  n20=next(e for e in data['entries'] if (e['n'],e['t'])==(20,2))

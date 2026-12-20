@@ -20,6 +20,11 @@ exclude every plane in 27 cases at orders six through twelve, up to
 (100, 12). An exact algebraic state spans a line in each case.
 [Proof and arithmetic verifiers](research/macwilliams-maxima/README.md)
 
+At $N=25$, numerical searches reached dimensions three and two at
+orders three and four, respectively. Rational certificates establish
+exact bases attaining the existing upper bounds.
+[Proof, bases and search results](research/n25-t3-t4/README.md)
+
 ## Thirteen qubits: maximum pure-state order is three
 
 `research/n13-t4/index.html` proves `K(13,t)=0` for every `t>=4`, closing the formerly unresolved fourth- and fifth-order cells. A normalized fourth-order AC state would give a trace-one invariant four-copy moment on `Sym^4(V_(13/2))`, of dimension 2380. Its low-multipole contraction equations give 320 independent integer equations on 331 real invariant coordinates. The exact eleven-dimensional kernel is annihilated by the physical trace functional, so every solution has trace zero: a contradiction.

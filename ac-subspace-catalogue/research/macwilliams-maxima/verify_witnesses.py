@@ -35,6 +35,24 @@ def amplitudes(n, k, parity=None, time_reversal=False):
     return entries, positions, scale
 
 
+def witness_amplitudes(record):
+    """Expand the coefficient parametrization declared in a certificate."""
+    n, k = record['n'], record['k']
+    parity = record.get('parity')
+    time_reversal = record.get('timeReversal', False)
+    if not record.get('kramersPair', False):
+        return amplitudes(n, k, parity, time_reversal)
+
+    if n % 2 != 1 or k != 2 or parity is not None or time_reversal:
+        raise ValueError('A Kramers-pair record requires an odd N and two unrestricted columns')
+    # The first column is unrestricted. The second is its time reverse.
+    entries, positions, scale = amplitudes(n, 1)
+    for i, (r, _, part) in enumerate(positions):
+        target = n-r
+        entries[target, 1, part] = (i, (-1)**(target+part))
+    return entries, positions, scale
+
+
 def equations(n, t, k, entries, scale):
     """All real polynomial equations for the Gram matrix and spin compressions."""
     ans = []
@@ -151,7 +169,7 @@ def check_full_pure_bands(n, t):
 
 def check(record):
     n,t,k=(record[label] for label in ('n','t','k'))
-    entries,positions,scale=amplitudes(n,k,record.get('parity'),record.get('timeReversal',False))
+    entries,positions,scale=witness_amplitudes(record)
     polys=equations(n,t,k,entries,scale)
     sel=record['variables']
     selected=record['equations']

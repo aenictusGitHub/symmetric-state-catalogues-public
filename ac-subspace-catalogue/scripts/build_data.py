@@ -374,12 +374,14 @@ for st in survey['candidates']:
  spaces[-1]['numericalSurveySource']='research/n21-24-numerical/'+st['groupSummary']
 new_results=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
 new_proof=new_results['PROOF']
-maxima=new_results['EXACT_MAXIMA']
+n25_maxima=new_results['N25_MAXIMA']
+n25_proof=new_results['N25_PROOF']
+maxima={**new_results['EXACT_MAXIMA'],**n25_maxima}
 new_plane_exclusions=new_results['bounds']()
 new_basis_ids=set()
 companion_geometry=ROOT.parent/'anticoherent-state-catalogue/data/majorana.json'
 extended_geometry=json.loads(companion_geometry.read_text())['records'] if companion_geometry.is_file() else {}
-for st in new_results['records']():
+for st in [*new_results['records'](),*new_results['n25_records']()]:
  if st['n']==33:
   continue  # This witness is included in the companion pure-state catalogue.
  n,t,k=st['n'],st['t'],st['k']
@@ -389,7 +391,7 @@ for st in new_results['records']():
   if geometry:known=[geometry]
  add(st['id'],n,t,k,'Certified algebraic '+('AC line' if k==1 else 'Dicke basis'),st['rows'],None,
      [{'label':'Rational isolating-box certificate and proof','url':st['certificate']},
-      {'label':'Proof and reproduction instructions','url':new_results['PATH']+'README.md'}],
+      {'label':'Proof and reproduction instructions','url':st['certificate'].replace('witnesses.json','README.md')}],
      notes='The linked rational system defines an exact algebraic basis. The displayed amplitudes and constellations render the centre of its isolating box.',
      known=known)
  saved=spaces[-1]
@@ -554,6 +556,7 @@ import pi_codes
 pi_pairs=pi_codes.certified_pairs()
 proofs.extend(pi_codes.proof_records(plain_math))
 proofs.append(new_results['proof_record'](plain_math))
+proofs.append(new_results['n25_proof_record'](plain_math))
 entries=[]
 for n in numbers:
  for t in orders:
@@ -733,7 +736,8 @@ for n in numbers:
    if upper==1:notes='Exact MacWilliams and time-reversal inequalities exclude every AC plane.'
   if (n,t) in maxima:
    assert lower==upper==maxima[n,t],(n,t,lower,upper)
-   pids=[new_proof]+[pid for pid in pids if pid!=new_proof]
+   proof_id=n25_proof if (n,t) in n25_maxima else new_proof
+   pids=[proof_id]+[pid for pid in pids if pid!=proof_id]
    notes=('An exact algebraic basis attains the auxiliary-spin upper bound.' if n<=25 else
           'An exact algebraic line attains the dimension-one upper bound proved by MacWilliams and time-reversal inequalities.')
   elif any(st['id'] in new_basis_ids and st['dimension']==lower for st in exact):
