@@ -1,0 +1,62 @@
+# Maximal AC subspaces modulo collective rotations
+
+| Qubits | AC order | Maximum dimension | Certified structure modulo rotations |
+| ---: | ---: | ---: | --- |
+| 21 | 2 | 4 | An analytic curve of inequivalent subspaces |
+| 21 | 3 | 2 | Local quotient of dimension 17 and a curve separated by reduced purity |
+| 24 | 3 | 3 | Two inequivalent subspaces |
+| 25 | 3 | 3 | Two isolated rotation classes |
+| 25 | 4 | 2 | An analytic curve of inequivalent subspaces |
+| 26 | 3 | 3 | Local quotient of dimension 6 and an explicitly certified curve |
+| 26 | 4 | 2 | Local quotient of dimension 1 and an explicitly certified curve |
+
+Each local dimension is taken near a certified representative. The curves and the two isolated points concern subspaces of maximum dimension.
+
+[Maximality proofs for 21 and 24 qubits](../macwilliams-maxima/README.md) · [25 qubits](../n25-t3-t4/README.md) · [26 qubits](../n26-numerical/README.md)
+
+## A rotation invariant of the subspace
+
+Let $U$ be an orthonormal Dicke basis of the subspace and $P=UU^\dagger$ its projector. For each cut $h$, define
+```math
+I_h(P)=\operatorname{Tr}\!\left[\left(\operatorname{Tr}_{N-h}(P/k)\right)^2\right].
+```
+This purity depends only on the subspace. Under a collective rotation the reduced operator transforms by unitary conjugation on the first $h$ qubits. Therefore different values of $I_h$ imply different rotation classes. The AC identity fixes $I_h=1/(h+1)$ for $h\le t$, so the verifier uses $h>t$.
+
+For $N=24,t=3$, the two exact bases give $I_6\simeq 0.1433418$ and $0.1429552294$. For $N=25,t=3$, the values are $0.1434345089$ and $0.1430544481$. The disjoint intervals follow directly from the isolating boxes. [Second basis for each case](witnesses.json) · [Verified intervals](verification.json)
+
+## Constructing a continuous family
+
+The real coordinates $x$ parametrize the Dicke amplitudes of $U$. The equations $F(x)=0$ enforce the Gram identity and all AC compressions. The existing rational certificates split the coordinates into selected variables $y$ and free variables $p$. Their contraction estimates make $D_yF$ invertible at the exact root, and the rational row identities imply all ordered cross reductions throughout this parametrization. The implicit-function theorem gives a real-analytic graph $y=y(p)$ near the point. In a one-coordinate slice its derivative is
+```math
+y'(p)=-(D_yF)^{-1}\partial_p F.
+```
+The verifier encloses this derivative and that of $I_h$ using interval arithmetic on the exact isolating box. A strictly signed derivative gives a family of pairwise inequivalent maximal subspaces on an interval.
+
+At $N=26$ the curves have a common explicit prescription. In the corresponding [original certificate](../n26-numerical/witnesses.json), keep the free coordinates at their rational centres except for coordinate 107 at order 3, or 27 at order 4 (zero-based). Add a real parameter $s\in[-10^{-15},10^{-15}]$ to that coordinate. For every $s$, solve the selected equations in the box of radius $10^{-10}$ about the original centre. The original rational preconditioner gives a uniform contraction into that box. The interval proof gives $I_6'(s)>0$ at order 3 and $I_7'(s)<0$ at order 4 over the whole slice. A real algebraic $s$ gives an algebraic basis, by isolation of its root in a polynomial system over the real algebraic numbers.
+
+One can extend the graph by verifying new contraction boxes along the curve. Overlapping charts describe the same branch whenever their roots agree in a common uniqueness box. If the chosen Jacobian minor vanishes and the full Jacobian retains its rank, a different minor supplies a new chart.
+
+## The local space of rotation classes
+
+For $d=N+1$, the unrestricted complex frame has $2dk$ real coordinates. There are $(t+1)^2 k^2$ real Gram and compression equations. In the cases where the certificate proves their full rank, these equations define a smooth manifold near the frame. Passing to projectors removes the free $\mathrm U(k)$ action of dimension $k^2$.
+
+For $t\ge2$, the three rotational tangent directions are always independent at an AC projector of positive rank. In units $\hbar=1$, the identities $PJ_aP=0$ and $PJ_aJ_bP=j(j+1)\delta_{ab}P/3$ give the Hilbert–Schmidt Gram matrix
+```math
+\left\langle-i[J_a,P],-i[J_b,P]\right\rangle_{\rm HS}
+= \frac{kN(N+2)}{6}\,\delta_{ab}.
+```
+The $\mathrm{SO}(3)$ stabilizer is consequently finite. A local slice transverse to the orbit, modulo that finite stabilizer, has dimension
+```math
+2k(N+1)-\big[(t+1)^2+1\big]k^2-3.
+```
+This gives dimension zero at both certified points for $(N,t)=(25,3)$, while their purities prove they are distinct. At $(26,4)$ the purity is a local coordinate because its derivative on the slice is nonzero and the quotient dimension is one. At $(26,3)$ it separates a curve inside the six-dimensional local quotient. The restricted certificates at $(21,2)$, $(24,3)$ and $(25,4)$ do not establish the dimension of the unrestricted local quotient.
+
+The joint-compression description of AC subspaces is due to Pereira and Paul-Paddock. The deformation and comparison here apply to the certified catalogue bases. [Anticoherent Subspaces, J. Math. Phys. 58, 062107 (2017)](https://arxiv.org/abs/1610.05841)
+
+## Global classification
+
+The exact equations define a compact real-algebraic set of projectors. For fixed $N,t,k$, the orbit space is also compact and admits a description by polynomial rotation invariants. A finite list of such invariants separates all orbits, by standard compact-group invariant theory. Reduced purities are simple members of this class. To compute more invariants, decompose $P$ into its spin multipoles and couple products of the multipoles to total rank zero. Squared rank norms are the quadratic invariants. Higher-degree contractions retain correlations between ranks and can distinguish classes with the same reduced purities. A finite separating list can serve as coordinates for the whole moduli space. [Schwarz, Smooth functions invariant under the action of a compact Lie group](https://people.brandeis.edu/~schwarz/research.html)
+
+## Reproduction
+
+Run `python3 verify.py` from this directory with `python-flint`. The script first verifies the rational existence certificates and the linear relations giving all reduced equations. It then verifies the strict interval inequalities for the curves and the disjoint reduced purities for the two pairs. The two uniformly certified curves can be evaluated by iteration of the preconditioned Newton map.

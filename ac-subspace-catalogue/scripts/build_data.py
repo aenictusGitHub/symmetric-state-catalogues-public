@@ -378,6 +378,8 @@ n25_maxima=new_results['N25_MAXIMA']
 n25_proof=new_results['N25_PROOF']
 n26_maxima=new_results['N26_MAXIMA']
 n26_proof=new_results['N26_PROOF']
+rotation_cases=new_results['ROTATION_CASES']
+open_search_cases={(r['n'],r['t']) for r in read(new_results['OPEN_SEARCH_PATH']+'open-cases.json')}
 maxima={**new_results['EXACT_MAXIMA'],**n25_maxima,**n26_maxima}
 maximum_proofs={cell:new_proof for cell in new_results['EXACT_MAXIMA']}
 maximum_proofs.update({cell:n25_proof for cell in n25_maxima})
@@ -386,7 +388,7 @@ new_plane_exclusions=new_results['bounds']()
 new_basis_ids=set()
 companion_geometry=ROOT.parent/'anticoherent-state-catalogue/data/majorana.json'
 extended_geometry=json.loads(companion_geometry.read_text())['records'] if companion_geometry.is_file() else {}
-for st in [*new_results['records'](),*new_results['n25_records'](),*new_results['n26_records']()]:
+for st in [*new_results['records'](),*new_results['n25_records'](),*new_results['n26_records'](),*new_results['rotation_records']()]:
  if st['n']==33:
   continue  # This witness is included in the companion pure-state catalogue.
  n,t,k=st['n'],st['t'],st['k']
@@ -394,10 +396,11 @@ for st in [*new_results['records'](),*new_results['n25_records'](),*new_results[
  if n>42:
   geometry=extended_geometry.get(f'algebraic-n{n}-t{t}-liege')
   if geometry:known=[geometry]
- add(st['id'],n,t,k,'Certified algebraic '+('AC line' if k==1 else 'Dicke basis'),st['rows'],None,
+ label=st.get('label','Certified algebraic '+('AC line' if k==1 else 'Dicke basis'))
+ add(st['id'],n,t,k,label,st['rows'],None,
      [{'label':'Rational isolating-box certificate and proof','url':st['certificate']},
       {'label':'Proof and reproduction instructions','url':st['certificate'].replace('witnesses.json','README.md')}],
-     notes='The linked rational system defines an exact algebraic basis. The displayed amplitudes and constellations render the centre of its isolating box.',
+     notes=st.get('notes','The linked rational system defines an exact algebraic basis. The displayed amplitudes and constellations render the centre of its isolating box.'),
      known=known)
  saved=spaces[-1]
  saved.update(evidence='exact',exactnessKind='isolated-algebraic-root',exactCertificate=st['certificate'],
@@ -563,6 +566,8 @@ proofs.extend(pi_codes.proof_records(plain_math))
 proofs.append(new_results['proof_record'](plain_math))
 proofs.append(new_results['n25_proof_record'](plain_math))
 proofs.append(new_results['n26_proof_record'](plain_math))
+proofs.append(new_results['rotation_proof_record'](plain_math))
+proofs.append(new_results['open_search_proof_record']())
 entries=[]
 for n in numbers:
  for t in orders:
@@ -757,8 +762,10 @@ for n in numbers:
   if n==26 and t in (2,5):
    pids.append(n26_proof)
    notes=f'An exact witness attains dimension {lower}. The numerical searches at dimension {upper} did not reach the acceptance threshold.'
+  if (n,t) in rotation_cases:pids.append(new_results['ROTATION_PROOF'])
+  if (n,t) in open_search_cases:pids.append(new_results['OPEN_SEARCH_PROOF'])
   assert report<=upper or upper==0 and report==0,(n,t,report,upper)
-  entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
+  entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id'].startswith('inequivalent-'),st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
 for entry in entries:
  if entry['n'] not in [21,22,23,24]:continue
  targets=[x for x in survey['targets'] if x['n']==entry['n'] and x['t']==entry['t']]

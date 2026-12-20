@@ -1,0 +1,88 @@
+{
+  "analyticCurves": [
+    {
+      "n": 21,
+      "t": 2,
+      "k": 4,
+      "h": 5,
+      "freeCoordinate": 76,
+      "purityDerivative": "[0.00112 +/- 6.57e-6]"
+    },
+    {
+      "n": 21,
+      "t": 3,
+      "k": 2,
+      "h": 6,
+      "freeCoordinate": 42,
+      "purityDerivative": "[0.0041 +/- 5.49e-5]",
+      "rotationGramScalar": "161",
+      "localQuotientDimension": 17
+    },
+    {
+      "n": 25,
+      "t": 4,
+      "k": 2,
+      "h": 7,
+      "freeCoordinate": 28,
+      "purityDerivative": "[0.00013248514 +/- 5.05e-12]"
+    },
+    {
+      "n": 26,
+      "t": 3,
+      "k": 3,
+      "h": 6,
+      "freeCoordinate": 107,
+      "purityDerivative": "[0.001390111153 +/- 3.23e-13]",
+      "chart": {
+        "selectedRadius": "1e-10",
+        "parameterRadius": "1e-15",
+        "contractionUpperBound": "[8.428193754196203271270512368902975572139745406445010951611485661632381779410e-6 +/- 9.70e-82]",
+        "purityDerivative": "[0.001390 +/- 7.17e-7]"
+      },
+      "rotationGramScalar": "364",
+      "localQuotientDimension": 6
+    },
+    {
+      "n": 26,
+      "t": 4,
+      "k": 2,
+      "h": 7,
+      "freeCoordinate": 27,
+      "purityDerivative": "[-0.00029846337 +/- 2.26e-12]",
+      "chart": {
+        "selectedRadius": "1e-10",
+        "parameterRadius": "1e-15",
+        "contractionUpperBound": "[2.847942303899336687778227635480965607828404839345390216444891277683321257372e-5 +/- 2.72e-81]",
+        "purityDerivative": "[-0.0003 +/- 1.54e-5]"
+      },
+      "rotationGramScalar": "728/3",
+      "localQuotientDimension": 1
+    }
+  ],
+  "separatedPairs": [
+    {
+      "n": 24,
+      "t": 3,
+      "k": 3,
+      "h": 6,
+      "firstPurity": "[0.1433418 +/- 4.38e-8]",
+      "secondPurity": "[0.1429552294150586 +/- 3.05e-17]"
+    },
+    {
+      "n": 25,
+      "t": 3,
+      "k": 3,
+      "h": 6,
+      "firstPurity": "[0.1434345088898997 +/- 5.52e-17]",
+      "secondPurity": "[0.1430544481331984 +/- 6.41e-17]",
+      "firstLocalQuotient": {
+        "rotationGramScalar": "675/2",
+        "localQuotientDimension": 0
+      },
+      "secondLocalQuotient": {
+        "rotationGramScalar": "675/2",
+        "localQuotientDimension": 0
+      }
+    }
+  ]
+}

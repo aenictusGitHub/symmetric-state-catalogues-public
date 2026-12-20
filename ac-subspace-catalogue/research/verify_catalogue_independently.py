@@ -108,7 +108,7 @@ def main():
  import runpy
  runpy.run_path(str(ROOT/'research/pi-codes/verify.py'),run_name='__main__')
  updates=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
- update_bases={row['id']:row for row in [*updates['records'](),*updates['n25_records'](),*updates['n26_records']()]}
+ update_bases={row['id']:row for row in [*updates['records'](),*updates['n25_records'](),*updates['n26_records'](),*updates['rotation_records']()]}
  plane_exclusions=updates['bounds']()
 
  n12_exclusion=verify_n12_exclusion()

@@ -14,6 +14,11 @@ N25_MAXIMA = {(25,3):3, (25,4):2}
 N26_PROOF = 'n26-ac3-ac4-maxima'
 N26_PATH = 'research/n26-numerical/'
 N26_MAXIMA = {(26,3):3, (26,4):2}
+ROTATION_PATH = 'research/rotation-moduli/'
+ROTATION_PROOF = 'maximal-subspaces-modulo-rotations'
+ROTATION_CASES = {(21,2), (21,3), (24,3), (25,3), (25,4), (26,3), (26,4)}
+OPEN_SEARCH_PATH = 'research/n21-24-numerical/'
+OPEN_SEARCH_PROOF = 'ac-subspace-open-cases-survey'
 EXISTENCE = 'macwilliams-algebraic-witnesses'
 EXACT_MAXIMA = {
     (21,2):4, (21,3):2, (24,3):3, (25,2):5,
@@ -54,6 +59,32 @@ def n25_records():
 
 def n26_records():
     yield from witness_records(N26_PATH+'witnesses.json')
+
+
+def rotation_records():
+    for record in witness_records(ROTATION_PATH+'witnesses.json'):
+        yield {**record, 'id': record['id'].replace('isolated-', 'inequivalent-', 1),
+               'label': 'Certified inequivalent maximal subspace',
+               'notes': 'Its six-qubit reduced projector purity differs from that of the other certified maximal representative.'}
+
+
+def rotation_proof_record(math):
+    return {'id':ROTATION_PROOF,'title':'Inequivalent maximal AC subspaces',
+            'summary':'Certified families and isolated rotation classes occur at the same maximum dimension.',
+            'formulaLatex':r'I_h(P)=\operatorname{Tr}\!\left[(\operatorname{Tr}_{N-h}(P/k))^2\right]',
+            'bodyHtml':'<p>The reduced purity of the normalized projector distinguishes rotation classes. The rational equations give local analytic families at '+math(r'(N,t)=(21,2),(21,3),(25,4),(26,3),(26,4)')+'. The two exact representatives at '+math(r'(24,3)')+' have distinct purities. At '+math(r'(25,3)')+' there are two distinct, locally isolated rotation classes.</p><p>Near the displayed certificates, the quotient by collective rotations has dimension six at '+math(r'(26,3)')+' and one at '+math(r'(26,4)')+'.</p>',
+            'references':[{'label':'Proof, exact family prescription and reproduction instructions','url':ROTATION_PATH+'README.md'},
+                          {'label':'Exact bases of the second representatives at N=24 and N=25','url':ROTATION_PATH+'witnesses.json'},
+                          {'label':'Certified invariant values and derivatives','url':ROTATION_PATH+'verification.json'}]}
+
+
+def open_search_proof_record():
+    return {'id':OPEN_SEARCH_PROOF,'title':'Follow-up searches at 21–24 and 26 qubits',
+            'summary':'The numerical searches tested every open upper endpoint at the selected orders.',
+            'bodyHtml':'<p>The numerical survey lists the tested dimensions and the smallest cross-reduction errors. The rigorous intervals are unchanged.</p>',
+            'references':[{'label':'Search methods, residuals and rigorous intervals','url':OPEN_SEARCH_PATH+'OPEN-CASES.md'},
+                          {'label':'Trial bases and counts','url':OPEN_SEARCH_PATH+'open-cases.json'}]}
+
 
 
 def n26_proof_record(math):
