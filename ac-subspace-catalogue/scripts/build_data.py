@@ -571,6 +571,18 @@ proofs.append(new_results['n25_proof_record'](plain_math))
 proofs.append(new_results['n26_proof_record'](plain_math))
 proofs.append(new_results['rotation_proof_record'](plain_math))
 proofs.append(new_results['open_search_proof_record']())
+n21_t4_proof_id='n21-fourth-order-maximum'
+n21_t4=read('research/n21-t4/verification.json')
+assert n21_t4['passed'] and n21_t4['exactWitnessVerified'] and n21_t4['strictPositiveBlocks']==39
+assert hashlib.sha256((ROOT/'research/n21-t4/certificate.json').read_bytes()).hexdigest()==n21_t4['certificateSHA256']
+proofs.append({'id':n21_t4_proof_id,'title':'Twenty-one qubits: fourth-order maximum is one',
+ 'summary':'A four-copy positivity certificate excludes every complex fourth-order AC plane. An exact Dicke state attains dimension one.',
+ 'formulaLatex':r'K(21,4)=1',
+ 'bodyHtml':'<p>The bivector of a hypothetical plane supplies a positive four-copy moment on the Young component '+plain_math(r'\mathbb S_{(2,2)}V')+'. The vanishing tensor contractions and the exterior-four projection give a dual operator. Interval arithmetic certifies all 39 spin blocks strictly positive, contradicting normalization. The six-component radical witness attains dimension one.</p>',
+ 'references':[{'label':'Proof and reproduction instructions','url':'research/n21-t4/README.md'},
+               {'label':'Exact dyadic dual coefficients','url':'research/n21-t4/certificate.json'},
+               {'label':'Interval verification of all spin blocks','url':'research/n21-t4/verification.json'}]})
+
 entries=[]
 for n in numbers:
  for t in orders:
@@ -748,6 +760,11 @@ for n in numbers:
    pids.insert(0,new_proof)
    code_bounds['shadowMacWilliamsUpper']=1
    if upper==1:notes='Exact MacWilliams and time-reversal inequalities exclude every AC plane.'
+  if n==21 and t>=4:
+   upper=min(upper,1)
+   if t==4:
+    pids.insert(0,n21_t4_proof_id)
+    notes='The exact radical state attains dimension one. A four-copy certificate excludes every fourth-order AC plane by strict positivity in all 39 spin blocks.'
   if (n,t) in maxima:
    assert lower==upper==maxima[n,t],(n,t,lower,upper)
    proof_id=maximum_proofs[n,t]
@@ -766,11 +783,11 @@ for n in numbers:
    pids.append(n26_proof)
    notes=f'An exact witness attains dimension {lower}. The numerical searches at dimension {upper} did not reach the acceptance threshold.'
   if (n,t) in rotation_cases:pids.append(new_results['ROTATION_PROOF'])
-  if (n,t) in open_search_cases:pids.append(new_results['OPEN_SEARCH_PROOF'])
+  if (n,t) in open_search_cases and lower<upper:pids.append(new_results['OPEN_SEARCH_PROOF'])
   assert report<=upper or upper==0 and report==0,(n,t,report,upper)
   entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id'].startswith(('inequivalent-','rotation-class-')) or st['id'].endswith('-time-reverse'),st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
 for entry in entries:
- if entry['n'] not in [21,22,23,24]:continue
+ if entry['n'] not in [21,22,23,24] or entry['id']=='n21-t4':continue
  targets=[x for x in survey['targets'] if x['n']==entry['n'] and x['t']==entry['t']]
  best=max(entry['lower'],entry['reportedDimension'] or 0)
  failed=[x for x in targets if not x['found'] and x['dimension']>best]

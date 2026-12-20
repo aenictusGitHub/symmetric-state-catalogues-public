@@ -137,6 +137,10 @@ def main():
  runpy.run_path(str(ROOT/'research/pi-codes/verify.py'),run_name='__main__')
  updates=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
  update_bases={row['id']:row for row in [*updates['records'](),*updates['n25_records'](),*updates['n26_records'](),*updates['rotation_records']()]}
+ n21_folder=ROOT/'research/n21-t4'
+ n21_t4=runpy.run_path(str(n21_folder/'verify.py'))
+ n21_t4_exclusion=n21_t4['verify'](n21_folder/'certificate.json',n21_t4['ANGULAR'])
+ assert n21_t4_exclusion['passed'] and n21_t4_exclusion['exactWitnessVerified']
  plane_exclusions=updates['bounds']()
 
  n12_exclusion=verify_n12_exclusion()
@@ -501,6 +505,9 @@ def main():
   if n in [19,20] and t>=4:
    assert fourth_exclusions[str(n)]['passed'] and f'n{n}-fourth-order-maximum' in entry['proofIds']
    upper=min(upper,1)
+  if n==21 and t>=4:
+   if t==4:assert 'n21-fourth-order-maximum' in entry['proofIds']
+   upper=min(upper,1)
   if n==17 and t>=4:
    assert n17_exclusion['passed'] and 'n17-fourth-order-maximum' in entry['proofIds']
    upper=min(upper,1)
@@ -552,7 +559,7 @@ def main():
     parsed=urlsplit(ref.get('url',''))
     if parsed.scheme or not parsed.path:continue
     target=(ROOT/unquote(parsed.path)).resolve();assert target.exists(),(obj['id'],ref['url']);local_reference_paths.add(str(target))
- known={(26,3):(3,3),(26,4):(2,2),(25,3):(3,3),(25,4):(2,2),(19,3):(2,2),(20,3):(2,2),(19,4):(1,1),(20,4):(1,1),(20,6):(0,0),(13,4):(0,0),(13,5):(0,0),(16,6):(0,0),(1,1):(0,0),(7,1):(3,3),(8,1):(3,3),(8,2):(1,1),(8,3):(1,1),(10,1):(4,4),(12,1):(5,5),(10,2):(2,2),(11,2):(2,2),(13,3):(2,2),(12,2):(2,2),(14,2):(3,3),(15,2):(3,3),(17,2):(3,3),(16,2):(3,3),(13,2):(2,2),(18,3):(2,2),(9,3):(0,0),(10,3):(1,1),(11,3):(1,1),(12,3):(1,1),(18,5):(1,1),(20,5):(1,1),(24,5):(1,1),(20,7):(0,0)}
+ known={(21,4):(1,1),(26,3):(3,3),(26,4):(2,2),(25,3):(3,3),(25,4):(2,2),(19,3):(2,2),(20,3):(2,2),(19,4):(1,1),(20,4):(1,1),(20,6):(0,0),(13,4):(0,0),(13,5):(0,0),(16,6):(0,0),(1,1):(0,0),(7,1):(3,3),(8,1):(3,3),(8,2):(1,1),(8,3):(1,1),(10,1):(4,4),(12,1):(5,5),(10,2):(2,2),(11,2):(2,2),(13,3):(2,2),(12,2):(2,2),(14,2):(3,3),(15,2):(3,3),(17,2):(3,3),(16,2):(3,3),(13,2):(2,2),(18,3):(2,2),(9,3):(0,0),(10,3):(1,1),(11,3):(1,1),(12,3):(1,1),(18,5):(1,1),(20,5):(1,1),(24,5):(1,1),(20,7):(0,0)}
  for key,interval in known.items():
   cell=next(e for e in data['entries'] if (e['n'],e['t'])==key);assert (cell['lower'],cell['upper'])==interval
  n20=next(e for e in data['entries'] if (e['n'],e['t'])==(20,2))
@@ -592,6 +599,7 @@ def main():
  assert (cell['lower'],cell['upper'],cell['conjectureStatus'])==(5,5,'confirmed')
  for id in ['family51-n18','sparse-third-n18']:assert byid[id]['t']==4
  report={'passed':True,'catalogueSha256':hashlib.sha256(raw).hexdigest(),'exactSubspacesChecked':len(exact),'numericalSubspacesChecked':len(numeric),'individualBasisVectorsChecked':basis_count,'entriesChecked':len(entrychecks),'paperWitnessesAssociated':len(paper_by_id),'uniqueLocalReferencePathsChecked':len(local_reference_paths),'exactCrossMatrixElementsChecked':scalar_count,'maximumExactFormulaVsSavedCoefficientError':max_exact_float_error,'pureExclusionsApplied':zero_exclusions,'provedPositiveMaxima':positive_tight,'method':'Independent exact normalized-Dicke splitting and full cross-reduction matrices; no builder functions imported. Every lower bound recomputed from exact subspaces only, each upper bound recomputed from Schmidt and tensor-Gram inequalities plus supplied pure-state exclusions, and all proof associations checked.','exactSubspaces':exact,'numericalSubspaces':numeric,'entries':entrychecks,'limitations':['Numerical basis checks remain approximate and do not establish exact existence or maximality.','The linked pure-state exclusion proofs are reused rather than reproved by this audit.','Individual Majorana coordinates are tested separately by reconstructing the vectors.']}
+ report['n21FourthOrderExclusion']=n21_t4_exclusion
  report['n12RankOneComplementExclusion']=n12_exclusion
  report['n9FourCopyWedgeExclusion']=n9_exclusion
  report['n11FirstOrderExteriorExclusion']=n11_exclusion

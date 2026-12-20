@@ -1,16 +1,16 @@
 {
   "passed": true,
-  "catalogueSha256": "db275b4c63752817ffe8a54340529e8a2201087365cabb703ec1357921cb09e7",
+  "catalogueSha256": "d839af3a7f83f7b37e989bc328aed71a76cb8d92952694791d621b10a2c06fce",
   "exactSubspacesChecked": 224,
   "numericalSubspacesChecked": 38,
   "individualBasisVectorsChecked": 732,
   "entriesChecked": 250,
   "paperWitnessesAssociated": 53,
-  "uniqueLocalReferencePathsChecked": 218,
+  "uniqueLocalReferencePathsChecked": 221,
   "exactCrossMatrixElementsChecked": 22509,
   "maximumExactFormulaVsSavedCoefficientError": 1.1443916996305594e-16,
   "pureExclusionsApplied": 75,
-  "provedPositiveMaxima": 115,
+  "provedPositiveMaxima": 116,
   "method": "Independent exact normalized-Dicke splitting and full cross-reduction matrices; no builder functions imported. Every lower bound recomputed from exact subspaces only, each upper bound recomputed from Schmidt and tensor-Gram inequalities plus supplied pure-state exclusions, and all proof associations checked. The N=12,t=2 complement certificate is independently reconstructed with exact rational arithmetic. Spin-error saturation is also excluded whenever no integer tensor rank has the required Casimir eigenvalue. Every conjectured dimension is checked against Figure 2. The three new dimension-three examples are checked by their exact radical or rational-isolation verifiers; the exported symbolic coefficients and parameter definitions must match the certified basis exactly. The N=8 first- and second-order exclusions are rechecked exactly, including the auxiliary pure-state recoupling identities and the vectorization lift; its general even-N first-order consequence is applied only on the proved domain. The N=9 second-order exclusion is reconstructed with exact Young-symmetry contraction equations and a strictly positive diagonal identity.",
   "exactSubspaces": [
     {
@@ -3766,8 +3766,8 @@
     {
       "id": "n21-t4",
       "lower": 1,
-      "upper": 2,
-      "status": "range",
+      "upper": 1,
+      "status": "proven",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 3,
       "tensorGramUpper": 2,
@@ -4919,6 +4919,296 @@
     "The linked pure-state exclusion proofs are reused rather than reproved by this audit.",
     "Individual Majorana coordinates are tested separately by reconstructing the vectors."
   ],
+  "n21FourthOrderExclusion": {
+    "passed": true,
+    "n": 21,
+    "t": 4,
+    "excludedDimension": 2,
+    "youngDimension": 19481,
+    "symmetricPairDimension": 26796,
+    "strictPositiveBlocks": 39,
+    "multipliers": 15263,
+    "penalty": 268435456,
+    "precisionBits": 160,
+    "certificateSHA256": "98f62d1cab0a050080bd436ae3e6b0c70c1a4df36444ac7e54a1188c30c8c933",
+    "exactWitnessVerified": true,
+    "blocks": [
+      {
+        "twiceSpin": 0,
+        "symmetricPairDimension": 11,
+        "youngDimension": 7,
+        "verifiedCongruenceMargin": "1461501594369438492525242676762759234238840595031/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.7889031211705735
+      },
+      {
+        "twiceSpin": 4,
+        "symmetricPairDimension": 20,
+        "youngDimension": 14,
+        "verifiedCongruenceMargin": "730750759120457947899054554010335819665453370319/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.9988574076404384
+      },
+      {
+        "twiceSpin": 6,
+        "symmetricPairDimension": 9,
+        "youngDimension": 6,
+        "verifiedCongruenceMargin": "730750814324220992586169819957132521522023730507/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 1.225655704008752
+      },
+      {
+        "twiceSpin": 8,
+        "symmetricPairDimension": 28,
+        "youngDimension": 19,
+        "verifiedCongruenceMargin": "1461501568152462539575528503597905598335689024045/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.9226407349730051
+      },
+      {
+        "twiceSpin": 10,
+        "symmetricPairDimension": 17,
+        "youngDimension": 12,
+        "verifiedCongruenceMargin": "730750797010116500804015248395478181291414637959/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 1.009605418248376
+      },
+      {
+        "twiceSpin": 12,
+        "symmetricPairDimension": 34,
+        "youngDimension": 23,
+        "verifiedCongruenceMargin": "45671920690316114405915212854887213773193586935/45671926166590716193865151022383844364247891968",
+        "estimatedUnscaledMinimumEigenvalue": 0.9748345452709744
+      },
+      {
+        "twiceSpin": 14,
+        "symmetricPairDimension": 23,
+        "youngDimension": 16,
+        "verifiedCongruenceMargin": "1461501541821909586266578370614541480088218914261/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.9192368001001685
+      },
+      {
+        "twiceSpin": 16,
+        "symmetricPairDimension": 39,
+        "youngDimension": 27,
+        "verifiedCongruenceMargin": "365375329076390071234228105128008181692009111763/365375409332725729550921208179070754913983135744",
+        "estimatedUnscaledMinimumEigenvalue": 0.8035104328664122
+      },
+      {
+        "twiceSpin": 18,
+        "symmetricPairDimension": 28,
+        "youngDimension": 19,
+        "verifiedCongruenceMargin": "730750753306609930831704391737150285862317061529/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.9437641863592446
+      },
+      {
+        "twiceSpin": 20,
+        "symmetricPairDimension": 42,
+        "youngDimension": 29,
+        "verifiedCongruenceMargin": "730750626496778197364640392797950480580821949701/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.7518295337834964
+      },
+      {
+        "twiceSpin": 22,
+        "symmetricPairDimension": 31,
+        "youngDimension": 22,
+        "verifiedCongruenceMargin": "1461501530620124883076414080531402950553516894639/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.8904477831584988
+      },
+      {
+        "twiceSpin": 24,
+        "symmetricPairDimension": 44,
+        "youngDimension": 30,
+        "verifiedCongruenceMargin": "91343811860045213051749486113265993981900563131/91343852333181432387730302044767688728495783936",
+        "estimatedUnscaledMinimumEigenvalue": 0.5734593132092962
+      },
+      {
+        "twiceSpin": 26,
+        "symmetricPairDimension": 33,
+        "youngDimension": 23,
+        "verifiedCongruenceMargin": "5708989502478064559878337304206358777983226665/5708990770823839524233143877797980545530986496",
+        "estimatedUnscaledMinimumEigenvalue": 0.8622206497507796
+      },
+      {
+        "twiceSpin": 28,
+        "symmetricPairDimension": 44,
+        "youngDimension": 31,
+        "verifiedCongruenceMargin": "365375368537689566378027879065088099746046014803/365375409332725729550921208179070754913983135744",
+        "estimatedUnscaledMinimumEigenvalue": 0.7139997607082528
+      },
+      {
+        "twiceSpin": 30,
+        "symmetricPairDimension": 33,
+        "youngDimension": 23,
+        "verifiedCongruenceMargin": "730750690314718412081249910676458355638780804513/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.8926780354662498
+      },
+      {
+        "twiceSpin": 32,
+        "symmetricPairDimension": 43,
+        "youngDimension": 30,
+        "verifiedCongruenceMargin": "730750666734028321031256639637846507274566518187/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.6827917500176307
+      },
+      {
+        "twiceSpin": 34,
+        "symmetricPairDimension": 32,
+        "youngDimension": 23,
+        "verifiedCongruenceMargin": "730750757577935211501489635964790569490109494093/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.8932803528217735
+      },
+      {
+        "twiceSpin": 36,
+        "symmetricPairDimension": 40,
+        "youngDimension": 28,
+        "verifiedCongruenceMargin": "730750598066260517296600438149607658224722284999/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.7839321248135134
+      },
+      {
+        "twiceSpin": 38,
+        "symmetricPairDimension": 29,
+        "youngDimension": 21,
+        "verifiedCongruenceMargin": "730750738066482767835476090642042742179572974593/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.8322156644497697
+      },
+      {
+        "twiceSpin": 40,
+        "symmetricPairDimension": 36,
+        "youngDimension": 26,
+        "verifiedCongruenceMargin": "1461501298785577915864705109485748242713478209125/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.7420657047546024
+      },
+      {
+        "twiceSpin": 42,
+        "symmetricPairDimension": 25,
+        "youngDimension": 18,
+        "verifiedCongruenceMargin": "45671921431610716347216856553793009029367495131/45671926166590716193865151022383844364247891968",
+        "estimatedUnscaledMinimumEigenvalue": 0.853834789177144
+      },
+      {
+        "twiceSpin": 44,
+        "symmetricPairDimension": 30,
+        "youngDimension": 22,
+        "verifiedCongruenceMargin": "730750726573545908382535709550088541635176490987/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.7715747529375666
+      },
+      {
+        "twiceSpin": 46,
+        "symmetricPairDimension": 20,
+        "youngDimension": 15,
+        "verifiedCongruenceMargin": "365375384449637765132612166214802404109455546967/365375409332725729550921208179070754913983135744",
+        "estimatedUnscaledMinimumEigenvalue": 0.8712711143677873
+      },
+      {
+        "twiceSpin": 48,
+        "symmetricPairDimension": 25,
+        "youngDimension": 18,
+        "verifiedCongruenceMargin": "91343841752968095988073840049179240940075011275/91343852333181432387730302044767688728495783936",
+        "estimatedUnscaledMinimumEigenvalue": 0.634950679067715
+      },
+      {
+        "twiceSpin": 50,
+        "symmetricPairDimension": 16,
+        "youngDimension": 12,
+        "verifiedCongruenceMargin": "730750743220685965910275104646471897627430609199/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.6884045646138589
+      },
+      {
+        "twiceSpin": 52,
+        "symmetricPairDimension": 20,
+        "youngDimension": 15,
+        "verifiedCongruenceMargin": "182687690506189347441764431733749369833498043745/182687704666362864775460604089535377456991567872",
+        "estimatedUnscaledMinimumEigenvalue": 0.7213871848902784
+      },
+      {
+        "twiceSpin": 54,
+        "symmetricPairDimension": 12,
+        "youngDimension": 9,
+        "verifiedCongruenceMargin": "1461501563002906838255560020842884409922588223039/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.9427359400099382
+      },
+      {
+        "twiceSpin": 56,
+        "symmetricPairDimension": 16,
+        "youngDimension": 12,
+        "verifiedCongruenceMargin": "365375380466777810060642498476072372017792530281/365375409332725729550921208179070754913983135744",
+        "estimatedUnscaledMinimumEigenvalue": 0.8840233811959076
+      },
+      {
+        "twiceSpin": 58,
+        "symmetricPairDimension": 9,
+        "youngDimension": 7,
+        "verifiedCongruenceMargin": "1461501556368842776936703977840021674926382975133/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.8403002869455144
+      },
+      {
+        "twiceSpin": 60,
+        "symmetricPairDimension": 12,
+        "youngDimension": 9,
+        "verifiedCongruenceMargin": "730750748556562157343910970401443258752267751127/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.9776392277584058
+      },
+      {
+        "twiceSpin": 62,
+        "symmetricPairDimension": 6,
+        "youngDimension": 5,
+        "verifiedCongruenceMargin": "1461501622716523602558925042813790361193479868801/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.912951190904523
+      },
+      {
+        "twiceSpin": 64,
+        "symmetricPairDimension": 9,
+        "youngDimension": 7,
+        "verifiedCongruenceMargin": "365375392339365277497904421040534017594882826083/365375409332725729550921208179070754913983135744",
+        "estimatedUnscaledMinimumEigenvalue": 1.0216438572560673
+      },
+      {
+        "twiceSpin": 66,
+        "symmetricPairDimension": 4,
+        "youngDimension": 3,
+        "verifiedCongruenceMargin": "1461501635620405531492329864228202557896398892217/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.9556999615795768
+      },
+      {
+        "twiceSpin": 68,
+        "symmetricPairDimension": 6,
+        "youngDimension": 5,
+        "verifiedCongruenceMargin": "730750812674422729596227879024161693537946017755/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 1.2619854390962912
+      },
+      {
+        "twiceSpin": 70,
+        "symmetricPairDimension": 2,
+        "youngDimension": 2,
+        "verifiedCongruenceMargin": "730750818665451391206751369212328265225275193729/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 1.3466738199981554
+      },
+      {
+        "twiceSpin": 72,
+        "symmetricPairDimension": 4,
+        "youngDimension": 3,
+        "verifiedCongruenceMargin": "1461501604242636116290942610983558364107348088049/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 0.9492419508875128
+      },
+      {
+        "twiceSpin": 74,
+        "symmetricPairDimension": 1,
+        "youngDimension": 1,
+        "verifiedCongruenceMargin": "1461501637330902643227684473798705102405353825591/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 1.0163643892950256
+      },
+      {
+        "twiceSpin": 76,
+        "symmetricPairDimension": 2,
+        "youngDimension": 2,
+        "verifiedCongruenceMargin": "730750818665451288445314829701118904415478911235/730750818665451459101842416358141509827966271488",
+        "estimatedUnscaledMinimumEigenvalue": 0.8546519779594068
+      },
+      {
+        "twiceSpin": 80,
+        "symmetricPairDimension": 1,
+        "youngDimension": 1,
+        "verifiedCongruenceMargin": "1461501637330902863474548477312554283113133394205/1461501637330902918203684832716283019655932542976",
+        "estimatedUnscaledMinimumEigenvalue": 1.181048357675918
+      }
+    ],
+    "elapsedSeconds": 1.1666081249713898
+  },
   "n12RankOneComplementExclusion": {
     "verifiedExactly": true,
     "certificateSHA256": "fca4812d0ef509c26608324f97910aaf200f596c1488e7348ddd171e1e8beaff",
@@ -4949,7 +5239,7 @@
     "allPositiveSemidefiniteCandidatesVanish": true,
     "rankVerificationPrime": 1000003,
     "method": "Exact physical-word Young basis, rational first-leg contractions, integer nullspace checks and strictly positive diagonal certificate.",
-    "runtimeSeconds": 3.478026866912842
+    "runtimeSeconds": 3.524078130722046
   },
   "n11FirstOrderExteriorExclusion": {
     "passed": true,
@@ -4971,7 +5261,7 @@
     "allPositiveSemidefiniteCandidatesVanish": true,
     "rankVerificationPrime": 1000003,
     "method": "Exact physical exterior-power basis, rational first-leg contractions, integer nullspace checks and strictly positive diagonal certificate.",
-    "runtimeSeconds": 1.3177568912506104
+    "runtimeSeconds": 1.3396210670471191
   },
   "n13FirstOrderExteriorExclusion": {
     "passed": true,
@@ -5003,7 +5293,7 @@
       "orderedCrossReductionEntriesExactlyVerified": 100,
       "displayedCoefficientComparisons": 70
     },
-    "runtimeSeconds": 2.635932207107544
+    "runtimeSeconds": 2.656444787979126
   },
   "n13SecondOrderConditionalExclusion": {
     "passed": true,
@@ -5027,7 +5317,7 @@
     "exactPositiveFunctionalKernelProductsChecked": 8,
     "scope": "All complex subspaces containing the specified state are excluded. This does not exclude arbitrary dimension-three subspaces.",
     "corollary": "No dimension-three second-order AC subspace contains a state supported on at most two Dicke components along any axis.",
-    "elapsedSeconds": 0.148
+    "elapsedSeconds": 0.151
   },
   "n17FourthOrderSaturationLiftExclusion": {
     "passed": true,
@@ -7264,7 +7554,7 @@
     },
     "scope": "Universal exclusion of pure sixth-order AC states on twenty qubits. No partial transpose relaxation is needed.",
     "statement": "K(20,t)=0 for every t>=6.",
-    "elapsedSeconds": 0.5770690441131592
+    "elapsedSeconds": 0.5622258186340332
   },
   "n18FourthOrderInertia": {
     "passed": true,
@@ -8232,7 +8522,7 @@
     },
     "scope": "Universal exclusion of pure fifth-order AC states on nineteen qubits. No partial transpose relaxation is needed.",
     "statement": "K(19,t)=0 for every t>=5.",
-    "elapsedSeconds": 116.67789697647095
+    "elapsedSeconds": 120.97123622894287
   },
   "n19SixthOrderProbabilityExclusion": {
     "passed": true,
@@ -8274,7 +8564,7 @@
     },
     "scope": "Universal exclusion of pure sixth-order AC states on 19 qubits.",
     "statement": "K(19,t)=0 for every t>=6.",
-    "elapsedSeconds": 0.44640278816223145
+    "elapsedSeconds": 0.42798590660095215
   },
   "n18FifthOrderWitnessAndDimension": {
     "passed": true,
@@ -8401,7 +8691,7 @@
     },
     "scope": "Universal exclusion of pure sixth-order AC states on 18 qubits.",
     "statement": "K(18,t)=0 for every t>=6.",
-    "elapsedSeconds": 0.32941198348999023
+    "elapsedSeconds": 0.3294997215270996
   },
   "n17FifthOrderPPTExclusion": {
     "passed": true,
@@ -8911,7 +9201,7 @@
     },
     "scope": "Universal exclusion of pure fifth-order AC states on 17 qubits.",
     "statement": "K(17,t)=0 for every t>=5; maximum pure-state AC order is 4.",
-    "elapsedSeconds": 0.43136096000671387
+    "elapsedSeconds": 0.437589168548584
   },
   "n17SixthOrderComplementExclusion": {
     "passed": true,
@@ -8987,7 +9277,7 @@
     },
     "arbitraryComplexStatesCovered": true,
     "scope": "Finite exact convention audit for N17; the general theorem follows from the representation-theoretic rank-one-complement proof.",
-    "elapsedSeconds": 10.345546960830688
+    "elapsedSeconds": 10.313023805618286
   },
   "n16SixthOrderExclusion": {
     "passed": true,
@@ -9121,7 +9411,7 @@
     "physicalConstraintRowsIndependentlyReconstructed": true,
     "noFloatingPointProofSteps": true,
     "scope": "Universal exclusion of dimension-two third-order anticoherent subspaces of spin7, including arbitrary complex bases.",
-    "elapsedSeconds": 20.4058997631073,
+    "elapsedSeconds": 19.879306077957153,
     "positiveDefiniteRowCertificate": {
       "rowCombinationOfNecessaryEquationsReconstructedExactly": true,
       "multiplierCount": 939,
@@ -9504,7 +9794,7 @@
     "physicalConstraintRowsIndependentlyReconstructed": true,
     "noFloatingPointProofSteps": true,
     "scope": "Universal exclusion of dimension-two third-order anticoherent subspaces of spin15/2, including arbitrary complex bases.",
-    "elapsedSeconds": 36.38255000114441,
+    "elapsedSeconds": 35.244641065597534,
     "positiveDefiniteRowCertificate": {
       "rowCombinationOfNecessaryEquationsReconstructedExactly": true,
       "multiplierCount": 1197,
@@ -11002,7 +11292,7 @@
     },
     "scope": "Universal exclusion of pure fourth-order AC states on 15 qubits; exact third-order witness independently checked.",
     "statement": "K(15,t)=0 for every t>=4; maximum pure-state AC order is 3.",
-    "elapsedSeconds": 23.560620069503784
+    "elapsedSeconds": 22.918057918548584
   },
   "thirdOrderSpinThreeInertia": {
     "allApplicableEntriesChecked": true,

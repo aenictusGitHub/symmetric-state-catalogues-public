@@ -29,6 +29,10 @@ At $N=26$, rational certificates give $K(26,3)=3$ and $K(26,4)=2$.
 The searches at orders two and five leave intervals $[5,6]$ and $[1,2]$.
 [Proof, bases and numerical survey](research/n26-numerical/README.md)
 
+At $N=21$, a four-copy positive certificate excludes every AC4 plane.
+The exact radical state attains the resulting maximum $K(21,4)=1$.
+[Proof and certificate](research/n21-t4/README.md)
+
 ## Maximal subspaces modulo rotations
 
 Exact bases give at least 32 isolated rotation classes at $N=25,t=3$ and
