@@ -7,8 +7,16 @@
 - [Anticoherent states](https://aenictusGitHub.github.io/symmetric-state-catalogues-public/anticoherent-state-catalogue/)
 - [Anticoherent subspaces](https://aenictusGitHub.github.io/symmetric-state-catalogues-public/ac-subspace-catalogue/)
 - [Majorana degeneracy](https://aenictusGitHub.github.io/symmetric-state-catalogues-public/majorana-degeneracy-catalogue/)
+- [Reduced purities](https://aenictusGitHub.github.io/symmetric-state-catalogues-public/reduced-purity-catalogue/)
+- [Reduced-purity sets, N=2–5](https://aenictusGitHub.github.io/symmetric-state-catalogues-public/reduced-purity-sets/)
 
 The catalogues distinguish proved results, exact attained candidates, numerical examples and unresolved bounds. Consult each entry's sources and certificates for the scope of its claims.
+
+## Bounds from permutation-invariant codes
+
+We use [van Meer, Visnevskyi, Bond, Minář, Ozols and Safavi-Naini, *Optimal bounds on permutation-invariant quantum error-correcting codes*, arXiv:2612.19024v1](https://arxiv.org/abs/2612.19024v1) for the deletion criterion, strict Casimir bound, pure-state identity and spin-weight transform.
+
+The [two rank-two exclusions](ac-subspace-catalogue/research/pi-codes/proof.pdf) and [two-copy bounds for 31–100 qubits](anticoherent-state-catalogue/research/casimir/index.html) were derived for these catalogues. They include exact verification files. The definitions in the [sector](symmetric-sector-catalogue/index.html#definitions) and [purity](reduced-purity-catalogue/index.html#definitions) catalogues give complementary consistency checks.
 
 ## Viewing locally
 

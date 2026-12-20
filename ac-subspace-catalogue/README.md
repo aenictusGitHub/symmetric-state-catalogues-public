@@ -525,3 +525,9 @@ Symmetry axes are tested against the complete operator, including its signed blo
 `data/operator-exact-weights.json` and its offline JavaScript wrapper store short verified formulas for the norms of the normalized projector. The generator `scripts/build_operator_exact_weights.py` uses SymPy and restricted mathematical-expression parsing of the saved exact Dicke coefficients. It verifies the exact basis Gram matrix and the full multipole-purity sum before recording formulas. It never fits fractions or radicals to decimal output. Numerical constructions, unsupported implicit parameters and overly long formulas keep numerical readouts. The recorded source hash ties the metadata to the catalogue dataset; the viewer also checks state size, dimension, normalization and numerical agreement before displaying an exact expression. The metadata are included in the operator download.
 
 For `radical-n13-k2-t3`, the independently checked example is `w_8^2=1365/13376`, so the viewer displays `w_8=sqrt(1365/13376)` with its decimal approximation.
+
+## Permutation-invariant codes and AC planes
+
+The deletion criterion and strict Casimir bound in [van Meer et al., arXiv:2612.19024v1](https://arxiv.org/abs/2612.19024v1) apply to AC subspaces. The AC requirement fixes the common marginal to the normalized symmetric identity. The code existence theorem alone does not ensure this property.
+
+Using their Eq. (77) and the additional AC constraints, the [catalogue proof](research/pi-codes/proof.pdf) excludes planes at (25, 5) and (42, 7). The two exact lines prove both maximum dimensions are one. Run `python3 research/pi-codes/verify.py` for the rational duals and `python3 research/pi-codes/verify_lines.py` with SymPy for the attaining states. The latter also checks the fifth-order line from the pure catalogue at N = 35 and the integer bounds on every entry.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Extremal symmetric states",
-  "compiledDate": "2026-10-28",
+  "compiledDate": "2026-12-20",
   "scope": "Pure states in the fully symmetric n-qubit subspace; unnormalized Pauli sector lengths",
   "qubitNumbers": [
     2,
@@ -13509,6 +13509,16 @@
       "role": "Public exact proof supplement to the working manuscript",
       "notes": "Pinned commit a992fde3e73455f81445c872a442c640ddb6a11b. Source checksums and exact verification results are recorded in the research notes.",
       "summary": "The pinned threshold supplement resolves several previously unlocated proof references. It supplies exact S4-minimizing states at n=10,11,12 and an exact fifth-sector maximum threshold at n=10."
+    },
+    {
+      "id": "van-meer-2026",
+      "title": "Optimal bounds on permutation-invariant quantum error-correcting codes",
+      "shortTitle": "van Meer et al.",
+      "authors": "Thomas van Meer, Vladyslav Visnevskyi, Liam J. Bond, Jiří Minář, Maris Ozols and Arghavan Safavi-Naini",
+      "year": 2026,
+      "url": "https://arxiv.org/pdf/2612.19024v1",
+      "role": "Casimir sum rule · arXiv:2612.19024v1",
+      "summary": "Lemma A.4 fixes the mean Casimir eigenvalue for a symmetric pure state. The catalogue translates this identity into a check on sector lengths. All 154 saved sector vectors satisfy the rule to within $1.13\\times10^{-15}$ in absolute value. The proofs of the extrema are separate."
     }
   ],
   "constructions": [
@@ -13650,6 +13660,23 @@
           "sourceId": "symmetric-draft",
           "page": 2,
           "location": "Eqs. (19)–(20)"
+        }
+      ]
+    },
+    {
+      "title": "A Casimir sum rule for sector lengths",
+      "text": "The purities $r_t$ computed from the sector vector determine the squared Hilbert–Schmidt norms $a_\\ell$ of the spin multipoles, one rank at a time. Equation (63) fixes the mean of $\\ell(\\ell+1)$ with weights $b_{n\\ell}a_\\ell$ to $n/2$. In the last line, the terms at $t$ and $n-t$ cancel because a pure state has $r_t=r_{n-t}$.",
+      "formula": "\\begin{aligned} b_{t\\ell}&=\\frac{(t!)^2}{(t-\\ell)!(t+\\ell+1)!},\\\\ r_t&=\\sum_{\\ell=0}^t\\frac{b_{t\\ell}}{b_{n\\ell}}a_\\ell,\\\\ 0&=\\sum_{\\ell=0}^n\\left[\\ell(\\ell+1)-\\frac n2\\right]b_{n\\ell}a_\\ell\\\\ &=\\frac{1}{\\binom{2n}n}\\sum_{t=0}^n\\left(t-\\frac n2\\right)\\binom nt^2r_t.\\end{aligned}",
+      "references": [
+        {
+          "sourceId": "van-meer-2026",
+          "page": 19,
+          "location": "Lemma A.4, Eq. (63)"
+        },
+        {
+          "sourceId": "catalogue-research",
+          "url": "scripts/verify_casimir.py",
+          "location": "Derivation and Python check"
         }
       ]
     },

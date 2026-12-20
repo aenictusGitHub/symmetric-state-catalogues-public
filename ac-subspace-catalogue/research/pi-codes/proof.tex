@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Exact AC subspace dimensions at $(25,5)$ and $(42,7)$}
+\end{center}
+\noindent
+The catalogue provides an exact line in each case. We prove that no
+two-dimensional subspace exists, so $K(25,5)=K(42,7)=1$.
+These are applications of the weight transform in
+\href{https://arxiv.org/pdf/2612.19024v1}{Van Meer et al., arXiv:2612.19024v1},
+Eqs.~(27) and~(77). We derive the two dual certificates below for this catalogue.
+
+\paragraph{Necessary conditions.}
+Let $P$ be a rank-$k$ orthogonal projector on the symmetric $N$-qubit space,
+$d=N+1$, and $T_{am}$ a Hilbert--Schmidt orthonormal spin tensor basis
+with $T_{00}=I/\sqrt d$. The index $a$ runs from $0$ to $N$ and $-a\le m\le a$.
+For a $t$-AC subspace, every unit vector in the range of $P$ has
+$t$-qubit marginal $I_{\rm sym}/(t+1)$. Polarization and the low-weight
+decomposition (Lemma~3.1) give $P T_{am}P=0$ for $1\le a\le t$.
+The vanishing is specific to the maximally mixed marginal.
+Set
+\[
+ q_a=\frac1k\sum_m |\operatorname{Tr}(P T_{am})|^2,\qquad
+ B_b=\frac1k\sum_m\|P T_{bm}P\|_{\rm HS}^2 .
+\]
+Parseval gives $q_a\ge0$, $\sum_a q_a=1$, $q_0=k/d$. Also
+$q_b=B_b=0$ for $1\le b\le t$, and Cauchy--Schwarz on the code
+gives $q_b\le k B_b$ for every $b$.
+The map $X\mapsto\sum_m T_{bm}X T_{bm}^\dagger$ acts on rank $a$
+by the scalar in Eq.~(77) for local dimension two. Its Hilbert--Schmidt
+pairing with $P$ at $X=P$, divided by $k$, yields
+\[
+ B_b=\sum_{a=0}^N M_{ba}q_a,\qquad
+ M_{ba}=\frac{2b+1}{N+1}\,
+ {}_4F_3\!\left(\begin{matrix}-b,b+1,-a,a+1\\1,-N,N+2\end{matrix};1\right).
+\]
+The series stops after the term of index $\min(a,b)$.
+
+\paragraph{Dual certificates.}
+Take $k=2$. With $w_b\ge0$ the expression
+\[
+ F=h\left(1-\sum_a q_a\right)-\sum_{b=1}^t p_b B_b+
+ \sum_{b>t}w_b(2B_b-q_b)
+\]
+must be nonnegative. Use the following integers, with unlisted weights zero.
+\begin{align*}
+(25,5)\quad & h=320,\quad p=(6620,5581,3761,2010,1080),\\
+ & (w_8,w_{13},w_{14})=(65,16,12).\\
+(42,7)\quad & h=559,\quad p=(20450,18409,14130,10606,7378,3822,2073),\\
+ & (w_{10},w_{12},w_{17},w_{18},w_{19},w_{31})=(148,32,43,44,14,6).
+\end{align*}
+Substituting the transform, $q_0=2/d$ and $q_1=\cdots=q_t=0$ gives
+$F=c+\sum_{a>t} c_aq_a$. For $N=25$, the constant is $c=-226/169$ and all $20$ free coefficients satisfy $c_a<-1/5$.
+For $N=42$, $c=-2019/1849$ and all $35$ free coefficients satisfy $c_a<-1/2$.
+Thus $F<0$, a contradiction. Any higher-dimensional subspace would contain a
+two-dimensional one. The accompanying \texttt{verify.py} checks the signs
+in exact rational arithmetic using both the terminating series and the
+factorial Wigner $6j$ formula.
+\end{document}

@@ -135,10 +135,35 @@ proofs.extend([
 ])
 proofs.extend([{'id': 'n21-t5-six-copy', 'title': 'Twenty-one qubits: maximum pure AC order is four', 'summary': 'A rigorous six-copy positivity certificate excludes every fifth-order state; an exact fourth-order radical state attains the maximum.', 'formulaLatex': 't_{\\max}(21)=4', 'bodyHtml': '<p>A hypothetical fifth-order state gives a positive, trace-one rotationally averaged six-copy moment. Vanishing multipoles through rank five impose linear contraction equations.</p><p>A strictly positive combination of these equations is certified using exact factorial Clebsch–Gordan sums and outward-rounded interval arithmetic. Rigorous projection and polar-normalization bounds control the complete symmetric representation. The positive certificate matrices contradict trace one.</p><p>The proof covers arbitrary complex symmetric states. The independently checked fourth-order radical state attains the maximum, and every higher order is excluded by nesting.</p>', 'references': [{'title': 'Analytical attaining state and maximum-order proof', 'url': './research/n21-n22/index.html#n21'}, {'title': 'Complete LaTeX proof', 'url': './research/n21-n22/n21-t5/proof.tex'}, {'title': 'Independent validated verification', 'url': './research/n21-n22/n21-t5/independent-verification.json'}, {'title': 'Complete certificate and verifier bundle', 'url': './research/n21-n22/n21-t5/certificate-bundle.zip'}], 'kind': 'validated catalogue theorem'}, {'id': 'n25-t6-four-copy-ppt', 'title': 'Twenty-five qubits: maximum pure AC order is five', 'summary': 'An exact four-copy partial-transpose certificate excludes every sixth-order state; an exact fifth-order radical state attains the maximum.', 'formulaLatex': 't_{\\max}(25)=5', 'bodyHtml': '<p>A hypothetical sixth-order state gives a positive, trace-one four-copy moment with positive partial transposes across the one–three and two–two splits. Vanishing multipoles through rank six impose exact contraction equations.</p><p>A rational separating identity expresses the negative trace as a sum of those vanishing equations and nonnegative matrix and vector expectations. The independently reconstructed physical representation, both partial-transpose maps and all positive certificate factors give a contradiction.</p><p>This excludes arbitrary complex symmetric states without a support or constellation-symmetry restriction. The exact fifth-order radical state attains the maximum; every higher order is excluded by nesting.</p>', 'references': [{'title': 'Exact attaining state and maximum-order proof', 'url': './research/n23-n25/index.html#n25'}, {'title': 'Complete LaTeX proof', 'url': './research/n23-n25/n25-t6/proof.tex'}, {'title': 'Exact rational separating identity', 'url': './research/n23-n25/n25-t6/source-identity.json'}, {'title': 'Independent exact verification', 'url': './research/n23-n25/n25-t6/independent-verification.json'}, {'title': 'Complete certificate and verifier bundle', 'url': './research/n23-n25/n25-t6/certificate-bundle.zip'}], 'kind': 'exact catalogue theorem'}])
 proofs.extend(next_batch['proofs'])
+# The Casimir identity of a pure state is one of the forbidden spin channels.
+# Check every dual before using it as a stronger exclusion than the size tests.
+import runpy
+casimir_dir=ROOT/'research/casimir'
+check_dual=runpy.run_path(str(casimir_dir/'verify.py'))['verify']
+casimir_bounds={}
+for record in read('research/casimir/certificates.json')['records']:
+    check_dual(record)
+    casimir_bounds[record['n']]=record['upper']
+assert sorted(casimir_bounds)==list(range(31,101))
+sources.append({**{"id":"pi-codes-2612","title":"Optimal bounds on permutation-invariant quantum error-correcting codes","authors":"Thomas van Meer, Vladyslav Visnevskyi, Liam J. Bond, Jiří Minář, Maris Ozols and Arghavan Safavi-Naini","year":2026,"url":"https://arxiv.org/abs/2612.19024v1"},
+ 'notes':'Preprint arXiv:2612.19024v1. Lemma A.4 gives the pure-state Casimir identity. The catalogue extends this test to all forbidden spin channels and supplies independent rational certificates.'})
+proofs.append({
+ 'id':'casimir-two-copy','title':'Two-copy spin constraints for 31 to 100 qubits',
+ 'summary':'For two identical copies, exchange symmetry permits only total spins N, N−2, … . An exact linear combination of the multipole conditions is strictly negative in every allowed channel.',
+ 'formulaLatex':r'p_J=\|\Pi_J\psi^{\otimes 2}\|^2,\quad p_J=0\ \text{if }N-J\text{ is odd}',
+ 'bodyHtml':math_body(r'<p>For a pure symmetric state, the Casimir identity of van Meer et al. is the condition \(p_{N-1}=0\). Imposing every forbidden channel, together with nonnegativity of the remaining spin probabilities and squared multipole norms, gives a stronger test.</p><p>For each qubit count we supply a rational certificate excluding the first order above the stated bound. Any higher order would also satisfy the excluded conditions. Feasibility at the preceding order only concerns these linear constraints. An actual state requires a separate witness.</p>'),
+ 'references':[{'title':'Upper bounds by qubit number, proof and certificates','url':'./research/casimir/index.html'},
+               {'title':'van Meer et al. · Lemma A.4, Eq. (63)','url':'https://arxiv.org/pdf/2612.19024v1#page=19'}]})
 proof_by_id={p['id']:p for p in proofs}
 MAX_N=read('research/library42/config.json')['maxQubits']
 MAX_ORDER=next(t for t in range(1,MAX_N+2) if ((t//2+1)**2 if t%2==0 else (t//2+1)*(t//2+2))>MAX_N)
 core=list(range(1,MAX_N+1));states=witnesses['states'];extended=[];entries=[]
+# Preserve the public site's Dicke formula formatting when rebuilding.
+simplifier=ROOT.parent/'scripts/simplify_state_formulas.py'
+if simplifier.exists():
+    simplify_formula=runpy.run_path(str(simplifier))['simplify_state_formula']
+    for state in states:
+        if state.get('stateLatex'):state['stateLatex']=simplify_formula(state['stateLatex'])
 for n in core+extended:
  for t in range(1,min(n,MAX_ORDER)+1):
     candidates=sorted([s for s in states if s['n']==n and s['achievedOrder']>=t],key=lambda s:(s['achievedOrder']!=t,s.get('status')=='numerical',s['achievedOrder'],s['id']))
@@ -170,6 +195,7 @@ for n in core+extended:
     elif n==16 and t>=6:proof='n16-t6-rectangular-equality'
     elif n==20 and t>=7:proof='n20-t7-rectangular-equality'
     elif (t%2==0 and n<(t//2+1)**2) or (t%2==1 and n<(t//2+1)*(t//2+2)):proof='rectangular-tensor-pure'
+    elif n in casimir_bounds and t>casimir_bounds[n]:proof='casimir-two-copy'
     entry={'id':f'n{n}-t{t}','n':n,'t':t,'stateIds':[s['id'] for s in candidates]}
     exact_candidates=[s for s in candidates if s.get('status')!='numerical']
     if exact_candidates:
@@ -191,6 +217,9 @@ for n in core+extended:
         if (n,t)==(11,4):
             claim=next(r for r in restrictions['reportedExclusionsWithoutLocatedProof'] if r['N']==n and r['t']==t)
             entry['notes']+=' The numerical survey explicitly distinguishes failed convergence from nonexistence.';entry['references']=refs(claim['references'])
+    if proof=='casimir-two-copy':
+        entry['orderUpperBound']=casimir_bounds[n]
+        entry['notes']=f'The two-copy certificate gives t ≤ {casimir_bounds[n]} for {n} qubits.'
     entries.append(entry)
 
 for state in states:
@@ -261,7 +290,7 @@ caveats=[
  'Blank cells in the 2017 numerical survey mean failed convergence. Restricted cyclic-construction thresholds in the 2015 paper are not universal existence thresholds.',
  'The eleven-qubit third-order representative with radical complex amplitudes is independently derived and exactly checked here; it is not attributed to the rounded numerical vector in the 2017 appendix.'
 ]
-data={'schemaVersion':'1.0','title':'Pure anticoherent symmetric states','compiledDate':'2026-11-06','scope':f'Pure symmetric states for every qubit number n=1–{MAX_N} and AC orders t=1–{MAX_ORDER}. Exact witnesses, high-precision numerical library states, proved exclusions and unresolved cells are distinguished. Orders above {MAX_ORDER} are excluded throughout this range by the displayed general bounds.','coreNumbers':core,'extendedNumbers':extended,'orders':list(range(1,MAX_ORDER+1)),'entries':entries,'states':states,'rowMaximumOrders':row_maximum_orders,'sources':sources,'proofs':proofs,'sourceCaveats':caveats,'definition':witnesses['definition'],'definitionReferences':witnesses['definitionReferences'],'constructions':[
+data={'schemaVersion':'1.0','title':'Pure anticoherent symmetric states','compiledDate':'2026-12-20','scope':f'Pure symmetric states for every qubit number n=1–{MAX_N} and AC orders t=1–{MAX_ORDER}. Exact witnesses, high-precision numerical library states, proved exclusions and unresolved cells are distinguished. Orders above {MAX_ORDER} are excluded throughout this range by the displayed general bounds.','coreNumbers':core,'extendedNumbers':extended,'orders':list(range(1,MAX_ORDER+1)),'entries':entries,'states':states,'rowMaximumOrders':row_maximum_orders,'sources':sources,'proofs':proofs,'sourceCaveats':caveats,'definition':witnesses['definition'],'definitionReferences':witnesses['definitionReferences'],'constructions':[
  {'title':'Order one at every size','text':'For every n ≥ 2, the GHZ / spin-cat state is first-order anticoherent.','formulaLatex':r'|\psi_n\rangle=\frac{|D_n^{(0)}\rangle+|D_n^{(n)}\rangle}{\sqrt2}'},
  {'title':'Order three for every even n ≥ 8','text':'The support gaps remove all off-diagonal moments through rank three; symmetric weights give the required diagonal moments.','formulaLatex':r'|\psi_n\rangle=\sqrt{\frac{n+2}{6n}}\bigl(|D_n^{(0)}\rangle+|D_n^{(n)}\rangle\bigr)+\sqrt{\frac{2(n-1)}{3n}}|D_n^{(n/2)}\rangle','references':[{'file':'PRA92_052333(2015).pdf','page':9,'location':'Eq. (48)'}]},
  {'title':'Every fixed order eventually occurs','text':'The constructive quadrature argument proves existence for sufficiently large n at every fixed t. Its restricted search thresholds are not minimal universal thresholds.','references':[{'file':'PRA92_052333(2015).pdf','page':10,'location':'Sec. VI; proof continues on PDF p.11'}]}
@@ -301,11 +330,14 @@ data['sphericalDesignComparison']={
     'scope':'published-record comparison; no equality/inequality theorem inferred; not the design strength of a selected Majorana constellation'}
 for e in entries:
  assert all(any(s['id']==id for s in states) for id in e['stateIds'])
-for source in sources:assert (ROOT/source['pdf']).is_file(),source
+for source in sources:
+    if source.get('pdf'):assert (ROOT/source['pdf']).is_file(),source
+    else:assert source['url'].startswith('https://'),source
 (ROOT/'data/catalogue.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 (ROOT/'data/catalogue.js').write_text('window.AC_CATALOGUE='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
 index=ROOT/'index.html'
 index.write_text(re.sub(r'src="data/catalogue\.js(?:\?v=[^"]*)?"','src="data/catalogue.js?v='+hashlib.sha256((ROOT/'data/catalogue.js').read_bytes()).hexdigest()[:12]+'"',index.read_text()))
+index.write_text(re.sub(r'src="app\.js(?:\?v=[^"]*)?"','src="app.js?v='+hashlib.sha256((ROOT/'app.js').read_bytes()).hexdigest()[:12]+'"',index.read_text()))
 with (ROOT/'data/catalogue.csv').open('w',newline='') as stream:
  writer=csv.DictWriter(stream,fieldnames=['n','t','status','maximumOrderStatus','proofId','notes'],extrasaction='ignore');writer.writeheader();writer.writerows(entries)
 print('Built',len(entries),'entries;',data['validation']['exactWitnessCount'],'exact and',data['validation']['numericalWitnessCount'],'numerical representatives. Status counts:',data['validation']['coreStatusCounts'])

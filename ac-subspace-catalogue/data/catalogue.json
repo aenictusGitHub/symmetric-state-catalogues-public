@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "compiledDate": "2026-11-05",
+  "compiledDate": "2026-12-20",
   "title": "Anticoherent subspaces",
   "scope": "Qubit numbers N=1–26, with selected constructions at N=35,42; orders t=1–7. Rigorous dimension intervals use exact witnesses and proved upper bounds. The paper’s proposed maxima are labelled as conjectures; numerical reports do not establish existence or maximality.",
   "numbers": [
@@ -66,8 +66,14 @@
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
-        "rectangular-tensor-bound"
+        "rectangular-tensor-bound",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -114,8 +120,14 @@
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
-        "rectangular-tensor-bound"
+        "rectangular-tensor-bound",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -161,8 +173,14 @@
         "paper-schmidt-bound",
         "tensor-gram-bound",
         "pure-schmidt-rank",
-        "rectangular-tensor-bound"
+        "rectangular-tensor-bound",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -209,8 +227,14 @@
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
-        "rectangular-tensor-bound"
+        "rectangular-tensor-bound",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -254,8 +278,14 @@
         "paper-schmidt-bound",
         "tensor-gram-bound",
         "pure-schmidt-rank",
-        "rectangular-tensor-bound"
+        "rectangular-tensor-bound",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -294,8 +324,14 @@
         "paper-schmidt-bound",
         "tensor-gram-bound",
         "pure-schmidt-rank",
-        "rectangular-tensor-bound"
+        "rectangular-tensor-bound",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -342,8 +378,14 @@
         "paper-schmidt-bound",
         "tensor-gram-bound",
         "rectangular-tensor-bound",
-        "exact-maxima-projector-bridges"
+        "exact-maxima-projector-bridges",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -391,8 +433,14 @@
         "paper-schmidt-bound",
         "tensor-gram-bound",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -432,8 +480,14 @@
         "tensor-gram-bound",
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -468,8 +522,14 @@
         "tensor-gram-bound",
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -516,8 +576,14 @@
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
-        "rectangular-tensor-bound"
+        "rectangular-tensor-bound",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 5,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -562,8 +628,14 @@
         "tensor-gram-bound",
         "pure-odd-complement-rank",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -603,8 +675,14 @@
         "tensor-gram-bound",
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -639,8 +717,14 @@
         "tensor-gram-bound",
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -675,8 +759,14 @@
         "tensor-gram-bound",
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -723,6 +813,11 @@
         "rectangular-tensor-bound",
         "exact-maxima-projector-bridges"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -770,8 +865,14 @@
         "paper-schmidt-bound",
         "tensor-gram-bound",
         "rectangular-tensor-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -813,8 +914,14 @@
         "tensor-gram-bound",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -855,8 +962,14 @@
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -892,8 +1005,14 @@
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -929,8 +1048,14 @@
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -979,6 +1104,11 @@
         "rectangular-tensor-bound",
         "first-order-analytic-family"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -1028,8 +1158,14 @@
         "tensor-gram-bound",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "exact-maxima-projector-bridges"
+        "exact-maxima-projector-bridges",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -1074,8 +1210,14 @@
         "pure-odd-complement-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -1111,8 +1253,14 @@
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1148,8 +1296,14 @@
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1185,8 +1339,14 @@
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1222,8 +1382,14 @@
         "pure-schmidt-rank",
         "rectangular-tensor-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1271,6 +1437,11 @@
         "rectangular-tensor-bound",
         "tensor-packing-saturation"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 3,
@@ -1322,8 +1493,14 @@
         "n8-second-order-complement",
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -1369,8 +1546,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "exact-maxima-projector-bridges"
+        "exact-maxima-projector-bridges",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -1408,8 +1591,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1447,8 +1636,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1486,8 +1681,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1525,8 +1726,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1573,6 +1780,11 @@
         "tensor-gram-bound",
         "rectangular-tensor-bound"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 4,
@@ -1621,8 +1833,14 @@
         "n9-second-order-wedge",
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 3,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -1664,8 +1882,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -1703,8 +1927,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -1742,8 +1972,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1781,8 +2017,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1820,8 +2062,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -1872,6 +2120,11 @@
         "rectangular-tensor-bound",
         "tensor-packing-saturation"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 5,
         "upper": 4,
@@ -1926,8 +2179,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "n10-t2-maximum"
+        "n10-t2-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 5,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -1971,8 +2230,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -2010,8 +2275,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -2049,8 +2320,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2088,8 +2365,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2127,8 +2410,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2179,6 +2468,11 @@
         "rectangular-tensor-bound",
         "first-order-analytic-family"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 5,
         "upper": 5,
@@ -2231,8 +2525,14 @@
         "rectangular-tensor-bound",
         "tensor-packing-saturation",
         "ancilla-inertia-bound",
-        "second-order-spin2-inertia"
+        "second-order-spin2-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 11,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 2,
@@ -2279,8 +2579,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -2318,8 +2624,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -2357,8 +2669,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2396,8 +2714,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2435,8 +2759,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2494,6 +2824,11 @@
         "radical-reconstructions",
         "prescribed-moment-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 6,
         "upper": 5,
@@ -2555,6 +2890,11 @@
         "radical-reconstructions",
         "prescribed-moment-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -2602,8 +2942,14 @@
         "tensor-packing-saturation",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 1,
@@ -2647,8 +2993,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -2689,8 +3041,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "exact-maxima-projector-bridges"
+        "exact-maxima-projector-bridges",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -2734,8 +3092,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2773,8 +3137,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -2828,6 +3198,11 @@
         "first-order-analytic-family",
         "radical-reconstructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 6,
         "upper": 6,
@@ -2885,6 +3260,11 @@
         "second-order-spin2-inertia",
         "radical-reconstructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -2932,8 +3312,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "radical-reconstructions"
+        "radical-reconstructions",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -2972,8 +3358,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -3012,8 +3404,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -3052,8 +3450,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -3092,8 +3496,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 0,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -3151,6 +3561,11 @@
         "three-dimensional-second-order",
         "n14-fourth-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 7,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 7,
         "upper": 6,
@@ -3211,6 +3626,11 @@
         "three-dimensional-second-order",
         "n14-fourth-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -3259,8 +3679,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "n14-fourth-order-maximum"
+        "n14-fourth-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 3,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -3303,8 +3729,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "n14-fourth-order-maximum"
+        "n14-fourth-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -3344,8 +3776,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -3385,8 +3823,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -3426,8 +3870,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -3479,6 +3929,11 @@
         "first-order-analytic-family",
         "three-dimensional-second-order"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 7,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 7,
         "upper": 7,
@@ -3535,6 +3990,11 @@
         "second-order-spin2-inertia",
         "three-dimensional-second-order"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 3,
@@ -3583,8 +4043,14 @@
         "rectangular-tensor-bound",
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
-        "third-order-spin3-inertia"
+        "third-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 3,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -3624,8 +4090,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -3665,8 +4137,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -3706,8 +4184,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -3747,8 +4231,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "fourth-order-spin9half-inertia"
+        "fourth-order-spin9half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -3805,6 +4295,11 @@
         "first-order-analytic-family",
         "n16-third-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 8,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 8,
         "upper": 7,
@@ -3864,6 +4359,11 @@
         "second-order-spin2-inertia",
         "n16-third-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 4,
@@ -3911,8 +4411,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "n16-third-order-maximum"
+        "n16-third-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 4,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -3952,8 +4458,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -3993,8 +4505,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -4034,8 +4552,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -4075,8 +4599,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -4133,6 +4663,11 @@
         "three-dimensional-second-order",
         "n17-third-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 8,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 8,
         "upper": 8,
@@ -4191,6 +4726,11 @@
         "three-dimensional-second-order",
         "n17-third-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 4,
@@ -4240,8 +4780,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "n17-third-order-maximum"
+        "n17-third-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 6,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -4284,8 +4830,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "fourth-order-spin3-inertia",
-        "n17-fourth-order-maximum"
+        "n17-fourth-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -4330,8 +4882,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "fourth-order-spin3-inertia",
-        "n17-fourth-order-maximum"
+        "n17-fourth-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -4373,8 +4931,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "fourth-order-spin3-inertia",
-        "n17-fourth-order-maximum"
+        "n17-fourth-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -4416,8 +4980,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "fourth-order-spin3-inertia",
-        "n17-fourth-order-maximum"
+        "n17-fourth-order-maximum",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -4469,6 +5039,11 @@
         "n18-second-order-maximum",
         "radical-reconstructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 9,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 9,
         "upper": 8,
@@ -4518,6 +5093,11 @@
         "n18-second-order-maximum",
         "radical-reconstructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 4,
@@ -4561,8 +5141,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "radical-reconstructions"
+        "radical-reconstructions",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 9,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 2,
@@ -4608,8 +5194,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -4650,8 +5242,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -4691,8 +5289,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -4732,8 +5336,14 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -4783,6 +5393,11 @@
         "first-order-analytic-family",
         "n19-second-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 9,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 9,
         "upper": 9,
@@ -4832,6 +5447,11 @@
         "second-order-spin2-inertia",
         "n19-second-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 5,
         "upper": 4,
@@ -4879,8 +5499,14 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
-        "third-order-spin5half-inertia"
+        "third-order-spin5half-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 19,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -4923,8 +5549,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -4966,8 +5598,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -5010,8 +5648,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -5054,8 +5698,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 0,
         "upper": 0,
@@ -5108,6 +5758,11 @@
         "n20-second-order-maximum",
         "molien-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 10,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 10,
         "upper": 9,
@@ -5158,6 +5813,11 @@
         "n20-second-order-maximum",
         "molien-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 5,
         "upper": 5,
@@ -5203,6 +5863,11 @@
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -5244,8 +5909,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -5287,8 +5958,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -5330,8 +6007,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -5374,8 +6057,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 0,
@@ -5424,6 +6113,11 @@
         "rectangular-tensor-bound",
         "first-order-analytic-family"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 10,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 10,
         "upper": 10,
@@ -5478,6 +6172,11 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 5,
         "upper": 5,
@@ -5550,6 +6249,11 @@
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -5627,8 +6331,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 3,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -5721,8 +6431,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -5795,8 +6511,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -5869,8 +6591,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 1,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -5953,6 +6681,11 @@
         "general-second-order-constructions",
         "prescribed-moment-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 11,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 11,
         "upper": 10,
@@ -6015,6 +6748,11 @@
         "general-second-order-constructions",
         "prescribed-moment-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 7,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 5,
         "upper": 5,
@@ -6105,6 +6843,11 @@
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -6204,8 +6947,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 3,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -6283,8 +7032,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -6355,8 +7110,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -6429,8 +7190,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -6506,6 +7273,11 @@
         "rectangular-tensor-bound",
         "first-order-analytic-family"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 11,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 11,
         "upper": 11,
@@ -6562,6 +7334,11 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 7,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 6,
         "upper": 5,
@@ -6655,6 +7432,11 @@
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -6756,8 +7538,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 4,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -6835,8 +7623,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -6907,8 +7701,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -6981,8 +7781,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -7066,6 +7872,11 @@
         "general-second-order-constructions",
         "n24-second-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 12,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 12,
         "upper": 11,
@@ -7129,6 +7940,11 @@
         "general-second-order-constructions",
         "n24-second-order-maximum"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 7,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 6,
         "upper": 6,
@@ -7188,6 +8004,11 @@
         "third-order-spin5half-inertia",
         "molien-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 3,
@@ -7269,8 +8090,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 4,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -7350,8 +8177,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 1,
@@ -7409,8 +8242,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -7465,8 +8304,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -7537,6 +8382,11 @@
         "rectangular-tensor-bound",
         "first-order-analytic-family"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 12,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 12,
         "upper": 12,
@@ -7575,6 +8425,11 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 8,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 6,
         "upper": 6,
@@ -7615,6 +8470,11 @@
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 4,
@@ -7655,8 +8515,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 5,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -7677,17 +8543,18 @@
       "n": 25,
       "t": 5,
       "lower": 1,
-      "upper": 2,
+      "upper": 1,
       "reportedDimension": null,
       "conjecturedDimension": null,
       "conjectureStatus": null,
       "conjectureReferences": [],
-      "status": "range",
+      "status": "proven",
       "subspaceIds": [
         "line-radical-n25-t5"
       ],
-      "notes": "The lower bound uses exact whole-subspace witnesses. Numerical examples are reported separately.",
+      "notes": "An exact state spans a line. A rational MacWilliams certificate excludes every AC plane.",
       "proofIds": [
+        "pi-macwilliams",
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
@@ -7697,8 +8564,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": 1
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -7738,8 +8611,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -7779,8 +8658,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -7822,6 +8707,11 @@
         "tensor-packing-saturation",
         "first-order-analytic-family"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 13,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 13,
         "upper": 12,
@@ -7863,6 +8753,11 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 8,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 6,
         "upper": 6,
@@ -7903,6 +8798,11 @@
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 4,
@@ -7944,8 +8844,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 7,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 2,
@@ -7989,8 +8895,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -8031,8 +8943,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -8072,8 +8990,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 2,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -8104,7 +9028,8 @@
         "reflection-pairs-n35-k12-t1",
         "algebraic-parity-n35-k5-t2",
         "separated-triples-n35-k4-t2",
-        "family51-n35"
+        "family51-n35",
+        "line-exact-order-n35-t5"
       ],
       "notes": "The auxiliary spin-1 inertia bound gives 3k≤N+3 for every first-order AC subspace. The exact analytical construction of dimension floor(N/3)+1 attains this bound for every N≥4, proving the maximum.",
       "proofIds": [
@@ -8117,6 +9042,11 @@
         "general-second-order-constructions",
         "nested-parity-second-order-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 17,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 17,
         "upper": 17,
@@ -8146,7 +9076,8 @@
       "subspaceIds": [
         "algebraic-parity-n35-k5-t2",
         "separated-triples-n35-k4-t2",
-        "family51-n35"
+        "family51-n35",
+        "line-exact-order-n35-t5"
       ],
       "notes": "An exact algebraic child of a variable first-order parity parent raises the rigorous lower bound to 5. Independent rational verification includes every ordered two-qubit cross reduction. The upper bound remains 8; maximality is open.",
       "proofIds": [
@@ -8161,6 +9092,11 @@
         "general-second-order-constructions",
         "nested-parity-second-order-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 11,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 9,
         "upper": 8,
@@ -8183,15 +9119,17 @@
       "id": "n35-t3",
       "n": 35,
       "t": 3,
-      "lower": 0,
+      "lower": 1,
       "upper": 5,
       "reportedDimension": null,
       "conjecturedDimension": null,
       "conjectureStatus": null,
       "conjectureReferences": [],
       "status": "range",
-      "subspaceIds": [],
-      "notes": "The lower bound uses exact whole-subspace witnesses. Numerical examples are reported separately. The general rectangular-tensor bound improves the upper bound to 5.",
+      "subspaceIds": [
+        "line-exact-order-n35-t5"
+      ],
+      "notes": "An exact fifth-order state supplies a one-dimensional subspace for this order. The maximum remains open.",
       "proofIds": [
         "cross-condition",
         "paper-schmidt-bound",
@@ -8202,6 +9140,11 @@
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 8,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 5,
         "upper": 5,
@@ -8221,15 +9164,17 @@
       "id": "n35-t4",
       "n": 35,
       "t": 4,
-      "lower": 0,
+      "lower": 1,
       "upper": 3,
       "reportedDimension": null,
       "conjecturedDimension": null,
       "conjectureStatus": null,
       "conjectureReferences": [],
       "status": "range",
-      "subspaceIds": [],
-      "notes": "The lower bound uses exact whole-subspace witnesses. Numerical examples are reported separately. The general rectangular-tensor bound and its exact equality obstruction improves the upper bound to 3.",
+      "subspaceIds": [
+        "line-exact-order-n35-t5"
+      ],
+      "notes": "An exact fifth-order state supplies a one-dimensional subspace for this order. The maximum remains open.",
       "proofIds": [
         "cross-condition",
         "paper-schmidt-bound",
@@ -8243,6 +9188,11 @@
         "third-order-spin5half-inertia",
         "fourth-order-spin3-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 3,
@@ -8265,15 +9215,17 @@
       "id": "n35-t5",
       "n": 35,
       "t": 5,
-      "lower": 0,
+      "lower": 1,
       "upper": 2,
       "reportedDimension": null,
       "conjecturedDimension": null,
       "conjectureStatus": null,
       "conjectureReferences": [],
       "status": "range",
-      "subspaceIds": [],
-      "notes": "The lower bound uses exact whole-subspace witnesses. Numerical examples are reported separately. The general rectangular-tensor bound improves the upper bound to 2.",
+      "subspaceIds": [
+        "line-exact-order-n35-t5"
+      ],
+      "notes": "An exact fifth-order state supplies a one-dimensional subspace for this order. The maximum remains open.",
       "proofIds": [
         "cross-condition",
         "paper-schmidt-bound",
@@ -8284,8 +9236,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 5,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -8324,8 +9282,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 4,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -8364,8 +9328,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 1,
+        "singletonUpper": 3,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 1,
         "upper": 1,
@@ -8414,6 +9384,11 @@
         "general-second-order-constructions",
         "nested-parity-second-order-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 21,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 21,
         "upper": 20,
@@ -8462,6 +9437,11 @@
         "general-second-order-constructions",
         "nested-parity-second-order-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 13,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 10,
         "upper": 10,
@@ -8505,6 +9485,11 @@
         "third-order-spin5half-inertia",
         "molien-constructions"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 10,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 7,
         "upper": 6,
@@ -8550,6 +9535,11 @@
         "third-order-spin5half-inertia",
         "fourth-order-spin3-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 7,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 4,
         "upper": 4,
@@ -8592,6 +9582,11 @@
         "third-order-spin5half-inertia",
         "fourth-order-spin3-inertia"
       ],
+      "piCodeBound": {
+        "casimirUpper": null,
+        "singletonUpper": 6,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 3,
         "upper": 3,
@@ -8632,8 +9627,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 3,
+        "singletonUpper": 5,
+        "macWilliamsUpper": null
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -8654,17 +9655,18 @@
       "n": 42,
       "t": 7,
       "lower": 1,
-      "upper": 2,
+      "upper": 1,
       "reportedDimension": null,
       "conjecturedDimension": null,
       "conjectureStatus": null,
       "conjectureReferences": [],
-      "status": "range",
+      "status": "proven",
       "subspaceIds": [
         "line-ac-n42-t7"
       ],
-      "notes": "The lower bound uses exact whole-subspace witnesses. Numerical examples are reported separately.",
+      "notes": "An exact state spans a line. A rational MacWilliams certificate excludes every AC plane.",
       "proofIds": [
+        "pi-macwilliams",
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
@@ -8674,8 +9676,14 @@
         "third-order-spin3-inertia",
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
-        "fourth-order-spin3-inertia"
+        "fourth-order-spin3-inertia",
+        "pi-casimir"
       ],
+      "piCodeBound": {
+        "casimirUpper": 2,
+        "singletonUpper": 4,
+        "macWilliamsUpper": 1
+      },
       "generalBound": {
         "packingUpper": 2,
         "upper": 2,
@@ -11518,7 +12526,7 @@
             "0",
             "sqrt(7)*(-1/16 + 3*I/16)"
           ],
-          "stateLatex": "|u_{3}\\rangle=\\sqrt{7} \\left(- \\frac{1}{16} + \\frac{3 i}{16}\\right)|D_{8}^{(0)}\\rangle+(\\frac{1}{8} - \\frac{3 i}{8})|D_{8}^{(2)}\\rangle+\\frac{\\sqrt{10} \\left(- \\frac{3}{8} + \\frac{9 i}{8}\\right)}{10}|D_{8}^{(4)}\\rangle+(\\frac{1}{8} - \\frac{3 i}{8})|D_{8}^{(6)}\\rangle+\\sqrt{7} \\left(- \\frac{1}{16} + \\frac{3 i}{16}\\right)|D_{8}^{(8)}\\rangle",
+          "stateLatex": "|u_{3}\\rangle=\\sqrt{7} \\left(- \\frac{1}{16} + \\frac{3 i}{16}\\right)|D_{8}^{(0)}\\rangle+\\left(\\frac{1}{8} - \\frac{3 i}{8}\\right)|D_{8}^{(2)}\\rangle+\\frac{\\sqrt{10} \\left(- \\frac{3}{8} + \\frac{9 i}{8}\\right)}{10}|D_{8}^{(4)}\\rangle+\\left(\\frac{1}{8} - \\frac{3 i}{8}\\right)|D_{8}^{(6)}\\rangle+\\sqrt{7} \\left(- \\frac{1}{16} + \\frac{3 i}{16}\\right)|D_{8}^{(8)}\\rangle",
           "points": [
             {
               "x": 1.0,
@@ -11868,7 +12876,7 @@
             "sqrt(30)/8",
             "0"
           ],
-          "stateLatex": "|u_{3}\\rangle=(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12})|D_{9}^{(0)}\\rangle+\\frac{\\sqrt{3}}{4}|D_{9}^{(4)}\\rangle+\\frac{\\sqrt{30}}{8}|D_{9}^{(8)}\\rangle",
+          "stateLatex": "|u_{3}\\rangle=\\left(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12}\\right)|D_{9}^{(0)}\\rangle+\\frac{\\sqrt{3}}{4}|D_{9}^{(4)}\\rangle+\\frac{\\sqrt{30}}{8}|D_{9}^{(8)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -12003,7 +13011,7 @@
             "0",
             "sqrt(30)/24 + sqrt(42)*I/12"
           ],
-          "stateLatex": "|u_{4}\\rangle=\\frac{\\sqrt{30}}{8}|D_{9}^{(1)}\\rangle-\\frac{\\sqrt{3}}{4}|D_{9}^{(5)}\\rangle+(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12})|D_{9}^{(9)}\\rangle",
+          "stateLatex": "|u_{4}\\rangle=\\frac{\\sqrt{30}}{8}|D_{9}^{(1)}\\rangle-\\frac{\\sqrt{3}}{4}|D_{9}^{(5)}\\rangle+\\left(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12}\\right)|D_{9}^{(9)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -14700,7 +15708,7 @@
             "sqrt(30)/8",
             "0"
           ],
-          "stateLatex": "|u_{3}\\rangle=(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12})|D_{9}^{(0)}\\rangle+\\frac{\\sqrt{3}}{4}|D_{9}^{(4)}\\rangle+\\frac{\\sqrt{30}}{8}|D_{9}^{(8)}\\rangle",
+          "stateLatex": "|u_{3}\\rangle=\\left(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12}\\right)|D_{9}^{(0)}\\rangle+\\frac{\\sqrt{3}}{4}|D_{9}^{(4)}\\rangle+\\frac{\\sqrt{30}}{8}|D_{9}^{(8)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -14835,7 +15843,7 @@
             "0",
             "sqrt(30)/24 + sqrt(42)*I/12"
           ],
-          "stateLatex": "|u_{4}\\rangle=\\frac{\\sqrt{30}}{8}|D_{9}^{(1)}\\rangle-\\frac{\\sqrt{3}}{4}|D_{9}^{(5)}\\rangle+(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12})|D_{9}^{(9)}\\rangle",
+          "stateLatex": "|u_{4}\\rangle=\\frac{\\sqrt{30}}{8}|D_{9}^{(1)}\\rangle-\\frac{\\sqrt{3}}{4}|D_{9}^{(5)}\\rangle+\\left(\\frac{\\sqrt{30}}{24} + \\frac{\\sqrt{42} i}{12}\\right)|D_{9}^{(9)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -33203,6 +34211,433 @@
       ]
     },
     {
+      "id": "line-exact-order-n35-t5",
+      "n": 35,
+      "t": 5,
+      "dimension": 1,
+      "label": "Exact fifth-order line on six Dicke levels",
+      "evidence": "exact",
+      "references": [
+        {
+          "label": "Pure state and exact construction",
+          "url": "../anticoherent-state-catalogue/index.html#n=35&t=5&state=exact-order-n35-t5"
+        }
+      ],
+      "notes": "The six occupied Dicke levels differ by at least six. Their weights give a maximally mixed five-qubit reduction on the symmetric sector.",
+      "verification": {
+        "exact": true,
+        "method": "Exact orthonormality and every ordered cross reduced matrix.",
+        "orthogonalityError": 0.0,
+        "crossReductionError": 7.343435057440258e-17
+      },
+      "basis": [
+        {
+          "id": "line-exact-order-n35-t5-basis-1",
+          "n": 35,
+          "label": "Exact fifth-order line on six Dicke levels · basis vector 1",
+          "coefficients": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.3917238488158955,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.4345321143899654,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.26713805429940096,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5737379541697322,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.14736846335552783,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.48526160339670243,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "evidence": "Exact basis vector of an exactly verified subspace. Its constellation and symmetry group describe this vector, not the whole subspace.",
+          "exactCoefficients": [
+            "0",
+            "0",
+            "sqrt(28637)/432",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "sqrt(35238)/432",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "sqrt(13318)/432",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "sqrt(15358)/216",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "sqrt(4053)/432",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "sqrt(43946)/432",
+            "0",
+            "0",
+            "0"
+          ],
+          "stateLatex": "\\begin{aligned}|u_1\\rangle&=\\frac{\\sqrt{28637}}{432}|D_{35}^{(2)}\\rangle+\\frac{\\sqrt{35238}}{432}|D_{35}^{(8)}\\rangle\\\\&\\quad+\\frac{\\sqrt{13318}}{432}|D_{35}^{(14)}\\rangle+\\frac{\\sqrt{15358}}{216}|D_{35}^{(20)}\\rangle\\\\&\\quad+\\frac{\\sqrt{4053}}{432}|D_{35}^{(26)}\\rangle+\\frac{\\sqrt{43946}}{432}|D_{35}^{(32)}\\rangle\\end{aligned}",
+          "points": [
+            {
+              "x": 0.0,
+              "y": -0.0,
+              "z": -1.0,
+              "multiplicity": 2
+            },
+            {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0,
+              "multiplicity": 3
+            },
+            {
+              "x": 0.6066227059008351,
+              "y": -0.3502337825483863,
+              "z": -0.7136842370736505,
+              "multiplicity": 1
+            },
+            {
+              "x": 4.289126807511514e-17,
+              "y": -0.7004675650967727,
+              "z": -0.7136842370736505,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.6066227059008351,
+              "y": -0.3502337825483863,
+              "z": -0.7136842370736505,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.6066227059008352,
+              "y": 0.35023378254838616,
+              "z": -0.7136842370736505,
+              "multiplicity": 1
+            },
+            {
+              "x": -1.2867380422534543e-16,
+              "y": 0.7004675650967727,
+              "z": -0.7136842370736505,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.6066227059008349,
+              "y": 0.35023378254838666,
+              "z": -0.7136842370736505,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.8072254567811284,
+              "y": 0.3016332056270384,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.6648347470885146,
+              "y": -0.5482611493404355,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.14239070969261372,
+              "y": -0.8498943549674738,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.8072254567811283,
+              "y": -0.30163320562703844,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.6648347470885146,
+              "y": 0.5482611493404355,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.1423907096926138,
+              "y": 0.8498943549674738,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.8072254567811284,
+              "y": -0.3016332056270384,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.14239070969261383,
+              "y": -0.8498943549674738,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.6648347470885146,
+              "y": -0.5482611493404356,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.8072254567811284,
+              "y": 0.3016332056270382,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.1423907096926141,
+              "y": 0.8498943549674737,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.6648347470885146,
+              "y": 0.5482611493404355,
+              "z": 0.5073504421873063,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.8933444466119351,
+              "y": 0.38861878808966643,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.78322596617954,
+              "y": -0.5793495910508537,
+              "z": -0.22563496460286164,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.11011848043239478,
+              "y": -0.9679683791405201,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.8933444466119351,
+              "y": -0.38861878808966654,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.7832259661795404,
+              "y": 0.5793495910508534,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.11011848043239465,
+              "y": 0.9679683791405203,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.8933444466119351,
+              "y": -0.38861878808966643,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.11011848043239489,
+              "y": -0.9679683791405201,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.7832259661795402,
+              "y": -0.5793495910508536,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.8933444466119351,
+              "y": 0.38861878808966627,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.11011848043239501,
+              "y": 0.9679683791405201,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.78322596617954,
+              "y": 0.579349591050854,
+              "z": -0.2256349646028616,
+              "multiplicity": 1
+            }
+          ],
+          "geometryVerification": {
+            "coefficientSource": "saved exact Dicke coefficients",
+            "squareFreeFactorizationExact": true,
+            "zeroMultiplicity": 2,
+            "infinityMultiplicity": 3,
+            "nonzeroRootStep": 6,
+            "reducedPolynomialFactors": [
+              {
+                "polynomial": "y**5 + 3*sqrt(1089276946)*y**4/3139 + 4*sqrt(427205387946)*y**3/3139 + 2*sqrt(12966092426310)*y**2/21973 + 2*sqrt(7102875837)*y/3139 + sqrt(282516278)/69058",
+                "multiplicity": 1
+              }
+            ],
+            "projectiveDickeReconstructionError": 1.7141492617770545e-15,
+            "exactFormulaVsSavedCoefficientsError": 0.0,
+            "maxUnitSphereError": 4.440892098500626e-16,
+            "minimumDistinctPointDistance": 0.22023696086478964,
+            "rootPrecisionDecimalDigits": 40,
+            "inputFingerprint": "73efcc26d57431593502a7be7c7e052421c96e1825e3c8838cc0f1577b91c69f"
+          }
+        }
+      ]
+    },
+    {
       "id": "line-ac-n2-t1",
       "n": 2,
       "t": 1,
@@ -35135,7 +36570,7 @@
             "-35*sqrt(10)/288 + sqrt(10022)*I/288",
             "0"
           ],
-          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{35 \\sqrt{10}}{288}-\\frac{\\sqrt{10022} i}{288}\\right)|D_{11}^{(1)}\\rangle+\\frac{5 \\sqrt{3}}{18}|D_{11}^{(4)}\\rangle+\\frac{5 \\sqrt{3}}{18}|D_{11}^{(7)}\\rangle-\\left(\\frac{35 \\sqrt{10}}{288}-\\frac{\\sqrt{10022} i}{288}\\right)|D_{11}^{(10)}\\rangle",
+          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{35 \\sqrt{10}}{288} - \\frac{\\sqrt{10022} i}{288}\\right)|D_{11}^{(1)}\\rangle+\\frac{5 \\sqrt{3}}{18}|D_{11}^{(4)}\\rangle+\\frac{5 \\sqrt{3}}{18}|D_{11}^{(7)}\\rangle-\\left(\\frac{35 \\sqrt{10}}{288} - \\frac{\\sqrt{10022} i}{288}\\right)|D_{11}^{(10)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -37363,7 +38798,7 @@
             "0",
             "sqrt(69)/32"
           ],
-          "stateLatex": "|u_{1}\\rangle=\\frac{\\sqrt{69}}{32}|D_{16}^{(0)}\\rangle+(\\frac{17 \\sqrt{690}}{1472} - \\frac{7 \\sqrt{3358} i}{1472})|D_{16}^{(2)}\\rangle-\\left(\\frac{\\sqrt{31395}}{1196}-\\frac{3 \\sqrt{152789} i}{4784}\\right)|D_{16}^{(4)}\\rangle-\\left(\\frac{279 \\sqrt{46046}}{210496}+\\frac{\\sqrt{50420370} i}{210496}\\right)|D_{16}^{(6)}\\rangle-\\left(\\frac{137 \\sqrt{98670}}{105248}-\\frac{7 \\sqrt{480194} i}{26312}\\right)|D_{16}^{(8)}\\rangle+(\\frac{279 \\sqrt{46046}}{210496} + \\frac{\\sqrt{50420370} i}{210496})|D_{16}^{(10)}\\rangle-\\left(\\frac{\\sqrt{31395}}{1196}-\\frac{3 \\sqrt{152789} i}{4784}\\right)|D_{16}^{(12)}\\rangle-\\left(\\frac{17 \\sqrt{690}}{1472}-\\frac{7 \\sqrt{3358} i}{1472}\\right)|D_{16}^{(14)}\\rangle+\\frac{\\sqrt{69}}{32}|D_{16}^{(16)}\\rangle",
+          "stateLatex": "|u_{1}\\rangle=\\frac{\\sqrt{69}}{32}|D_{16}^{(0)}\\rangle+\\left(\\frac{17 \\sqrt{690}}{1472} - \\frac{7 \\sqrt{3358} i}{1472}\\right)|D_{16}^{(2)}\\rangle-\\left(\\frac{\\sqrt{31395}}{1196} - \\frac{3 \\sqrt{152789} i}{4784}\\right)|D_{16}^{(4)}\\rangle-\\left(\\frac{279 \\sqrt{46046}}{210496} + \\frac{\\sqrt{50420370} i}{210496}\\right)|D_{16}^{(6)}\\rangle-\\left(\\frac{137 \\sqrt{98670}}{105248} - \\frac{7 \\sqrt{480194} i}{26312}\\right)|D_{16}^{(8)}\\rangle+\\left(\\frac{279 \\sqrt{46046}}{210496} + \\frac{\\sqrt{50420370} i}{210496}\\right)|D_{16}^{(10)}\\rangle-\\left(\\frac{\\sqrt{31395}}{1196} - \\frac{3 \\sqrt{152789} i}{4784}\\right)|D_{16}^{(12)}\\rangle-\\left(\\frac{17 \\sqrt{690}}{1472} - \\frac{7 \\sqrt{3358} i}{1472}\\right)|D_{16}^{(14)}\\rangle+\\frac{\\sqrt{69}}{32}|D_{16}^{(16)}\\rangle",
           "points": [
             {
               "x": 4.9995996217394874e-17,
@@ -39053,7 +40488,7 @@
             "0",
             "sqrt(1131)/128"
           ],
-          "stateLatex": "|u_{1}\\rangle=\\frac{\\sqrt{1131}}{128}|D_{24}^{(0)}\\rangle+(\\frac{\\sqrt{1335334}}{3712} + \\frac{13 \\sqrt{73370} i}{9280})|D_{24}^{(4)}\\rangle+(\\frac{31 \\sqrt{92424189}}{3596928} - \\frac{13 \\sqrt{248834355} i}{1124040})|D_{24}^{(8)}\\rangle+(\\frac{149 \\sqrt{4524261}}{599488} + \\frac{33 \\sqrt{42010995} i}{1498720})|D_{24}^{(12)}\\rangle+(\\frac{31 \\sqrt{92424189}}{3596928} - \\frac{13 \\sqrt{248834355} i}{1124040})|D_{24}^{(16)}\\rangle+(\\frac{\\sqrt{1335334}}{3712} + \\frac{13 \\sqrt{73370} i}{9280})|D_{24}^{(20)}\\rangle+\\frac{\\sqrt{1131}}{128}|D_{24}^{(24)}\\rangle",
+          "stateLatex": "|u_{1}\\rangle=\\frac{\\sqrt{1131}}{128}|D_{24}^{(0)}\\rangle+\\left(\\frac{\\sqrt{1335334}}{3712} + \\frac{13 \\sqrt{73370} i}{9280}\\right)|D_{24}^{(4)}\\rangle+\\left(\\frac{31 \\sqrt{92424189}}{3596928} - \\frac{13 \\sqrt{248834355} i}{1124040}\\right)|D_{24}^{(8)}\\rangle+\\left(\\frac{149 \\sqrt{4524261}}{599488} + \\frac{33 \\sqrt{42010995} i}{1498720}\\right)|D_{24}^{(12)}\\rangle+\\left(\\frac{31 \\sqrt{92424189}}{3596928} - \\frac{13 \\sqrt{248834355} i}{1124040}\\right)|D_{24}^{(16)}\\rangle+\\left(\\frac{\\sqrt{1335334}}{3712} + \\frac{13 \\sqrt{73370} i}{9280}\\right)|D_{24}^{(20)}\\rangle+\\frac{\\sqrt{1131}}{128}|D_{24}^{(24)}\\rangle",
           "points": [
             {
               "x": 0.42184583573918494,
@@ -40146,7 +41581,7 @@
             "0",
             "-sqrt(210)/50"
           ],
-          "stateLatex": "|u_{1}\\rangle=\\frac{\\sqrt{210}}{50}|D_{25}^{(0)}\\rangle-\\frac{\\sqrt{155} i}{25}|D_{25}^{(5)}\\rangle+\\frac{\\sqrt{1051365} i \\left(-1001 + \\sqrt{1561327} i\\right)}{4005200}|D_{25}^{(10)}\\rangle+(\\frac{\\sqrt{1641524561355}}{4005200} + \\frac{1001 \\sqrt{1051365} i}{4005200})|D_{25}^{(15)}\\rangle+\\frac{\\sqrt{155} i}{25}|D_{25}^{(20)}\\rangle-\\frac{\\sqrt{210}}{50}|D_{25}^{(25)}\\rangle",
+          "stateLatex": "|u_{1}\\rangle=\\frac{\\sqrt{210}}{50}|D_{25}^{(0)}\\rangle-\\frac{\\sqrt{155} i}{25}|D_{25}^{(5)}\\rangle+\\frac{\\sqrt{1051365} i \\left(-1001 + \\sqrt{1561327} i\\right)}{4005200}|D_{25}^{(10)}\\rangle+\\left(\\frac{\\sqrt{1641524561355}}{4005200} + \\frac{1001 \\sqrt{1051365} i}{4005200}\\right)|D_{25}^{(15)}\\rangle+\\frac{\\sqrt{155} i}{25}|D_{25}^{(20)}\\rangle-\\frac{\\sqrt{210}}{50}|D_{25}^{(25)}\\rangle",
           "points": [
             {
               "x": 0.8090169943749475,
@@ -41517,7 +42952,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{7 \\sqrt{4935}}{1504}-\\frac{\\sqrt{2516145} i}{4512}\\right)|D_{13}^{(3)}\\rangle-\\frac{\\sqrt{3290}}{94}|D_{13}^{(6)}\\rangle+\\frac{2 \\sqrt{1974}}{141}|D_{13}^{(9)}\\rangle",
+          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{7 \\sqrt{4935}}{1504} - \\frac{\\sqrt{2516145} i}{4512}\\right)|D_{13}^{(3)}\\rangle-\\frac{\\sqrt{3290}}{94}|D_{13}^{(6)}\\rangle+\\frac{2 \\sqrt{1974}}{141}|D_{13}^{(9)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -41666,7 +43101,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{2}\\rangle=\\frac{2 \\sqrt{1974}}{141}|D_{13}^{(4)}\\rangle-\\frac{\\sqrt{3290}}{94}|D_{13}^{(7)}\\rangle-\\left(\\frac{7 \\sqrt{4935}}{1504}-\\frac{\\sqrt{2516145} i}{4512}\\right)|D_{13}^{(10)}\\rangle",
+          "stateLatex": "|u_{2}\\rangle=\\frac{2 \\sqrt{1974}}{141}|D_{13}^{(4)}\\rangle-\\frac{\\sqrt{3290}}{94}|D_{13}^{(7)}\\rangle-\\left(\\frac{7 \\sqrt{4935}}{1504} - \\frac{\\sqrt{2516145} i}{4512}\\right)|D_{13}^{(10)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -43439,7 +44874,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{3}\\rangle=(\\frac{11 \\sqrt{742}}{1484} + \\frac{\\sqrt{616602} i}{1484})|D_{15}^{(3)}\\rangle+\\frac{3 \\sqrt{1166}}{212}|D_{15}^{(7)}\\rangle+\\frac{3 \\sqrt{2226}}{212}|D_{15}^{(11)}\\rangle",
+          "stateLatex": "|u_{3}\\rangle=\\left(\\frac{11 \\sqrt{742}}{1484} + \\frac{\\sqrt{616602} i}{1484}\\right)|D_{15}^{(3)}\\rangle+\\frac{3 \\sqrt{1166}}{212}|D_{15}^{(7)}\\rangle+\\frac{3 \\sqrt{2226}}{212}|D_{15}^{(11)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -43610,7 +45045,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{4}\\rangle=\\frac{3 \\sqrt{2226}}{212}|D_{15}^{(4)}\\rangle-\\frac{3 \\sqrt{1166}}{212}|D_{15}^{(8)}\\rangle+(\\frac{11 \\sqrt{742}}{1484} + \\frac{\\sqrt{616602} i}{1484})|D_{15}^{(12)}\\rangle",
+          "stateLatex": "|u_{4}\\rangle=\\frac{3 \\sqrt{2226}}{212}|D_{15}^{(4)}\\rangle-\\frac{3 \\sqrt{1166}}{212}|D_{15}^{(8)}\\rangle+\\left(\\frac{11 \\sqrt{742}}{1484} + \\frac{\\sqrt{616602} i}{1484}\\right)|D_{15}^{(12)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -47882,7 +49317,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{80 \\sqrt{143}}{3003}-\\frac{\\sqrt{4498351} i}{6006}\\right)|D_{19}^{(6)}\\rangle-\\frac{2 \\sqrt{42}}{21}|D_{19}^{(9)}\\rangle+\\frac{\\sqrt{77}}{14}|D_{19}^{(12)}\\rangle",
+          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{80 \\sqrt{143}}{3003} - \\frac{\\sqrt{4498351} i}{6006}\\right)|D_{19}^{(6)}\\rangle-\\frac{2 \\sqrt{42}}{21}|D_{19}^{(9)}\\rangle+\\frac{\\sqrt{77}}{14}|D_{19}^{(12)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -48061,7 +49496,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{2}\\rangle=\\frac{\\sqrt{77}}{14}|D_{19}^{(7)}\\rangle-\\frac{2 \\sqrt{42}}{21}|D_{19}^{(10)}\\rangle-\\left(\\frac{80 \\sqrt{143}}{3003}-\\frac{\\sqrt{4498351} i}{6006}\\right)|D_{19}^{(13)}\\rangle",
+          "stateLatex": "|u_{2}\\rangle=\\frac{\\sqrt{77}}{14}|D_{19}^{(7)}\\rangle-\\frac{2 \\sqrt{42}}{21}|D_{19}^{(10)}\\rangle-\\left(\\frac{80 \\sqrt{143}}{3003} - \\frac{\\sqrt{4498351} i}{6006}\\right)|D_{19}^{(13)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -51166,7 +52601,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{3}\\rangle=(\\frac{11 \\sqrt{210}}{800} + \\frac{\\sqrt{10990} i}{200})|D_{21}^{(6)}\\rangle+\\frac{3 \\sqrt{7}}{16}|D_{21}^{(10)}\\rangle+\\frac{15 \\sqrt{2}}{32}|D_{21}^{(14)}\\rangle",
+          "stateLatex": "|u_{3}\\rangle=\\left(\\frac{11 \\sqrt{210}}{800} + \\frac{\\sqrt{10990} i}{200}\\right)|D_{21}^{(6)}\\rangle+\\frac{3 \\sqrt{7}}{16}|D_{21}^{(10)}\\rangle+\\frac{15 \\sqrt{2}}{32}|D_{21}^{(14)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -51367,7 +52802,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{4}\\rangle=\\frac{15 \\sqrt{2}}{32}|D_{21}^{(7)}\\rangle-\\frac{3 \\sqrt{7}}{16}|D_{21}^{(11)}\\rangle+(\\frac{11 \\sqrt{210}}{800} + \\frac{\\sqrt{10990} i}{200})|D_{21}^{(15)}\\rangle",
+          "stateLatex": "|u_{4}\\rangle=\\frac{15 \\sqrt{2}}{32}|D_{21}^{(7)}\\rangle-\\frac{3 \\sqrt{7}}{16}|D_{21}^{(11)}\\rangle+\\left(\\frac{11 \\sqrt{210}}{800} + \\frac{\\sqrt{10990} i}{200}\\right)|D_{21}^{(15)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -58615,7 +60050,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{143 \\sqrt{5010}}{32064}-\\frac{19 \\sqrt{355710} i}{32064}\\right)|D_{25}^{(9)}\\rangle-\\frac{\\sqrt{385770}}{1002}|D_{25}^{(12)}\\rangle+\\frac{14 \\sqrt{501}}{501}|D_{25}^{(15)}\\rangle",
+          "stateLatex": "|u_{1}\\rangle=-\\left(\\frac{143 \\sqrt{5010}}{32064} - \\frac{19 \\sqrt{355710} i}{32064}\\right)|D_{25}^{(9)}\\rangle-\\frac{\\sqrt{385770}}{1002}|D_{25}^{(12)}\\rangle+\\frac{14 \\sqrt{501}}{501}|D_{25}^{(15)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -58824,7 +60259,7 @@
             "0",
             "0"
           ],
-          "stateLatex": "|u_{2}\\rangle=\\frac{14 \\sqrt{501}}{501}|D_{25}^{(10)}\\rangle-\\frac{\\sqrt{385770}}{1002}|D_{25}^{(13)}\\rangle-\\left(\\frac{143 \\sqrt{5010}}{32064}-\\frac{19 \\sqrt{355710} i}{32064}\\right)|D_{25}^{(16)}\\rangle",
+          "stateLatex": "|u_{2}\\rangle=\\frac{14 \\sqrt{501}}{501}|D_{25}^{(10)}\\rangle-\\frac{\\sqrt{385770}}{1002}|D_{25}^{(13)}\\rangle-\\left(\\frac{143 \\sqrt{5010}}{32064} - \\frac{19 \\sqrt{355710} i}{32064}\\right)|D_{25}^{(16)}\\rangle",
           "points": [
             {
               "x": 0.0,
@@ -131670,6 +133105,48 @@
           "url": "research/n20-t4/exclusion/independent-verification.json"
         }
       ]
+    },
+    {
+      "id": "pi-casimir",
+      "title": "Deletion correction and the strict Casimir bound",
+      "summary": "A t-AC subspace of symmetric qubits corrects t deletions. Its t-body marginal is the normalized symmetric identity. A general deletion code need only have a fixed marginal, so its existence alone does not provide an AC construction.",
+      "formulaLatex": "N>\\frac{k-1}{k}(t+1)(t+2),\\qquad k(t+1)\\le N-t+1",
+      "bodyHtml": "<p>Polarization gives <span data-tex=\"\\operatorname{Tr}_{N-t}(|u_i\\rangle\\langle u_j|)=\\delta_{ij}I_{\\mathrm{sym},t}/(t+1)\"></span> in an orthonormal basis. This implies the deletion criterion of Lemma 4.1. The symmetric Singleton bound of Theorem 4.1 recovers the Schmidt dimension count.</p><p>For <span data-tex=\"k\\ge2\"></span>, apply Corollary 3.1 with local dimension two. Put <span data-tex=\"A=(t+1)(t+2)\"></span>. When <span data-tex=\"N&lt;A\"></span>, strictness gives <span data-tex=\"k(A-N)\\le A-1\"></span>, hence <span data-tex=\"k\\le\\lfloor(A-1)/(A-N)\\rfloor\"></span>. In particular, <span data-tex=\"2N\\le A\"></span> excludes every plane. When <span data-tex=\"N\\ge A\"></span>, the Casimir inequality alone gives no dimension cap. It never excludes a single pure state.</p>",
+      "references": [
+        {
+          "label": "van Meer et al. · Corollary 3.1, Eq. (21)",
+          "url": "https://arxiv.org/pdf/2612.19024v1#page=8"
+        },
+        {
+          "label": "Deletion criterion and symmetric Singleton bound · Eqs. (22)–(23)",
+          "url": "https://arxiv.org/pdf/2612.19024v1#page=9"
+        }
+      ]
+    },
+    {
+      "id": "pi-macwilliams",
+      "title": "Exact dimension one at (25, 5) and (42, 7)",
+      "summary": "In each case an exact AC state spans a line. The two certificates derived here exclude all two-dimensional subspaces, including those with arbitrary complex amplitudes.",
+      "formulaLatex": "K(25,5)=K(42,7)=1",
+      "bodyHtml": "<p>Let <span data-tex=\"P\"></span> project onto a hypothetical AC plane and let <span data-tex=\"T_{am}\"></span> be orthonormal spin tensors. Set <span data-tex=\"q_a=\\tfrac12\\sum_m|\\operatorname{Tr}(P T_{am})|^2\"></span> and <span data-tex=\"B_a=\\tfrac12\\sum_m\\|P T_{am}P\\|_{\\mathrm{HS}}^2\"></span>. Both vanish at ranks 1 to t. At all ranks Cauchy–Schwarz gives <span data-tex=\"2B_a-q_a\\ge0\"></span>.</p><p>The MacWilliams transform in Eq. (77) expresses B in terms of q. Our integer combinations of these inequalities and the vanishing conditions give a negative constant plus strictly negative multiples of the remaining nonnegative weights. The constants are <span data-tex=\"-226/169\"></span> for 25 qubits and <span data-tex=\"-2019/1849\"></span> for 42. This is impossible. Any larger subspace would contain a plane.</p>",
+      "references": [
+        {
+          "label": "Proof and both integer certificates · PDF",
+          "url": "research/pi-codes/proof.pdf"
+        },
+        {
+          "label": "Exact verification in Python",
+          "url": "research/pi-codes/verify.py"
+        },
+        {
+          "label": "Verify the attaining states",
+          "url": "research/pi-codes/verify_lines.py"
+        },
+        {
+          "label": "van Meer et al. · Appendix B.3, Eq. (77)",
+          "url": "https://arxiv.org/pdf/2612.19024v1#page=24"
+        }
+      ]
     }
   ],
   "sources": [
@@ -131707,6 +133184,14 @@
       "year": 2017,
       "url": "https://arxiv.org/abs/1610.05841",
       "notes": "Section 3: invariant-polynomial constructions. The catalogue independently verifies all new bases and uses separate upper bounds for maximality."
+    },
+    {
+      "id": "pi-codes-2612",
+      "title": "Optimal bounds on permutation-invariant quantum error-correcting codes",
+      "authors": "Thomas van Meer, Vladyslav Visnevskyi, Liam J. Bond, Jiří Minář, Maris Ozols and Arghavan Safavi-Naini",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.19024v1",
+      "notes": "Preprint arXiv:2612.19024v1. Corollary 3.1 and Theorem 4.1 give general bounds. The catalogue applies the transform of Eq. (77) to AC planes at (25, 5) and (42, 7)."
     }
   ],
   "sourceCaveats": [
@@ -131721,12 +133206,12 @@
     "A Majorana constellation and its symmetry label belong to an individual basis vector. They are not invariants of the subspace or of a change of basis."
   ],
   "validation": {
-    "exactSubspaces": 146,
+    "exactSubspaces": 147,
     "numericalSubspaces": 38,
     "entries": 175,
-    "exactMaxima": 74,
+    "exactMaxima": 76,
     "provedEmpty": 70,
-    "ranges": 31,
+    "ranges": 29,
     "molienSubspaces": 5,
     "paperConjectures": 33,
     "conjectureStatuses": {

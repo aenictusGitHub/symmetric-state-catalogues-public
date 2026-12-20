@@ -297,6 +297,11 @@
       html+=`<div class="existence-note"><h4>Existence established without an attached vector</h4><p>${entry.attainment==='existence-theorem'?`A theorem guarantees a state with this exact partition and AC order at least ${entry.lower}.`:`The lower bound establishes AC order at least ${entry.lower} within this exact partition.`} An exact representative is not included in this record. The supporting existence and upper-bound arguments are linked below.</p></div>`;
     }
     if(entry.boundLatex)html+=`<div class="partition-bound">${math(entry.boundLatex,true)}</div>`;
+    if(entry.pureACCeiling) {
+      const {excludedOrder,proofUrl,pureProofId}=entry.pureACCeiling;
+      const proofLabel=pureProofId==='casimir-two-copy'?'Two-copy exclusion and certificates':'Pure-state exclusion proof';
+      html+=`<p class="detail-note">Order ${escape(excludedOrder)} is impossible for every pure symmetric state of ${escape(entry.n)} qubits. <a class="text-link" href="${escape(safeUrl(proofUrl))}">${proofLabel} ↗</a></p>`;
+    }
     if(entryProofs.length)html+=`<div class="evidence-box"><h4>Evidence for this partition</h4>${entryProofs.map(proof=>`<div class="evidence-item"><a class="text-link" href="#proof-${escape(proof.id)}">${escape(proof.title)} ↘</a>${proof.summary?`<p>${escape(proof.summary)}</p>`:''}</div>`).join('')}</div>`;
     if(entry.upperReasons?.length)html+=`<details class="data-disclosure"><summary>Excluded higher orders</summary><ul class="upper-reasons">${entry.upperReasons.map(item=>`<li><strong>Order ${escape(item.order)}:</strong> ${escape(item.reason||'Excluded by the linked bound.')}${proofs.has(item.proofId)?` <a href="#proof-${escape(item.proofId)}">Proof ↘</a>`:''}</li>`).join('')}</ul></details>`;
     if(entry.notes)html+=`<p class="detail-note">${escape(entry.notes)}</p>`;

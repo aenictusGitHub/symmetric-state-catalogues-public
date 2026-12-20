@@ -114,3 +114,7 @@ The eighteen-qubit AC5 representative also spans an optimal fourth-order AC subs
 ## Twenty-qubit maximum order
 
 The [exact three-copy matrix-positivity certificate](../ac-subspace-catalogue/research/n20-t6/index.html) excludes every pure sixth-order AC state on twenty qubits, including arbitrary complex amplitudes. Its independent verifier reconstructs 95 selected physical equations and proves all 61 rational factorization pivots positive. Consequently all orders t≥6 are impossible. The existing exact Julia-source AC5 state attains globally maximum pure-state order five. The N=19 AC4 representative also links to the separate four-copy proof that its one-dimensional span has maximum fourth-order subspace dimension.
+
+## Two-copy upper bounds through 100 qubits
+
+The [proof and certificates](research/casimir/index.html) use the pure-state Casimir identity of [van Meer et al., arXiv:2612.19024v1, Lemma A.4](https://arxiv.org/pdf/2612.19024v1#page=19) and the additional exchange constraints on identical copies. The 70 exact exclusions for N = 31–100 sharpen 40 previously recorded upper bounds. The adjacent feasible distributions only certify the limits of this linear test. Run `python3 research/casimir/verify.py` to verify both sides in rational arithmetic.

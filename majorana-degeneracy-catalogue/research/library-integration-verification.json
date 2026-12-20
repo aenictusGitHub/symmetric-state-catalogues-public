@@ -5,17 +5,24 @@
   "missingSourceFiles": [
     "acs.12.2.3.txt"
   ],
-  "exactStates": 48,
+  "exactStates": 54,
   "numericalStates": 144,
   "partitionRecords": 387,
   "corePartitions": 270,
   "sourceSupplementPartitions": 117,
   "statusCounts": {
-    "proven": 137,
+    "proven": 143,
     "no_ac": 112,
-    "bounded": 138
+    "bounded": 132
   },
   "numericalOrdersNotUsedAsRigorousLowerBounds": true,
+  "pureACCeilings": {
+    "partitionCount": 387,
+    "tightened": 86,
+    "tightenedByCasimir": 40,
+    "newExactMaxima": 5
+  },
+  "allExportsAgree": true,
   "allStateMembershipsMatchFullPartition": true,
   "refinedPrimaryStates": 144,
   "refinedAlternateStates": 16,

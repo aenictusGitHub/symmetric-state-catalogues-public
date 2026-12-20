@@ -33,7 +33,7 @@ def main():
         for key in ['states','entries','proofs','rowMaximumOrders']:
             assert data[key]==old[key],key+' scientific records changed'
         unchanged=True
-    report={'passed':True,'checkedDate':'2026-11-06','comparedQubitNumbers':100,'matchingRecordedOrders':97,'mismatchNumbers':[29,87,94],'mismatches':gaps,'comparisonMeaning':'Different published orders; no unequal true maxima are proved by this comparison.','evidenceCaution':'All three AC maxima are conjectured. All three design entries are V3 numerical constructions; no design existence or optimality theorem is inferred.','noDesignBasedACBoundsIntroduced':True,'pureScientificRecordsUnchanged':unchanged,'catalogueSHA256':hashlib.sha256(args.catalogue.read_bytes()).hexdigest(),'benchmarkSHA256':hashlib.sha256((HERE/'benchmark.json').read_bytes()).hexdigest()}
+    report={'passed':True,'checkedDate':'2026-12-20','comparedQubitNumbers':100,'matchingRecordedOrders':97,'mismatchNumbers':[29,87,94],'mismatches':gaps,'comparisonMeaning':'Different published orders; no unequal true maxima are proved by this comparison.','evidenceCaution':'All three AC maxima are conjectured. All three design entries are V3 numerical constructions; no design existence or optimality theorem is inferred.','noDesignBasedACBoundsIntroduced':True,'pureScientificRecordsUnchanged':unchanged,'catalogueSHA256':hashlib.sha256(args.catalogue.read_bytes()).hexdigest(),'benchmarkSHA256':hashlib.sha256((HERE/'benchmark.json').read_bytes()).hexdigest()}
     (HERE/'comparison-audit.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     with (HERE/'comparison.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)

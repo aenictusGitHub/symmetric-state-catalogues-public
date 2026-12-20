@@ -4,7 +4,7 @@ Open `index.html` in a browser. This static catalogue uses bundled formulas, ref
 
 Each entry is indexed by the **qubit number n and the complete Majorana multiplicity partition λ**. Its value is the **highest achievable anticoherence order**, maximized over all pure symmetric states with exactly that partition. Select a qubit number to browse its partitions, or choose all sizes.
 
-Choose **View Majorana sphere** above the table or beside a representative to open the interactive constellation. Drag to rotate, use the arrow buttons or keyboard, adjust zoom, and switch representatives inside the viewer. All 197 attached states have coordinates; partitions without an explicit representative display an explanation instead of an empty sphere.
+Choose **View Majorana sphere** above the table or beside a representative to open the interactive constellation. Drag to rotate, use the arrow buttons or keyboard, and switch representatives inside the viewer. All 198 attached states have coordinates.
 
 The **Symmetry axes** overlay shows proper rotational symmetries of the weighted star set, preserving every point multiplicity. Each unoriented axis carries its highest order, such as C₂ or C₅; the order selector filters the drawing. For the ten-qubit cyclic representative, there is one fivefold axis and five twofold axes. For dense polyhedral axis sets, the viewer initially shows the highest-order axes; choose “All orders” to see the rest. Coordinate axes have a separate toggle. An antipodal balanced constellation shows its continuous rotation axis and the perpendicular plane of twofold axes.
 
@@ -24,7 +24,7 @@ The complete small-size core contains:
 - **112 proved zeros**: no state with that partition has any positive AC order.
 - **32 rigorous intervals**: the highest achievable order remains undetermined within the displayed lower and upper bounds.
 
-There are **48 exact representatives** and **144 numerical representatives**. The exact states cover 40 full partitions: 41 have radical Dicke coefficients, six use isolated roots of univariate integer polynomials, and one eleven-qubit state is specified by a rational polynomial system and a certified isolating box. Other rigorous positive lower bounds follow from the finite-filtering existence theorem; no coefficient vector is claimed where none is attached.
+The full catalogue contains **54 exact representatives** covering 46 partitions and **144 numerical representatives**. Of the exact states, 47 have radical Dicke coefficients, six use isolated roots of univariate integer polynomials, and one eleven-qubit state is specified by a rational polynomial system and a certified isolating box. Other rigorous positive lower bounds follow from the finite-filtering existence theorem or analytic families.
 
 The numerical inputs correspond to **145 records listed by the Liège libraries**, of which **144 have available coordinate files**. The package preserves **243 original files**: 144 coordinate files and 99 Dicke files. The listed `acs.12.2.3.txt` coordinate file is missing. Files supplied locally were matched to the [general library](https://www.oq.ulg.ac.be/libspinACstates.html) and [degenerate-state library](https://www.oq.ulg.ac.be/libspinACstatesdeg.html) inventories; current online byte identity could not be checked while the host was unreachable. Provenance, hashes and the missing record are recorded in `research/liege-library/manifest.json`.
 
@@ -73,7 +73,13 @@ The follow-up also constructs an exact sequence inside `(2⁴,1⁴)` tending to 
 
 ## Exact higher-size witnesses
 
-Five analytic formulas from the supplied `ACLiege.jl` now strengthen the all-simple partitions: the rigorous range becomes **3–5 at n=13**, **3–6 at n=15**, and **5–7 at n=16,18,20**. Exact reduced matrices certify the AC orders, and algebraic square-free factorization certifies every Majorana point is simple. The existing 144 numerical representatives remain separate and unchanged. These are lower-bound improvements, not new global maximality proofs. See [exact formulas](research/acliege/exact-states.json), [verification](research/acliege/verification.json), and the companion [AC-subspace catalogue](../ac-subspace-catalogue/index.html).
+For the full partition with only simple points, the maximum is **3 at n = 13 and 15** and **5 at n = 16, 18 and 20**. Five [analytic formulas](research/acliege/exact-states.json) from `ACLiege.jl` attain these orders. [Exact reductions and square-free factorization](research/acliege/verification.json) certify the orders and point multiplicities. The upper bounds come separately from the [pure-state exclusions](../anticoherent-state-catalogue/index.html#proofs). At n = 27 the [existing exact all-simple witness](../anticoherent-state-catalogue/research/n27-n30/index.html#n27) also attains the global maximum of five.
+
+## Universal upper bounds
+
+If pure symmetric states of order s are impossible at a given size, the maximum for every partition is at most s − 1. This follows by partial trace from any hypothetical higher-order witness. Applying these exclusions tightens [86 partition bounds](research/pure-ac-ceilings.json), including 40 that improve on earlier global exclusions via the [two-copy test](../anticoherent-state-catalogue/research/casimir/index.html). The test extends the rank-one identity in [van Meer et al., Lemma A.4, Eq. (63)](https://arxiv.org/pdf/2612.19024v1#page=19). The catalogue supplies the linear program and exact certificates. Feasibility in that program alone cannot establish attainment.
+
+Across all 387 partitions, 143 have a proved positive maximum, 112 have maximum zero, and 132 have an open interval of rigorous bounds. Numerical observations stay separate from the rigorous lower bound.
 
 ## Refined numerical components
 
@@ -126,6 +132,7 @@ python3 research/ac-order-sparse.py
 python3 research/ac-order-constructions.py
 python3 research/ac-order-improvements-audit.py
 python3 research/verify_partition_bounds.py
+python3 research/verify_library_integration.py
 node scripts/build_symmetry_groups.cjs
 python3 research/n12-four-double/verify-antipodal-obstruction.py
 python3 research/n12-four-double/analytic-rotation-obstructions.py
@@ -146,7 +153,7 @@ To repeat the refinement, run `python3 research/liege-refinement/refine.py`; it 
 
 The first-order existence proof is analytic; its claims are not inferred from numerical optimization. `research/partition-proofs.md` gives the argument. The partition verifier checks the combinatorial classification and bounds against the exact source records. `research/SMALL_N_PROOFS.md` and `research/ac-exclusions/index.html` describe the inherited AC exclusion certificates and their verifiers.
 
-The scientific inputs live in `research/`. `scripts/build_data.py` and `scripts/partition_catalogue.py` generate `data/catalogue.json`, `data/catalogue.csv` and `data/catalogue.js`. The last format enables local-file browsing without fetch requests. Do not edit just one generated data format.
+The scientific inputs live in `research/`. `scripts/build_data.py` generates `data/catalogue.json`, `data/catalogue.csv` and `data/catalogue.js`. The last format enables local-file browsing without fetch requests. After an update to the adjacent pure-state catalogue, refresh just the upper bounds with `python3 scripts/pure_ac_ceilings.py`, then run `python3 research/verify_library_integration.py`. The independent certificate check is `python3 ../anticoherent-state-catalogue/research/casimir/verify.py`.
 
 ## GitHub Pages
 

@@ -105,6 +105,8 @@ def numerical(rows,n,t):
 
 def main():
  raw=(ROOT/'data/catalogue.json').read_bytes();data=json.loads(raw)
+ import runpy
+ runpy.run_path(str(ROOT/'research/pi-codes/verify.py'),run_name='__main__')
  n12_exclusion=verify_n12_exclusion()
  spec=importlib.util.spec_from_file_location('n9_exact_wedge_exclusion',ROOT/'research/n9-t2/verify.py')
  n9_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(n9_module)
@@ -453,6 +455,18 @@ def main():
   if n==17 and t>=4:
    assert n17_exclusion['passed'] and 'n17-fourth-order-maximum' in entry['proofIds']
    upper=min(upper,1)
+  factor=(t+1)*(t+2)
+  casimir=entry['piCodeBound']['casimirUpper']
+  assert entry['piCodeBound']['singletonUpper']==schmidt
+  if n>=factor:assert casimir is None
+  else:
+   assert 'pi-casimir' in entry['proofIds']
+   assert (casimir-1)*factor<n*casimir and casimir*factor>=n*(casimir+1)
+   upper=min(upper,casimir)
+  if (n,t) in [(25,5),(42,7)]:
+   assert entry['piCodeBound']['macWilliamsUpper']==1 and 'pi-macwilliams' in entry['proofIds']
+   upper=min(upper,1)
+  else:assert entry['piCodeBound']['macWilliamsUpper'] is None
   purecell=pure_entries.get((n,t));pureproof=None
   if purecell and purecell['status']=='impossible':upper=0;pureproof='pure-'+purecell['proofId'];assert pureproof in entry['proofIds'];zero_exclusions+=1
   assert entry['lower']==lower and entry['upper']==upper and lower<=upper,(entry['id'],lower,upper,entry['lower'],entry['upper'])

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pure AC order · Exact two-copy bounds for 31–100 qubits</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <script src="../../vendor/katex/katex.min.js" defer></script>
+  <style>
+    main{max-width:920px;padding-block:38px 70px}
+    .eyebrow{margin:34px 0 12px}
+    h1{font-size:clamp(34px,5vw,54px);letter-spacing:-1.3px}
+    h2{margin:36px 0 15px}
+    p,li{line-height:1.75}
+    .claim{padding:14px 20px;background:#efecf2;border-left:3px solid var(--purple)}
+    .display{display:block;overflow-x:auto;padding:2px 0;margin:12px 0}
+    .display .katex-display{overflow:visible;margin:12px 0}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+    thead th{color:var(--muted);font-size:14px;vertical-align:bottom}
+    tbody th{font-weight:500}
+    tbody td:nth-child(2){color:var(--teal);font-weight:600}
+    .links{display:flex;flex-wrap:wrap;gap:6px 20px}
+    summary{font-weight:600;cursor:pointer}
+    details{background:var(--surface);padding:14px 18px;border:1px solid var(--line);margin-block:18px}
+    details p:last-child{margin-bottom:0}
+    @media(max-width:550px){th,td{padding:7px 5px}main{font-size:15px}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="../../index.html">← Pure AC-state catalogue</a>
+  <p class="eyebrow">Analytical bounds · 31–100 qubits</p>
+  <h1>How two copies bound the AC order</h1>
+  <p class="claim">A pure symmetric state of 31 qubits can have AC order at most 8. At 100 qubits the bound is 17. The table gives the strongest bound from the two-copy test described below at every intermediate size. Whether a state attains the bound is a separate question.</p>
+  <p>These exclusions apply to all complex symmetric states, including every Majorana multiplicity pattern. Each row gives the highest order allowed by the test and the first order it rules out. Anticoherence at any higher order would also imply the excluded order.</p>
+  <table>
+    <thead><tr><th scope="col">Qubits <span class="math">n</span></th><th scope="col">Upper bound on <span class="math">t_{\max}</span></th><th scope="col">First excluded order</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">31</th><td>8</td><td>9</td></tr>
+      <tr><th scope="row">32–38</th><td>9</td><td>10</td></tr>
+      <tr><th scope="row">39–44</th><td>10</td><td>11</td></tr>
+      <tr><th scope="row">45–52</th><td>11</td><td>12</td></tr>
+      <tr><th scope="row">53–59</th><td>12</td><td>13</td></tr>
+      <tr><th scope="row">60–68</th><td>13</td><td>14</td></tr>
+      <tr><th scope="row">69–76</th><td>14</td><td>15</td></tr>
+      <tr><th scope="row">77–87</th><td>15</td><td>16</td></tr>
+      <tr><th scope="row">88–96</th><td>16</td><td>17</td></tr>
+      <tr><th scope="row">97–100</th><td>17</td><td>18</td></tr>
+    </tbody>
+  </table>
+  <p class="links"><a href="#proof">Read the proof ↓</a><a href="#verify">Check the certificates ↓</a></p>
+
+  <h2 id="proof">The two-copy test</h2>
+  <p>Set <span class="math">j=n/2</span> and let <span class="math">\rho=|\psi\rangle\langle\psi|</span> be a normalized pure spin-<span class="math">j</span> state. Decompose the density matrix into irreducible tensor ranks and denote the squared Hilbert–Schmidt norms by <span class="math">a_\ell</span>. Lemma 3.1, Eq. (10) of <a href="https://arxiv.org/pdf/2612.19024v1#page=6">van Meer et al.</a> identifies operators on at most <span class="math">t</span> qubits, compressed to symmetric states, with the ranks through <span class="math">t</span>. Agreement with the maximally mixed symmetric state on this operator space is precisely the AC condition.</p>
+  <div class="math display">\rho=\sum_{\ell=0}^n\rho_\ell,\qquad a_\ell=\operatorname{Tr}(\rho_\ell^\dagger\rho_\ell)\ge0,\qquad t\text{-AC}\iff a_1=\cdots=a_t=0.</div>
+  <p>For two copies of the spin, let <span class="math">P_J</span> project onto total spin <span class="math">J</span>. Exchange of the copies acts there by <span class="math">(-1)^{n-J}</span>. The vector <span class="math">|\psi\rangle^{\otimes 2}</span> is symmetric under exchange, so its spin distribution satisfies</p>
+  <div class="math display">p_J=\langle\psi|^{\otimes2}P_J|\psi\rangle^{\otimes2}\ge0,\qquad \sum_{J\in\mathcal J_n}p_J=1,\qquad \mathcal J_n=\{n,n-2,\ldots,n\bmod 2\}.</div>
+  <p>Changing the angular-momentum coupling order relates the multipole norms and the spin probabilities. With the Wigner <span class="math">6j</span> convention of <a href="https://dlmf.nist.gov/34.4#E1">DLMF §34.4</a>, define</p>
+  <div class="math display">G_{\ell J}=(-1)^{n+J}(n+1)\begin{Bmatrix}j&amp;j&amp;\ell\\j&amp;j&amp;J\end{Bmatrix},\qquad \frac{n+1}{2\ell+1}a_\ell=\sum_{J\in\mathcal J_n}G_{\ell J}p_J.</div>
+  <details>
+    <summary>Derivation and normalization of the change of basis</summary>
+    <p>Choose a Hilbert–Schmidt orthonormal basis of Hermitian rank-<span class="math">\ell</span> tensors <span class="math">T_{\ell m}</span>. The rotation-invariant operator <span class="math">X_\ell=\sum_m T_{\ell m}\otimes T_{\ell m}</span> has expectation <span class="math">a_\ell</span> on two copies. Each total spin occurs once, so <span class="math">X_\ell</span> is scalar on each spin block. The following argument also verifies the recoupling formula without fixing phases of individual tensors.</p>
+    <p>The powers through degree <span class="math">r</span> of the total Casimir <span class="math">(\mathbf J_1+\mathbf J_2)^2</span> have tensor rank at most <span class="math">r</span> in each factor because the cross term is a sum of products of rank-one tensors. The powers are independent for <span class="math">r\le n</span> since the Casimir has <span class="math">n+1</span> distinct eigenvalues. They therefore span the invariant operators <span class="math">X_0,\ldots,X_r</span> by dimension. It follows that the eigenvalue of <span class="math">X_\ell</span> is a degree-<span class="math">\ell</span> polynomial in <span class="math">J(J+1)</span>, orthogonal to lower degrees with weight <span class="math">2J+1</span> over all <span class="math">J=0,\ldots,n</span>.</p>
+    <p>The trace identity <span class="math">\operatorname{Tr}(X_\ell X_k)=(2\ell+1)\delta_{\ell k}</span> fixes its norm. Its value at <span class="math">J=n</span> is positive since it is the expectation in a pair of identical coherent states and thus a sum of squares. An orthogonal polynomial for a positive measure on these nodes cannot have a root at the endpoint. The exact verifier checks that <span class="math">(2\ell+1)G_{\ell J}/(n+1)</span> has this degree, norm, orthogonality and sign for every size in the table. These properties determine the polynomial uniquely.</p>
+  </details>
+
+  <h2>Connection with the pure-state Casimir identity</h2>
+  <p>The paper’s Lemma A.4, <a href="https://arxiv.org/pdf/2612.19024v1#page=19">Eqs. (57)–(63)</a>, applies to a single pure state. For qubits the squared star norm is the probability of the top spin <span class="math">J=n</span>. Inverting the change of basis gives</p>
+  <div class="math display">p_J=\frac{2J+1}{n+1}\sum_{\ell=0}^n G_{\ell J}a_\ell,\qquad b_\ell=\frac{(n!)^2}{(n-\ell)!(n+\ell+1)!}.</div>
+  <p>The top two columns are <span class="math">G_{\ell n}=(n+1)b_\ell</span> and <span class="math">G_{\ell,n-1}=(n+1)b_\ell[1-2\ell(\ell+1)/n]</span>. Thus the exchange constraint <span class="math">p_{n-1}=0</span> is exactly the qubit Casimir identity</p>
+  <div class="math display">\sum_{\ell=0}^n \left(\ell(\ell+1)-\frac n2\right)b_\ell a_\ell=0.</div>
+  <p>The catalogue calculation extends this test by imposing every exchange constraint and positivity in both bases. The exact upper bounds in the table were derived here. The paper’s Corollary 3.1 becomes trivial at logical dimension one and cannot exclude an individual pure state.</p>
+
+  <h2>Why an integer certificate suffices</h2>
+  <p>Let <span class="math">t</span> be the first excluded order. Each certificate gives integers <span class="math">y_1,\ldots,y_n</span> with <span class="math">y_\ell\ge0</span> for <span class="math">\ell&gt;t</span>. All allowed spin channels have a strictly negative score</p>
+  <div class="math display">s_J=\sum_{\ell=1}^n y_\ell G_{\ell J}&lt;0\qquad(J\in\mathcal J_n).</div>
+  <p>If a state were <span class="math">t</span>-AC, the first <span class="math">t</span> multipole norms would vanish. The recoupling formula would then give the contradiction</p>
+  <div class="math display">0&gt;\sum_{J\in\mathcal J_n}p_Js_J=\sum_{\ell=t+1}^n y_\ell\frac{n+1}{2\ell+1}a_\ell\ge0.</div>
+  <p>For example, at <a href="../../index.html#n=31&amp;t=9">31 qubits and order 9</a>, even the largest score is <span class="math">-36183/341</span>. For the adjacent order 8, a rational distribution satisfies the constraints. Such a distribution establishes the limit of this test alone. It need not come from a pair of identical physical states.</p>
+
+  <h2 id="verify">Reproduce the bounds</h2>
+  <p>Save the certificates and verifier in the same folder and run <code>python3 verify.py</code>. The verifier uses the <a href="https://dlmf.nist.gov/34.4#E2">finite factorial formula</a>, integer and rational arithmetic, and the Python standard library. The optional search uses a recurrence and a numerical linear program to find candidate coefficients.</p>
+  <p class="links"><a href="certificates.json" download>Certificates ↓</a><a href="verify.py" download>Exact verifier ↓</a><a href="search.py" download>Search script ↓</a><a href="README.txt">File format ↗</a></p>
+  <p><a href="https://arxiv.org/abs/2612.19024v1">T. van Meer, V. Visnevskyi, L. J. Bond, J. Minář, M. Ozols and A. Safavi-Naini, <em>Optimal bounds on permutation-invariant quantum error-correcting codes</em>, arXiv:2612.19024v1</a>.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  if (!window.katex) return;
+  for (const element of document.querySelectorAll('.math')) {
+    katex.render(element.textContent,element,{displayMode:element.classList.contains('display'),throwOnError:false,trust:false});
+  }
+});
+</script>
+</body>
+</html>

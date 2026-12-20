@@ -218,6 +218,7 @@
     } else if(s==='impossible') {
       content+='<p class="result-statement">No pure symmetric state can be anticoherent to this order for these parameters.</p>';
       const proof=proofs.get(entry.proofId);
+      if(entry.orderUpperBound!=null)content+=math('t_{\\max}('+entry.n+')\\le '+entry.orderUpperBound,true);
       if(proof)content+=`<div class="proof-summary"><h4>${escape(proof.title)}</h4><p>${escape(proof.summary||'')}</p>${proof.formulaLatex?math(proof.formulaLatex,true):''}<a class="text-link" href="#proof-${escape(proof.id)}">Read the argument <span aria-hidden="true">↘</span></a></div>`;
     } else if(s==='reported_absent') {
       content+='<p class="result-statement">Reported absent in the source.</p><div class="evidence-note">The catalogue records this published conclusion. A verified nonexistence proof is not supplied for this cell.</div>';

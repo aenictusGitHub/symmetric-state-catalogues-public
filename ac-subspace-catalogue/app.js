@@ -119,6 +119,8 @@
       html+=`<div class="reported-dimension"><strong>Numerical survey · N = 21–24</strong><p>${escape(message)}</p><p class="micro-copy">${survey.attemptCount?`${survey.attemptCount} recorded search starts for this order. `:''}<a href="${escape(survey.reportUrl)}">Search results and residuals ↗</a></p></div>`;
     }
     if(entry.notes)html+=`<p class="detail-note">${escape(entry.notes)}</p>`;
+    if(entry.piCodeBound?.macWilliamsUpper===1)html+='<p><a class="text-link" href="research/pi-codes/proof.pdf">Proof and exact certificates ↗</a></p>';
+    else if(entry.piCodeBound?.casimirUpper===entry.upper && entry.upper>0)html+='<p class="micro-copy"><a href="#proof-pi-casimir">The strict Casimir bound also gives '+math('k\\le '+entry.upper)+' ↘</a></p>';
     if(candidates.length){
       html+=`<label class="witness-label" for="subspace-select">Representative subspace<select id="subspace-select">${candidates.map(s=>`<option value="${escape(s.id)}"${s.id===subspace.id?' selected':''}>${escape(s.label||s.id)} · k = ${s.dimension} · ${s.evidence==='exact'?'exact':'numerical'}</option>`).join('')}</select></label><div class="subspace-metadata"><span>Dimension ${subspace.dimension}</span><span>AC order ${subspace.t}</span><span>${subspace.evidence==='exact'?'Exact construction':'Numerical construction'}</span></div>`;
       if(subspace.notes)html+=`<p class="detail-note">${escape(subspace.notes)}</p>`;

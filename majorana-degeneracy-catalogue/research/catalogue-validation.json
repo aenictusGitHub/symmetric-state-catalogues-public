@@ -1,6 +1,6 @@
 {
-  "date": "2026-10-29",
-  "schemaVersion": "2.3",
+  "date": "2026-12-20",
+  "schemaVersion": "2.5",
   "catalogue": {
     "core": {
       "partitionCount": 270,
@@ -15,20 +15,20 @@
       "existenceTheoremPartitions": 118
     },
     "partitionCount": 387,
-    "provenPartitions": 137,
+    "provenPartitions": 143,
     "excludedPartitions": 112,
-    "boundedPartitions": 138,
-    "exactPartitions": 249,
-    "stateCount": 197,
-    "radicalStateCount": 46,
+    "boundedPartitions": 132,
+    "exactPartitions": 255,
+    "stateCount": 198,
+    "radicalStateCount": 47,
     "certifiedImplicitStateCount": 7,
-    "explicitWitnessPartitions": 45,
-    "existenceTheoremPartitions": 230,
+    "explicitWitnessPartitions": 46,
+    "existenceTheoremPartitions": 229,
     "totalPartitionCount": 387,
     "corePartitionCount": 270,
     "libraryPartitionCount": 117,
     "numericalStateCount": 144,
-    "explicitStateCount": 53
+    "explicitStateCount": 54
   },
   "scientific": {
     "corePartitionAudit": {
@@ -50,7 +50,7 @@
         "2..3": 4
       },
       "stateCount": 48,
-      "totalExactRepresentativeCount": 53,
+      "totalExactRepresentativeCount": 54,
       "scope": "Combines separately verified states and global exclusions with the finite-filter first-order theorem, exact moment polynomials, and second-order saturation partition theorem."
     },
     "libraryIntegration": {
@@ -60,17 +60,24 @@
       "missingSourceFiles": [
         "acs.12.2.3.txt"
       ],
-      "exactStates": 53,
+      "exactStates": 54,
       "numericalStates": 144,
       "partitionRecords": 387,
       "corePartitions": 270,
       "sourceSupplementPartitions": 117,
       "statusCounts": {
-        "proven": 137,
+        "proven": 143,
         "no_ac": 112,
-        "bounded": 138
+        "bounded": 132
       },
       "numericalOrdersNotUsedAsRigorousLowerBounds": true,
+      "pureACCeilings": {
+        "partitionCount": 387,
+        "tightened": 86,
+        "tightenedByCasimir": 40,
+        "newExactMaxima": 5
+      },
+      "allExportsAgree": true,
       "allStateMembershipsMatchFullPartition": true,
       "refinedPrimaryStates": 144,
       "refinedAlternateStates": 16,
@@ -252,7 +259,15 @@
       "explicitStateCount": 53,
       "numericalStateCount": 144
     },
-    "allExistingStatesAndUpperBoundsUnchangedInACLiegeFollowup": true
+    "allExistingStatesAndUpperBoundsUnchangedInACLiegeFollowup": true,
+    "pureACCeilings": {
+      "partitionCount": 387,
+      "tightened": 86,
+      "tightenedByCasimir": 40,
+      "newExactMaxima": 5,
+      "report": "research/pure-ac-ceilings.json",
+      "checks": "research/verify_library_integration.py"
+    }
   },
   "static": {
     "schemaVersion": "2.3",
@@ -407,7 +422,7 @@
       "groupRowsChecked": 158,
       "blankGroupRows": 229,
       "fullGroups": {
-        "D\u221eh": 17,
+        "D∞h": 17,
         "D3h": 4,
         "Td": 6,
         "D5h": 3,
@@ -437,7 +452,7 @@
         "C4": 1
       },
       "properGroups": {
-        "D\u221e": 17,
+        "D∞": 17,
         "D3": 7,
         "T": 8,
         "D5": 3,
@@ -657,5 +672,15 @@
       "pointTolerance": 1e-06,
       "currentGroupCoverageReport": "research/acliege/functional-verification.json"
     }
+  },
+  "historicalPresentationChecks": {
+    "date": "2026-10-29",
+    "schemaVersion": "2.3",
+    "sections": [
+      "static",
+      "browser",
+      "delivery",
+      "majoranaViewer"
+    ]
   }
 }

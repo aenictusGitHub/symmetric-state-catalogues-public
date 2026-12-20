@@ -1,12 +1,13 @@
 """Build the offline Majorana-degeneracy catalogue from exact research records."""
 from pathlib import Path
 from collections import Counter
-import json, math, cmath, csv, re, html
+import json, math, cmath, re, html
 import sympy as s
 from partition_catalogue import reindex
 from liege_library import attach_library
 from acliege_exact import attach_acliege_exact
 from pure_ac_updates import attach_pure_ac_updates
+from pure_ac_ceilings import update_catalogue
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(path):return json.loads((ROOT/path).read_text())
@@ -163,9 +164,5 @@ data=reindex(data)
 data=attach_library(data,ROOT)
 data=attach_acliege_exact(data,ROOT)
 data=attach_pure_ac_updates(data,ROOT)
-for name,value in [('catalogue.json',json.dumps(data,ensure_ascii=False,indent=2)+'\n'),('catalogue.js','window.MAJORANA_CATALOGUE='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')]:
-    (ROOT/'data'/name).write_text(value)
-with (ROOT/'data/catalogue.csv').open('w',newline='') as f:
-    w=csv.DictWriter(f,fieldnames=['n','partition','status','value','lower','upper','reportedOrder','coverage','attainment','proofId'],extrasaction='ignore');w.writeheader()
-    w.writerows(dict(e,partition=','.join(map(str,e['partition']))) for e in data['entries'])
+update_catalogue(data,ROOT)
 print('Built',len(data['entries']),'partition records,',len(states),'verified representatives:',data['validation'])
