@@ -2,7 +2,7 @@
 
 A static, offline catalogue of the largest dimension of a pure anticoherent subspace in the symmetric n-qubit Hilbert space. Open `index.html`; no build or network connection is required. KaTeX, source records and the Majorana viewer are bundled locally.
 
-The grid covers n = 1–24, with selected larger constructions at n = 35, 42, and orders t = 1–7. It is indexed by qubit number n and anticoherence order t. A single value is a proved maximum; an interval gives rigorous lower and upper bounds. Numerical dimensions are shown separately and never silently promoted to rigorous lower bounds. Unresolved grid cells show `Conj. k` and `Num. k` badges when available. If their values agree, only `Conj. k` is shown; proved maxima and proved exclusions omit both badges. The detail panel retains the paper’s Figure 2 values and numerical reports, with confirmed, attained-but-open, or unresolved status. All 33 applicable paper entries, including zero dimensions, remain included. Filters select qubit number, evidence, paper conjectures or cells with numerical reports.
+The grid covers n = 1–26 and selected larger cases up to n = 100, with orders t = 1–12. It is indexed by qubit number n and anticoherence order t. A single value is a proved maximum; an interval gives rigorous lower and upper bounds. Numerical dimensions are shown separately and never silently promoted to rigorous lower bounds. Unresolved grid cells show `Conj. k` and `Num. k` badges when available. If their values agree, only `Conj. k` is shown; proved maxima and proved exclusions omit both badges. The detail panel retains the paper’s Figure 2 values and numerical reports, with confirmed, attained-but-open, or unresolved status. All 33 applicable paper entries, including zero dimensions, remain included. Filters select qubit number, evidence, paper conjectures or cells with numerical reports.
 
 Select a cell to inspect a representative subspace, its exact orthonormal Dicke basis or numerical basis, the orthogonality and cross-reduction checks, exact reconstruction weights and phases when supplied, and the supporting proof/source records. Floating-point checks of decimal components are labelled separately from exact certificates. Numerical source vectors are normalized individually and are only approximately orthogonal to the reported accuracy. Every vector in an AC subspace must be anticoherent: checking the individual basis vectors alone is insufficient. The complete condition is `R_t(|u_a><u_b|) = δ_ab I/(t+1)`.
 
@@ -11,6 +11,14 @@ Each attached basis vector can be viewed on an interactive Majorana sphere with 
 `data/catalogue.json` is the downloadable dataset; `data/catalogue.js` contains the same records for direct local-file use. The selected-record download includes its representative basis and proof records. Links such as `#n=7&t=2&subspace=...` preserve the selected parameter pair and representative.
 
 Scientific provenance and reproducible calculations are linked from the catalogue's sources, proof records and accompanying research files. The site is ready for static hosting, including GitHub Pages.
+
+## Exact dimension maxima from packing and MacWilliams bounds
+
+Exact bases attain dimension four at (21, 2), five at (25, 2), two at
+(21, 3) and three at (24, 3). The MacWilliams transform and time reversal
+exclude every plane in 27 cases at orders six through twelve, up to
+(100, 12). An exact algebraic state spans a line in each case.
+[Proof and arithmetic verifiers](research/macwilliams-maxima/README.md)
 
 ## Thirteen qubits: maximum pure-state order is three
 

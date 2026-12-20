@@ -3,7 +3,7 @@
 No Julia is executed. Exact witnesses and numerical reports remain distinct.
 """
 from pathlib import Path
-import json,math,hashlib,html,csv,copy,importlib.util,re
+import json,math,hashlib,html,csv,copy,importlib.util,re,runpy
 import numpy as np
 import sympy as s
 from majorana_coordinates import coordinates
@@ -111,6 +111,16 @@ for st in spaces:
   source=read('research/n19-t4/basis.json');st['label']=source['label'];st['notes']=source['notes'];st['references']+=source['references'];st['derivationLatex']=source['derivationLatex'];st['exactCertificate']='research/n19-t4/basis.json'
   st['basis'][0]['stateLatex']=source['basis'][0]['stateLatex'];st['basis'][0]['coefficientDefinitionLatex']=source['basis'][0]['coefficientDefinitionLatex']
 analytical_ids=set();analytical_numbers=set(range(1,25))|{st['n'] for st in spaces}
+new_numbers={31,32,40,41}
+analytical_numbers |= new_numbers
+first_order_constructor=runpy.run_path(str(ROOT/'research/analytical-constructions/construct_t1.py'))
+for n in sorted(new_numbers):
+ constructor=first_order_constructor['central_odd' if n%6 in (1,3) else 'reflection_pairs']
+ st=constructor(n)
+ add(st['id'],n,1,st['dimension'],st['label'],[v['coefficients'] for v in st['basis']],
+     [v['exactCoefficients'] for v in st['basis']],
+     [{'label':'Analytical construction and exact proof','url':'research/analytical-constructions/index.html'}])
+ analytical_ids.add(st['id'])
 for family in ['t1','t2']:
  for st in read('research/analytical-constructions/'+family+'-bases.json')['subspaces']:
   if st['n'] not in analytical_numbers:continue
@@ -362,6 +372,34 @@ for st in survey['candidates']:
      notes='High-accuracy numerical candidate from the N=21–24 survey. All ordered cross reductions are independently checked from the saved decimal components. This does not provide an exact existence certificate or prove global optimality.',
      verification={'acceptanceThreshold':1e-10,'independentPrecisionDigits':80,'independentCrossReductionError':check['maxCrossReductionFrobenius'],'method':'Independent normalized-Dicke splitting at 80 decimal digits for every ordered cross reduction through the stated order.'})
  spaces[-1]['numericalSurveySource']='research/n21-24-numerical/'+st['groupSummary']
+new_results=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
+new_proof=new_results['PROOF']
+maxima=new_results['EXACT_MAXIMA']
+new_plane_exclusions=new_results['bounds']()
+new_basis_ids=set()
+companion_geometry=ROOT.parent/'anticoherent-state-catalogue/data/majorana.json'
+extended_geometry=json.loads(companion_geometry.read_text())['records'] if companion_geometry.is_file() else {}
+for st in new_results['records']():
+ if st['n']==33:
+  continue  # This witness is included in the companion pure-state catalogue.
+ n,t,k=st['n'],st['t'],st['k']
+ known=None
+ if n>42:
+  geometry=extended_geometry.get(f'algebraic-n{n}-t{t}-liege')
+  if geometry:known=[geometry]
+ add(st['id'],n,t,k,'Certified algebraic '+('AC line' if k==1 else 'Dicke basis'),st['rows'],None,
+     [{'label':'Rational isolating-box certificate and proof','url':st['certificate']},
+      {'label':'Proof and reproduction instructions','url':new_results['PATH']+'README.md'}],
+     notes='The linked rational system defines an exact algebraic basis. The displayed amplitudes and constellations render the centre of its isolating box.',
+     known=known)
+ saved=spaces[-1]
+ saved.update(evidence='exact',exactnessKind='isolated-algebraic-root',exactCertificate=st['certificate'],
+              algebraicDefinition=st['definition'],derivationLatex=st['formula'])
+ saved['verification'].update(exact=True,method='Exact rational contraction and every ordered Dicke cross reduction.')
+ for i,b in enumerate(saved['basis'],start=1):
+  b['stateLatex']=r'|u_{'+str(i)+r'}\rangle=\sum_{r=0}^{'+str(n)+r'}c_{r,'+str(i)+r'}|D_{'+str(n)+r'}^{(r)}\rangle'
+  b.update(implicitAlgebraicDefinition=st['definition'],evidence='Numerical rendering of a certified algebraic basis vector.')
+ new_basis_ids.add(st['id'])
 cache_path.write_text(json.dumps(cache,indent=2)+'\n')
 
 proofs=[{'id':'cross-condition','title':'Certifying a whole AC subspace','summary':'Every ordered pair of basis vectors must obey the cross reduced-state identity. Testing the individual vectors alone is insufficient.','formulaLatex':r'\operatorname{Tr}_{N-t}(|u_a\rangle\langle u_b|)=\delta_{ab}\frac{I_{\mathrm{Sym}^t}}{t+1}', 'bodyHtml':'<p>For an orthonormal basis, expanding an arbitrary normalized superposition proves the condition sufficient. Polarization of the diagonal reduced-state identity proves it necessary. Equivalently, '+plain_math(r'B^\dagger T_{LM}B=0')+' for every rank '+plain_math(r'1\le L\le t')+'.</p>','references':[ref(3,'10–12')]}]
@@ -507,7 +545,7 @@ proofs.extend([
   'references':[{'label':'Short proof and attaining state','url':'research/n18-t4/index.html'},{'label':'Complete LaTeX proof','url':'research/n18-t4/proof.tex'},{'label':'Independent exact upper verification','url':'research/n18-t4/independent-verification.json'},{'label':'Exact lower-bound verification','url':'research/n18-t4/witness-verification.json'}]}
 ])
 proofs.extend([{'id': 'third-order-spin5half-inertia', 'title': 'Third-order bound from auxiliary spin five-halves', 'summary': 'A cubic spin coupling proves 6k≤N−4 for every N≥19 and AC order at least three.', 'formulaLatex': '6K(N,t)\\le N-4\\qquad(N\\ge19,\\ t\\ge3)', 'bodyHtml': '<p>Set <span data-tex="j=N/2"></span> and <span data-tex="X=\\mathbf J\\cdot\\mathbf S"></span> with auxiliary spin <span data-tex="5/2"></span>. The cubic <span data-tex="F_j(X)=-(2X+3j+8)(2X-3j+5)(2X-5j)"></span> has normalized trace <span data-tex="c_j=20j(j-9)(2j-1)/3&gt;0"></span> on this domain.</p><p>The centered operator <span data-tex="W=F_j(X)-c_jI"></span> has zero physical partial trace and is positive only in total spin <span data-tex="j-5/2"></span>, of dimension <span data-tex="N-4"></span>. Every other sector is strictly negative. Third-order AC makes its compression to <span data-tex="\\mathcal C\\otimes V_{5/2}"></span> vanish. Projection into the positive sector is injective on this <span data-tex="6k"></span>-dimensional space, proving the bound for arbitrary complex subspaces.</p>', 'references': [{'label': 'Analytical theorem and exact physical checks', 'url': 'research/t3-spin5half-inertia/index.html'}, {'label': 'Full LaTeX proof', 'url': 'research/t3-spin5half-inertia/proof.tex'}, {'label': 'Independent physical verification', 'url': 'research/t3-spin5half-inertia/independent-verification.json'}]}, {'id': 'n20-sixth-order-exclusion', 'title': 'Twenty qubits: maximum pure AC order is five', 'summary': 'An exact three-copy matrix-positivity certificate excludes every pure sixth-order AC state.', 'formulaLatex': 'K(20,t)=0\\quad(t\\ge6),\\qquad t_{\\max}(20)=5', 'bodyHtml': '<p>A hypothetical sixth-order state supplies a positive trace-one invariant three-copy moment <span data-tex="X"></span> on <span data-tex="\\operatorname{Sym}^3(V_{10})"></span>, of dimension 1771. Its 29 spin sectors give 108 real symmetric multiplicity coordinates. Vanishing multipoles impose 95 selected physical contraction equations.</p><p>An exact rational combination gives <span data-tex="0=\\operatorname{Tr}X+\\sum_J\\operatorname{Tr}(C_Jx_J)"></span>, where <span data-tex="x_J\\succeq0"></span> are the rescaled physical moment matrices and every <span data-tex="C_J\\succ0"></span>. The right side is at least one, a contradiction. The independent verifier reconstructs the full representation, every selected equation and trace, and all 61 positive rational factorization pivots.</p><p>This covers arbitrary complex states. The existing exact fifth-order Julia-source witness therefore has globally maximum pure AC order five; all higher orders are excluded by nesting.</p>', 'references': [{'label': 'Proof and exact certificate', 'url': 'research/n20-t6/index.html'}, {'label': 'Complete LaTeX proof', 'url': 'research/n20-t6/proof.tex'}, {'label': 'Independent exact verification', 'url': 'research/n20-t6/independent-verification.json'}]}])
-numbers=sorted(set(range(1,25))|{st['n'] for st in spaces});orders=list(range(1,8));# Independently audited size-specific fourth-order exclusions.
+numbers=sorted(set(range(1,25))|{st['n'] for st in spaces});orders=list(range(1,13));# Independently audited size-specific fourth-order exclusions.
 for n in [19,20]:
  report=read(f"research/n{n}-t4/exclusion/independent-verification.json")
  assert report["passed"]
@@ -515,10 +553,11 @@ proofs.extend([{'id': 'n19-third-order-maximum', 'title': '19 qubits: third-orde
 import pi_codes
 pi_pairs=pi_codes.certified_pairs()
 proofs.extend(pi_codes.proof_records(plain_math))
+proofs.append(new_results['proof_record'](plain_math))
 entries=[]
 for n in numbers:
  for t in orders:
-  if t>n:continue
+  if t>n or (n>42 and (n,t) not in maxima) or (n<=42 and t>8):continue
   available=[st for st in spaces if st['n']==n and st['t']>=t]
   exact=[st for st in available if st['evidence']=='exact'];num=[st for st in available if st['evidence']=='numerical']
   lower=max([st['dimension'] for st in exact],default=0)
@@ -686,6 +725,20 @@ for n in numbers:
    notes='An exact state spans a line. A rational MacWilliams certificate excludes every AC plane.'
   if n==35 and 3<=t<=5:
    notes='An exact fifth-order state supplies a one-dimensional subspace for this order. The maximum remains open.'
+  plane_threshold=min((order for size,order in new_plane_exclusions if size==n),default=None)
+  if plane_threshold is not None and t>=plane_threshold:
+   upper=min(upper,1)
+   pids.insert(0,new_proof)
+   code_bounds['shadowMacWilliamsUpper']=1
+   if upper==1:notes='Exact MacWilliams and time-reversal inequalities exclude every AC plane.'
+  if (n,t) in maxima:
+   assert lower==upper==maxima[n,t],(n,t,lower,upper)
+   pids=[new_proof]+[pid for pid in pids if pid!=new_proof]
+   notes=('An exact algebraic basis attains the auxiliary-spin upper bound.' if n<=25 else
+          'An exact algebraic line attains the dimension-one upper bound proved by MacWilliams and time-reversal inequalities.')
+  elif any(st['id'] in new_basis_ids and st['dimension']==lower for st in exact):
+   if new_proof not in pids:pids.append(new_proof)
+   if lower<upper:notes=f'An exact algebraic basis proves dimension at least {lower}. The rigorous upper bound is {upper}.'
   assert lower<=upper,(n,t,lower,upper)
   assert report<=upper or upper==0 and report==0,(n,t,report,upper)
   entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
@@ -705,7 +758,7 @@ caveats += [c['issue'] for c in julia['sourceCaveats']]
 caveats += [f"{st['sourceFunction']} returns {st['shapeError']['actual']} components per vector instead of {st['shapeError']['expected']}; it is excluded from the displayed witnesses." for st in numeric if 'shapeError' in st]
 caveats=[c.replace('At j3,','At j = 3,').replace('At j10, κ4','At j = 10, κ = 4').replace('literal k2=5/3','literal k₂ = 5/3').replace('has14','has 14').replace('requires13','requires 13').replace('Eq13','Eq. 13').replace('Eq14','Eq. 14').replace('Eq47','Eq. 47').replace('Eq48','Eq. 48') for c in caveats]
 caveats += ['Numerical cross-reduction errors are matrix Frobenius norms. They need not equal the purity-based errors mentioned in the Julia comments.','A Majorana constellation and its symmetry label belong to an individual basis vector. They are not invariants of the subspace or of a change of basis.']
-data={'schemaVersion':1,'compiledDate':'2026-12-20','title':'Anticoherent subspaces','scope':'Qubit numbers N=1–26, with selected constructions at N=35,42; orders t=1–7. Rigorous dimension intervals use exact witnesses and proved upper bounds. The paper’s proposed maxima are labelled as conjectures; numerical reports do not establish existence or maximality.','numbers':numbers,'orders':orders,'entries':entries,'subspaces':spaces,'proofs':proofs,'sources':[{'id':'pra2025',**paper['source'],'authors':', '.join(paper['source']['authors']),'localSource':'references/PRA111_022435(2025).pdf','localUrl':'references/PRA111_022435(2025).pdf','notes':'Definitions, existence examples, numerical survey and general constructions; source cautions documented below.'},{'id':'acliege','title':'ACLiege: explicit states and AC subspaces','authors':'John Martin; contributor attributions retained in the source','year':2026,'url':'references/ACLiege.jl','localUrl':'references/ACLiege.jl','notes':'Supplied Julia file, parsed as restricted mathematical expressions without executing Julia.'}],'sourceCaveats':caveats,'validation':{'exactSubspaces':sum(st['evidence']=='exact' for st in spaces),'numericalSubspaces':sum(st['evidence']=='numerical' for st in spaces),'entries':len(entries),'exactMaxima':sum(e['status']=='proven' for e in entries),'provedEmpty':sum(e['status']=='impossible' for e in entries),'ranges':sum(e['status']=='range' for e in entries)}}
+data={'schemaVersion':1,'compiledDate':'2026-12-20','title':'Anticoherent subspaces','scope':'Qubit numbers N=1–26 and selected larger cases through N=100. Orders t=1–12. Rigorous dimension intervals use exact witnesses and proved upper bounds. The paper’s proposed maxima are labelled as conjectures; numerical reports do not establish existence or maximality.','numbers':numbers,'orders':orders,'entries':entries,'subspaces':spaces,'proofs':proofs,'sources':[{'id':'pra2025',**paper['source'],'authors':', '.join(paper['source']['authors']),'localSource':'references/PRA111_022435(2025).pdf','localUrl':'references/PRA111_022435(2025).pdf','notes':'Definitions, existence examples, numerical survey and general constructions; source cautions documented below.'},{'id':'acliege','title':'ACLiege: explicit states and AC subspaces','authors':'John Martin; contributor attributions retained in the source','year':2026,'url':'references/ACLiege.jl','localUrl':'references/ACLiege.jl','notes':'Supplied Julia file, parsed as restricted mathematical expressions without executing Julia.'}],'sourceCaveats':caveats,'validation':{'exactSubspaces':sum(st['evidence']=='exact' for st in spaces),'numericalSubspaces':sum(st['evidence']=='numerical' for st in spaces),'entries':len(entries),'exactMaxima':sum(e['status']=='proven' for e in entries),'provedEmpty':sum(e['status']=='impossible' for e in entries),'ranges':sum(e['status']=='range' for e in entries)}}
 data['sources'].append({'id':'molien2017','title':'Anticoherent Subspaces','authors':'Rajesh Pereira and Connor Paul-Paddock','year':2017,'url':'https://arxiv.org/abs/1610.05841','notes':'Section 3: invariant-polynomial constructions. The catalogue independently verifies all new bases and uses separate upper bounds for maximality.'})
 data['sources'].append(pi_codes.SOURCE)
 data['validation']['molienSubspaces']=len(molien_ids)

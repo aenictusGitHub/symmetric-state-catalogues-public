@@ -16,6 +16,16 @@ A general rational construction and proof are given in [the exact-order research
 
 The highest primary Julia/website order at each size is labelled **Conj. max** unless exact attainment and a global upper bound establish **Proved max**. These labels concern the maximum order at the qubit number; each representative retains its own exact or numerical evidence. Lower-order and superseded library states are not marked as current global maxima.
 
+## Certified witnesses from the Liège library
+
+The catalogue includes 29 new exact algebraic witnesses through order
+twelve. Each witness is defined by a rational isolating box. The proof
+verifies the reduced-state identities, and the displayed coefficients
+approximate the centre of the box. The companion AC-subspace catalogue
+uses 27 of these witnesses to attain dimension one at a specified order.
+[Proof and certificates](../ac-subspace-catalogue/research/macwilliams-maxima/README.md)
+· [van Meer et al., equation (77)](https://arxiv.org/pdf/2612.19024v1#page=24)
+
 ## Evidence
 
 The original core at n=2–12, t=1–6 comprises 26 exact existence results and 30 proved exclusions. The expanded table contains exact witnesses, numerical witnesses, proved exclusions and unresolved cells. A failed numerical search is never treated as a proof of impossibility.

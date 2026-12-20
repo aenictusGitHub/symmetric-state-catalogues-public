@@ -18,6 +18,15 @@ We use [van Meer, Visnevskyi, Bond, Minář, Ozols and Safavi-Naini, *Optimal bo
 
 The [two rank-two exclusions](ac-subspace-catalogue/research/pi-codes/proof.pdf) and [two-copy bounds for 31–100 qubits](anticoherent-state-catalogue/research/casimir/index.html) were derived for these catalogues. They include exact verification files. The definitions in the [sector](symmetric-sector-catalogue/index.html#definitions) and [purity](reduced-purity-catalogue/index.html#definitions) catalogues give complementary consistency checks.
 
+## Exact AC subspace maxima
+
+The AC-subspace catalogue now records 31 additional exact dimensions, and
+the pure-state catalogue adds 29 certified algebraic witnesses. The
+[proof, certificates and verification scripts](ac-subspace-catalogue/research/macwilliams-maxima/README.md)
+document the attaining bases and the upper bounds. The plane exclusions
+combine the spin-tensor MacWilliams transform with the positivity of
+time-reversal weights. [van Meer et al., equation (77)](https://arxiv.org/pdf/2612.19024v1#page=24)
+
 ## Viewing locally
 
 Clone or download this repository, then open `index.html` in a browser. Alternatively run `python3 -m http.server 8000` from the repository directory and visit `http://localhost:8000`.

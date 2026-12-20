@@ -158,6 +158,55 @@ proof_by_id={p['id']:p for p in proofs}
 MAX_N=read('research/library42/config.json')['maxQubits']
 MAX_ORDER=next(t for t in range(1,MAX_N+2) if ((t//2+1)**2 if t%2==0 else (t//2+1)*(t//2+2))>MAX_N)
 core=list(range(1,MAX_N+1));states=witnesses['states'];extended=[];entries=[]
+
+new_root = ROOT.parent/'ac-subspace-catalogue/research/macwilliams-maxima'
+new_results = runpy.run_path(str(new_root/'representatives.py'))
+new_path = '../ac-subspace-catalogue/'+new_results['PATH']
+proof_id = new_results['EXISTENCE']
+proof = {
+    'id':proof_id,
+    'title':'Exact algebraic witnesses from the Liège library',
+    'summary':'A rational contraction certifies the indicated order for each of seven algebraic states.',
+    'formulaLatex':r'\rho_t=I_{\mathrm{sym},t}/(t+1)',
+    'bodyHtml':math_body(r'<p>Each witness is the unique root of a rational quadratic system in an explicit isolating box. Exact row reduction checks that the defining equations imply every normalized Dicke reduced-matrix entry.</p>'),
+    'references':[{'title':'Proof and reproduction instructions','url':new_path+'README.md'},
+                  {'title':'Rational witness data','url':new_path+'witnesses.json'}],
+    'kind':'exact algebraic existence',
+}
+proofs.append(proof)
+proof_by_id[proof_id] = proof
+for state in new_results['records']():
+    if state['k']!=1:
+        continue
+    n,t=state['n'],state['t']
+    state_id=f"algebraic-n{n}-t{t}-liege"
+    coefficients=state['rows'][0]
+    seed=next(st for st in states if st['id']==state['seed'])
+    geometry={}
+    if n>42 and seed.get('majoranaPoints'):
+        # The geometry builder verifies reconstruction against the certified centre.
+        geometry={'majoranaPoints':seed['majoranaPoints'],'partition':seed['partition']}
+    definition=dict(state['definition'],certificate=new_path+'witnesses.json')
+    states.append({
+        'id':state_id,'n':n,'achievedOrder':t,'witnessesOrders':list(range(1,t+1)),
+        'label':f'Certified algebraic witness through AC order {t}',
+        'status':'proven-existence',
+        'stateLatex':r'|\psi\rangle=\sum_{r=0}^{'+str(n)+r'}c_{r1}|D_{'+str(n)+r'}^{(r)}\rangle,\quad '+state['formula'],
+        'support':[r for r,z in enumerate(coefficients) if any(z)],
+        'coefficients':coefficients,
+        **geometry,
+        'implicitAlgebraicDefinition':definition,
+        'coefficientConvention':'Normalized Dicke basis. The coefficient parameters are given by the isolating box.',
+        'normalization':'Verified exactly by the Gram equations.',
+        'references':[{'title':'Exact witness and verifier','url':new_path+'README.md'},
+                      {'title':'Rational coordinate box','url':new_path+'witnesses.json'},
+                      {'title':'Liège numerical starting state','url':f'index.html#n={n}&t={t}&state={state["seed"]}'}],
+        'provenance':'Exact algebraic construction from a Liège library starting state.',
+        'notes':'The displayed Dicke coefficients approximate the centre of the isolating box.',
+        'verification':{'exactAC':True,'exactNormalization':True,'method':'Rational contraction and exact Dicke partial trace identities.',
+                        'reductions':[{'t':q,'identityVerified':True,'frobeniusDistanceSquared':'0','purity':f'1/{q+1}'} for q in range(1,t+1)]},
+    })
+
 # Preserve the public site's Dicke formula formatting when rebuilding.
 simplifier=ROOT.parent/'scripts/simplify_state_formulas.py'
 if simplifier.exists():
@@ -294,7 +343,7 @@ data={'schemaVersion':'1.0','title':'Pure anticoherent symmetric states','compil
  {'title':'Order one at every size','text':'For every n ≥ 2, the GHZ / spin-cat state is first-order anticoherent.','formulaLatex':r'|\psi_n\rangle=\frac{|D_n^{(0)}\rangle+|D_n^{(n)}\rangle}{\sqrt2}'},
  {'title':'Order three for every even n ≥ 8','text':'The support gaps remove all off-diagonal moments through rank three; symmetric weights give the required diagonal moments.','formulaLatex':r'|\psi_n\rangle=\sqrt{\frac{n+2}{6n}}\bigl(|D_n^{(0)}\rangle+|D_n^{(n)}\rangle\bigr)+\sqrt{\frac{2(n-1)}{3n}}|D_n^{(n/2)}\rangle','references':[{'file':'PRA92_052333(2015).pdf','page':9,'location':'Eq. (48)'}]},
  {'title':'Every fixed order eventually occurs','text':'The constructive quadrature argument proves existence for sufficiently large n at every fixed t. Its restricted search thresholds are not minimal universal thresholds.','references':[{'file':'PRA92_052333(2015).pdf','page':10,'location':'Sec. VI; proof continues on PDF p.11'}]}
- ],'validation':{'exactWitnessCount':sum(s.get('status')!='numerical' for s in states),'numericalWitnessCount':sum(s.get('status')=='numerical' for s in states),'coreEntryCount':len(entries),'entryCount':len(entries),'coreStatusCounts':dict(Counter(e['status'] for e in entries)),'method':'Exact constructions use symbolic reduced-state checks or rational contraction certificates for their algebraic defining equations. Two- through six-copy positivity certificates use exact rational arithmetic or validated outward-rounded interval bounds with independent verification. Cross-catalogue rectangular-tensor theorems and the sixteen-qubit equality obstruction are included. Library coefficients are independently checked at 100-digit precision from saved 85-digit components; their AC evidence remains numerical.'}}
+ ],'validation':{'exactWitnessCount':sum(s.get('status')!='numerical' for s in states),'numericalWitnessCount':sum(s.get('status')=='numerical' for s in states),'coreEntryCount':len(entries),'entryCount':len(entries),'coreStatusCounts':dict(Counter(e['status'] for e in entries)),'method':'Exact constructions use symbolic reduced-state checks or rational contraction certificates for their algebraic defining equations. Two- through six-copy positivity certificates use exact rational arithmetic or validated outward-rounded interval bounds with independent verification. Cross-catalogue rectangular-tensor theorems and the sixteen-qubit equality obstruction are included. The numerical library entries are independently checked at 100-digit precision from saved 85-digit components.'}}
 
 # Compare published record strengths at fixed cardinality. This metadata is
 # separate from all AC witnesses, exclusions, and proposed-maximum records.

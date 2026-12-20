@@ -50,7 +50,8 @@ function session(name,withCoordinates=true){
    const body=env.elements.get('design-comparison-body').innerHTML;
    assert(body.includes('true maxima are not proved to differ'),'comparison does not claim unequal true maxima');
    assert(body.includes('https://neilsloane.com/sphdesigns/index.html'),'comparison links primary benchmark');
-   assert(body.includes('Numerical record; rigorous bounds 7–15')&&body.includes('Numerical record; rigorous bounds 9–16'),'numerical AC record bounds remain distinct');
+   assert(body.includes('Exact state; maximum 11–15'),'N=87 has exact order-eleven attainment and open maximality');
+   assert(body.includes('Numerical record; rigorous bounds 9–16'),'N=94 retains numerical evidence with separate rigorous bounds');
    for(const row of comparison.rows.filter(row=>!row.ordersMatch)){
     assert(body.includes(`href="#n=${row.n}&amp;t=${row.acOrder}"`),'comparison links row maximum');
     env.changeHash(`#n=${row.n}&t=${row.acOrder}`);

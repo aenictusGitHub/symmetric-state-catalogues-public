@@ -126,7 +126,7 @@ def coordinate_fingerprint(record):
     payload['coordinateMethodVersion']=1
     return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
-def numerical_rendering_of_exact(record,exact,saved):
+def numerical_rendering_of_exact(record,exact,saved,prefer_newton=False):
     n=record['n'];support=[i for i,c in enumerate(exact) if c!=0]
     low,high=min(support),max(support);step=reduce(gcd,(r-low for r in support),0) or 1
     degree=(high-low)//step
@@ -136,7 +136,10 @@ def numerical_rendering_of_exact(record,exact,saved):
             z=s.N((-1)**r*s.sqrt(s.binomial(n,r))*exact[r],100)
             values[(r-low)//step]=mp.mpc(str(s.re(z)),str(s.im(z)))
         values=[v/values[-1] for v in values]
-        try:roots=mp.polyroots(list(reversed(values)),maxsteps=1000,extraprec=100)
+        try:
+            if prefer_newton:
+                raise ValueError('Refine the floating-point roots directly')
+            roots=mp.polyroots(list(reversed(values)),maxsteps=1000,extraprec=100)
         except (mp.libmp.libhyper.NoConvergence,ValueError,ZeroDivisionError):
             guesses=np.roots(np.array([complex(v) for v in reversed(values)]))
             roots=[];derivative=[j*values[j] for j in range(1,len(values))]
@@ -184,6 +187,16 @@ def coordinates(record):
           'evidence':f"Certified algebraic witness of AC order {record['achievedOrder']}. The plotted coordinates approximate the certified state's isolating-box centre." if implicit else f"Numerical library representative, reported AC order {record['achievedOrder']}. Reduced-state residuals are checked from the saved 85-digit components. This is not an exact AC or optimality proof.",
           'coordinateMethod':'Imported audited refined Majorana points, independently reconstructed against the displayed Dicke vector.',
           'diagnostics':{'coefficientSource':'Approximation to the certified algebraic root; browser coefficients rounded' if implicit else 'Saved 85-digit numerical library state; browser coefficients rounded','squareFreeFactorizationExact':False,'projectiveDickeReconstructionError':error,'exactFormulaVsSavedCoefficientsError':0.,'maxUnitSphereError':max(abs(sum(p[k]**2 for k in ['x','y','z'])-1) for p in points),'noNumericalRootClustering':True}}
+    if record.get('implicitAlgebraicDefinition') and exact is None:
+        # The exact algebraic state is defined by a box. Render the decimal
+        # centre with high-precision roots and a checked reconstruction.
+        centre = [s.Rational(str(c.real))+s.I*s.Rational(str(c.imag)) for c in saved]
+        result = numerical_rendering_of_exact(record, centre, saved, prefer_newton=True)
+        result['evidence'] = f"Certified algebraic witness of AC order {record['achievedOrder']}. The plotted coordinates approximate the centre of its isolating box."
+        result['coordinateMethod'] = 'High-precision roots of the isolating-box centre with polynomial reconstruction.'
+        result['multiplicityEvidence'] = 'Numerical rendering of the isolating-box centre.'
+        result['diagnostics']['coefficientSource'] = 'Displayed isolating-box centre'
+        return result
     if record.get('majoranaCoordinatePolicy')=='numeric-roots-retain-explicit-poles':
         assert exact is not None
         return numerical_rendering_of_exact(record,exact,saved)

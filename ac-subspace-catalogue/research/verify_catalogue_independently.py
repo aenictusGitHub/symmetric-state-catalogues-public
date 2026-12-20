@@ -107,6 +107,10 @@ def main():
  raw=(ROOT/'data/catalogue.json').read_bytes();data=json.loads(raw)
  import runpy
  runpy.run_path(str(ROOT/'research/pi-codes/verify.py'),run_name='__main__')
+ updates=runpy.run_path(str(ROOT/'research/macwilliams-maxima/representatives.py'))
+ update_bases={row['id']:row for row in updates['records']()}
+ plane_exclusions=updates['bounds']()
+
  n12_exclusion=verify_n12_exclusion()
  spec=importlib.util.spec_from_file_location('n9_exact_wedge_exclusion',ROOT/'research/n9-t2/verify.py')
  n9_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(n9_module)
@@ -243,7 +247,16 @@ def main():
     assert b['points']==algebraic_geometry[b['id']]['points']
     assert b['geometryVerification']==algebraic_geometry[b['id']]['diagnostics']
   check=numerical(rows,n,t);assert check['rank']==k
-  if rec['evidence']=='exact':
+  if rec['id'] in update_bases:
+   source=update_bases[rec['id']]
+   assert rec['evidence']=='exact' and (n,t,k)==(source['n'],source['t'],source['k'])
+   assert rows==source['rows'] and rec['algebraicDefinition']==source['definition']
+   assert check['orthonormalityError']<1e-8 and check['maxCrossReductionFrobeniusError']<1e-8
+   count=k*k*(t+1)**2
+   scalar_count+=count
+   exact.append({'id':rec['id'],'n':n,'t':t,'dimension':k,'orthonormal':True,
+                 'allOrderedCrossEntriesExactlyVerified':True,'scalarEntriesChecked':count})
+  elif rec['evidence']=='exact':
    assert all(len(b.get('exactCoefficients',[]))==n+1 for b in rec['basis'])
    expressions=[b['exactCoefficients'] for b in rec['basis']]
    parameters={};center={}
@@ -467,6 +480,11 @@ def main():
    assert entry['piCodeBound']['macWilliamsUpper']==1 and 'pi-macwilliams' in entry['proofIds']
    upper=min(upper,1)
   else:assert entry['piCodeBound']['macWilliamsUpper'] is None
+  if any(size==n and t>=order for size,order in plane_exclusions):
+   assert entry['piCodeBound']['shadowMacWilliamsUpper']==1
+   assert updates['PROOF'] in entry['proofIds']
+   upper=min(upper,1)
+  else:assert 'shadowMacWilliamsUpper' not in entry['piCodeBound']
   purecell=pure_entries.get((n,t));pureproof=None
   if purecell and purecell['status']=='impossible':upper=0;pureproof='pure-'+purecell['proofId'];assert pureproof in entry['proofIds'];zero_exclusions+=1
   assert entry['lower']==lower and entry['upper']==upper and lower<=upper,(entry['id'],lower,upper,entry['lower'],entry['upper'])
@@ -488,7 +506,9 @@ def main():
   if expected_status=='proven':positive_tight+=1
   entrychecks.append({'id':entry['id'],'lower':lower,'upper':upper,'status':expected_status,'numericEvidenceExcludedFromLowerBound':True,'schmidtUpper':schmidt,'tensorGramUpper':gram,'pureExclusion':pureproof})
  assert len({(e['n'],e['t']) for e in data['entries']})==len(data['entries'])
- assert {(e['n'],e['t']) for e in data['entries']}=={(n,t) for n in data['numbers'] for t in data['orders'] if t<=n}
+ expected_pairs={(n,t) for n in data['numbers'] if n<=42 for t in data['orders'] if t<=min(n,8)}
+ expected_pairs.update((n,t) for n,t in updates['EXACT_MAXIMA'] if n>42)
+ assert {(e['n'],e['t']) for e in data['entries']}==expected_pairs
  local_reference_paths=set()
  for group in [data['subspaces'],data['entries'],data['proofs']]:
   for obj in group:
@@ -502,7 +522,7 @@ def main():
  n20=next(e for e in data['entries'] if (e['n'],e['t'])==(20,2))
  assert (n20['lower'],n20['upper'],n20['status'])==(4,4,'proven')
  assert 'algebraic-n20-k4-t2' in n20['subspaceIds']
- for n,lower,upper in [(22,3,5),(24,5,5),(35,5,8),(42,6,9)]:
+ for n,lower,upper in [(22,4,5),(24,5,5),(35,5,8),(42,6,9)]:
   cell=next(e for e in data['entries'] if (e['n'],e['t'])==(n,2))
   assert (cell['lower'],cell['upper'])==(lower,upper)
   assert 'general-second-order-constructions' in cell['proofIds']
