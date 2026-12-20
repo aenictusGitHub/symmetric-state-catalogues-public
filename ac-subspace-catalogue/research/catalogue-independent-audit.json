@@ -1,16 +1,16 @@
 {
   "passed": true,
-  "catalogueSha256": "8b3b961a0fae837f567f3b97a3ae4c155e07057ae8b064bf3445c5b549875c6d",
-  "exactSubspacesChecked": 139,
+  "catalogueSha256": "ea25058addf8980f545e5af8d1e15d7a5f0673846bf2b13700a05c3d83655350",
+  "exactSubspacesChecked": 194,
   "numericalSubspacesChecked": 38,
-  "individualBasisVectorsChecked": 493,
-  "entriesChecked": 161,
+  "individualBasisVectorsChecked": 642,
+  "entriesChecked": 250,
   "paperWitnessesAssociated": 53,
-  "uniqueLocalReferencePathsChecked": 194,
-  "exactCrossMatrixElementsChecked": 9622,
+  "uniqueLocalReferencePathsChecked": 216,
+  "exactCrossMatrixElementsChecked": 18189,
   "maximumExactFormulaVsSavedCoefficientError": 1.1443916996305594e-16,
-  "pureExclusionsApplied": 59,
-  "provedPositiveMaxima": 67,
+  "pureExclusionsApplied": 75,
+  "provedPositiveMaxima": 115,
   "method": "Independent exact normalized-Dicke splitting and full cross-reduction matrices; no builder functions imported. Every lower bound recomputed from exact subspaces only, each upper bound recomputed from Schmidt and tensor-Gram inequalities plus supplied pure-state exclusions, and all proof associations checked. The N=12,t=2 complement certificate is independently reconstructed with exact rational arithmetic. Spin-error saturation is also excluded whenever no integer tensor rank has the required Casimir eigenvalue. Every conjectured dimension is checked against Figure 2. The three new dimension-three examples are checked by their exact radical or rational-isolation verifiers; the exported symbolic coefficients and parameter definitions must match the certified basis exactly. The N=8 first- and second-order exclusions are rechecked exactly, including the auxiliary pure-state recoupling identities and the vectorization lift; its general even-N first-order consequence is applied only on the proved domain. The N=9 second-order exclusion is reconstructed with exact Young-symmetry contraction equations and a strictly positive diagonal identity.",
   "exactSubspaces": [
     {
@@ -608,6 +608,15 @@
       "scalarEntriesChecked": 16
     },
     {
+      "id": "line-exact-order-n35-t5",
+      "n": 35,
+      "t": 5,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 36
+    },
+    {
       "id": "line-ac-n2-t1",
       "n": 2,
       "t": 1,
@@ -851,6 +860,96 @@
       "scalarEntriesChecked": 25
     },
     {
+      "id": "line-radical-n21-t4",
+      "n": 21,
+      "t": 4,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 25
+    },
+    {
+      "id": "line-radical-n22-t5",
+      "n": 22,
+      "t": 5,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 36
+    },
+    {
+      "id": "line-octahedral-n24-t7",
+      "n": 24,
+      "t": 7,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 64
+    },
+    {
+      "id": "line-certified-algebraic-n26-t6",
+      "n": 26,
+      "t": 6,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 49
+    },
+    {
+      "id": "line-certified-algebraic-n23-t5",
+      "n": 23,
+      "t": 5,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 36
+    },
+    {
+      "id": "line-radical-n25-t5",
+      "n": 25,
+      "t": 5,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 36
+    },
+    {
+      "id": "central-three-n31-k11-t1",
+      "n": 31,
+      "t": 1,
+      "dimension": 11,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 484
+    },
+    {
+      "id": "reflection-pairs-n32-k11-t1",
+      "n": 32,
+      "t": 1,
+      "dimension": 11,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 484
+    },
+    {
+      "id": "reflection-pairs-n40-k14-t1",
+      "n": 40,
+      "t": 1,
+      "dimension": 14,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 784
+    },
+    {
+      "id": "reflection-pairs-n41-k14-t1",
+      "n": 41,
+      "t": 1,
+      "dimension": 14,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 784
+    },
+    {
       "id": "cyclic-radical-n7-k3-t1",
       "n": 7,
       "t": 1,
@@ -977,6 +1076,24 @@
       "scalarEntriesChecked": 324
     },
     {
+      "id": "central-three-n25-k9-t1",
+      "n": 25,
+      "t": 1,
+      "dimension": 9,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 324
+    },
+    {
+      "id": "reflection-pairs-n26-k9-t1",
+      "n": 26,
+      "t": 1,
+      "dimension": 9,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 324
+    },
+    {
       "id": "reflection-pairs-n35-k12-t1",
       "n": 35,
       "t": 1,
@@ -1047,15 +1164,6 @@
       "orthonormal": true,
       "allOrderedCrossEntriesExactlyVerified": true,
       "scalarEntriesChecked": 36
-    },
-    {
-      "id": "molien-octahedral-sign-n22-d1-t3",
-      "n": 22,
-      "t": 3,
-      "dimension": 1,
-      "orthonormal": true,
-      "allOrderedCrossEntriesExactlyVerified": true,
-      "scalarEntriesChecked": 16
     },
     {
       "id": "molien-octahedral-n24-d2-t3",
@@ -1263,6 +1371,393 @@
       "orthonormal": true,
       "allOrderedCrossEntriesExactlyVerified": true,
       "scalarEntriesChecked": 324
+    },
+    {
+      "id": "isolated-n21-k4-t2",
+      "n": 21,
+      "t": 2,
+      "dimension": 4,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n21-k2-t3",
+      "n": 21,
+      "t": 3,
+      "dimension": 2,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 64
+    },
+    {
+      "id": "isolated-n22-k4-t2",
+      "n": 22,
+      "t": 2,
+      "dimension": 4,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n22-k2-t3",
+      "n": 22,
+      "t": 3,
+      "dimension": 2,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 64
+    },
+    {
+      "id": "isolated-n23-k4-t2",
+      "n": 23,
+      "t": 2,
+      "dimension": 4,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n23-k2-t3",
+      "n": 23,
+      "t": 3,
+      "dimension": 2,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 64
+    },
+    {
+      "id": "isolated-n24-k3-t3",
+      "n": 24,
+      "t": 3,
+      "dimension": 3,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n25-k5-t2",
+      "n": 25,
+      "t": 2,
+      "dimension": 5,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 225
+    },
+    {
+      "id": "isolated-n26-k5-t2",
+      "n": 26,
+      "t": 2,
+      "dimension": 5,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 225
+    },
+    {
+      "id": "isolated-n31-k1-t6",
+      "n": 31,
+      "t": 6,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 49
+    },
+    {
+      "id": "isolated-n32-k1-t6",
+      "n": 32,
+      "t": 6,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 49
+    },
+    {
+      "id": "isolated-n35-k1-t6",
+      "n": 35,
+      "t": 6,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 49
+    },
+    {
+      "id": "isolated-n40-k1-t7",
+      "n": 40,
+      "t": 7,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 64
+    },
+    {
+      "id": "isolated-n41-k1-t7",
+      "n": 41,
+      "t": 7,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 64
+    },
+    {
+      "id": "isolated-n42-k1-t8",
+      "n": 42,
+      "t": 8,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 81
+    },
+    {
+      "id": "isolated-n49-k1-t8",
+      "n": 49,
+      "t": 8,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 81
+    },
+    {
+      "id": "isolated-n50-k1-t8",
+      "n": 50,
+      "t": 8,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 81
+    },
+    {
+      "id": "isolated-n51-k1-t8",
+      "n": 51,
+      "t": 8,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 81
+    },
+    {
+      "id": "isolated-n60-k1-t9",
+      "n": 60,
+      "t": 9,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 100
+    },
+    {
+      "id": "isolated-n61-k1-t9",
+      "n": 61,
+      "t": 9,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 100
+    },
+    {
+      "id": "isolated-n62-k1-t9",
+      "n": 62,
+      "t": 9,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 100
+    },
+    {
+      "id": "isolated-n63-k1-t9",
+      "n": 63,
+      "t": 9,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 100
+    },
+    {
+      "id": "isolated-n64-k1-t9",
+      "n": 64,
+      "t": 9,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 100
+    },
+    {
+      "id": "isolated-n71-k1-t10",
+      "n": 71,
+      "t": 10,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 121
+    },
+    {
+      "id": "isolated-n72-k1-t10",
+      "n": 72,
+      "t": 10,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 121
+    },
+    {
+      "id": "isolated-n73-k1-t10",
+      "n": 73,
+      "t": 10,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 121
+    },
+    {
+      "id": "isolated-n74-k1-t10",
+      "n": 74,
+      "t": 10,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 121
+    },
+    {
+      "id": "isolated-n84-k1-t11",
+      "n": 84,
+      "t": 11,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n85-k1-t11",
+      "n": 85,
+      "t": 11,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n86-k1-t11",
+      "n": 86,
+      "t": 11,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n87-k1-t11",
+      "n": 87,
+      "t": 11,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n88-k1-t11",
+      "n": 88,
+      "t": 11,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n89-k1-t11",
+      "n": 89,
+      "t": 11,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n97-k1-t12",
+      "n": 97,
+      "t": 12,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 169
+    },
+    {
+      "id": "isolated-n98-k1-t12",
+      "n": 98,
+      "t": 12,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 169
+    },
+    {
+      "id": "isolated-n99-k1-t12",
+      "n": 99,
+      "t": 12,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 169
+    },
+    {
+      "id": "isolated-n100-k1-t12",
+      "n": 100,
+      "t": 12,
+      "dimension": 1,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 169
+    },
+    {
+      "id": "isolated-n25-k3-t3",
+      "n": 25,
+      "t": 3,
+      "dimension": 3,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n25-k2-t4",
+      "n": 25,
+      "t": 4,
+      "dimension": 2,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 100
+    },
+    {
+      "id": "isolated-n26-k3-t3",
+      "n": 26,
+      "t": 3,
+      "dimension": 3,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "isolated-n26-k2-t4",
+      "n": 26,
+      "t": 4,
+      "dimension": 2,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 100
+    },
+    {
+      "id": "inequivalent-n24-k3-t3",
+      "n": 24,
+      "t": 3,
+      "dimension": 3,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
+    },
+    {
+      "id": "inequivalent-n25-k3-t3",
+      "n": 25,
+      "t": 3,
+      "dimension": 3,
+      "orthonormal": true,
+      "allOrderedCrossEntriesExactlyVerified": true,
+      "scalarEntriesChecked": 144
     }
   ],
   "numericalSubspaces": [
@@ -1999,6 +2494,16 @@
       "pureExclusion": "pure-schmidt-rank"
     },
     {
+      "id": "n8-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
+    },
+    {
       "id": "n9-t1",
       "lower": 4,
       "upper": 4,
@@ -2067,6 +2572,16 @@
       "schmidtUpper": 0,
       "tensorGramUpper": 0,
       "pureExclusion": "pure-schmidt-rank"
+    },
+    {
+      "id": "n9-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
     },
     {
       "id": "n10-t1",
@@ -2139,6 +2654,16 @@
       "pureExclusion": "pure-schmidt-rank"
     },
     {
+      "id": "n10-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
+    },
+    {
       "id": "n11-t1",
       "lower": 4,
       "upper": 4,
@@ -2207,6 +2732,16 @@
       "schmidtUpper": 0,
       "tensorGramUpper": 0,
       "pureExclusion": "pure-schmidt-rank"
+    },
+    {
+      "id": "n11-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
     },
     {
       "id": "n12-t1",
@@ -2279,6 +2814,16 @@
       "pureExclusion": "pure-schmidt-rank"
     },
     {
+      "id": "n12-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
+    },
+    {
       "id": "n13-t1",
       "lower": 5,
       "upper": 5,
@@ -2347,6 +2892,16 @@
       "schmidtUpper": 0,
       "tensorGramUpper": 0,
       "pureExclusion": "pure-schmidt-rank"
+    },
+    {
+      "id": "n13-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
     },
     {
       "id": "n14-t1",
@@ -2419,6 +2974,16 @@
       "pureExclusion": "pure-tensor-gram-even"
     },
     {
+      "id": "n14-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
+    },
+    {
       "id": "n15-t1",
       "lower": 6,
       "upper": 6,
@@ -2487,6 +3052,16 @@
       "schmidtUpper": 1,
       "tensorGramUpper": 1,
       "pureExclusion": "pure-odd-complement-rank"
+    },
+    {
+      "id": "n15-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 0,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
     },
     {
       "id": "n16-t1",
@@ -2559,6 +3134,16 @@
       "pureExclusion": "pure-n16-t6-rectangular-equality"
     },
     {
+      "id": "n16-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
+    },
+    {
       "id": "n17-t1",
       "lower": 6,
       "upper": 6,
@@ -2627,6 +3212,16 @@
       "schmidtUpper": 1,
       "tensorGramUpper": 1,
       "pureExclusion": "pure-n17-t6-complement"
+    },
+    {
+      "id": "n17-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
     },
     {
       "id": "n18-t1",
@@ -2699,6 +3294,16 @@
       "pureExclusion": "pure-n18-t6-three-copy"
     },
     {
+      "id": "n18-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
+    },
+    {
       "id": "n19-t1",
       "lower": 7,
       "upper": 7,
@@ -2767,6 +3372,16 @@
       "schmidtUpper": 1,
       "tensorGramUpper": 1,
       "pureExclusion": "pure-n19-t6-three-copy"
+    },
+    {
+      "id": "n19-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
     },
     {
       "id": "n20-t1",
@@ -2839,6 +3454,16 @@
       "pureExclusion": "pure-n20-t6-three-copy"
     },
     {
+      "id": "n20-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": null
+    },
+    {
       "id": "n21-t1",
       "lower": 8,
       "upper": 8,
@@ -2850,9 +3475,9 @@
     },
     {
       "id": "n21-t2",
-      "lower": 0,
+      "lower": 4,
       "upper": 4,
-      "status": "range",
+      "status": "proven",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 6,
       "tensorGramUpper": 5,
@@ -2860,9 +3485,9 @@
     },
     {
       "id": "n21-t3",
-      "lower": 0,
+      "lower": 2,
       "upper": 2,
-      "status": "range",
+      "status": "proven",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 4,
       "tensorGramUpper": 5,
@@ -2870,7 +3495,7 @@
     },
     {
       "id": "n21-t4",
-      "lower": 0,
+      "lower": 1,
       "upper": 2,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -2881,32 +3506,42 @@
     {
       "id": "n21-t5",
       "lower": 0,
-      "upper": 1,
-      "status": "range",
+      "upper": 0,
+      "status": "impossible",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 2,
       "tensorGramUpper": 2,
-      "pureExclusion": null
+      "pureExclusion": "pure-n21-t5-six-copy"
     },
     {
       "id": "n21-t6",
       "lower": 0,
-      "upper": 1,
-      "status": "range",
+      "upper": 0,
+      "status": "impossible",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 2,
       "tensorGramUpper": 1,
-      "pureExclusion": null
+      "pureExclusion": "pure-n21-t5-six-copy"
     },
     {
       "id": "n21-t7",
       "lower": 0,
-      "upper": 1,
-      "status": "range",
+      "upper": 0,
+      "status": "impossible",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 1,
       "tensorGramUpper": 1,
-      "pureExclusion": null
+      "pureExclusion": "pure-n21-t5-six-copy"
+    },
+    {
+      "id": "n21-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": "pure-tensor-gram-even"
     },
     {
       "id": "n22-t1",
@@ -2920,7 +3555,7 @@
     },
     {
       "id": "n22-t2",
-      "lower": 3,
+      "lower": 4,
       "upper": 5,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -2930,7 +3565,7 @@
     },
     {
       "id": "n22-t3",
-      "lower": 1,
+      "lower": 2,
       "upper": 3,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -2940,7 +3575,7 @@
     },
     {
       "id": "n22-t4",
-      "lower": 0,
+      "lower": 1,
       "upper": 2,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -2950,9 +3585,9 @@
     },
     {
       "id": "n22-t5",
-      "lower": 0,
+      "lower": 1,
       "upper": 1,
-      "status": "range",
+      "status": "proven",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 3,
       "tensorGramUpper": 2,
@@ -2961,22 +3596,32 @@
     {
       "id": "n22-t6",
       "lower": 0,
-      "upper": 1,
-      "status": "range",
+      "upper": 0,
+      "status": "impossible",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 2,
       "tensorGramUpper": 1,
-      "pureExclusion": null
+      "pureExclusion": "pure-n22-t6-four-copy"
     },
     {
       "id": "n22-t7",
       "lower": 0,
-      "upper": 1,
-      "status": "range",
+      "upper": 0,
+      "status": "impossible",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 2,
       "tensorGramUpper": 1,
-      "pureExclusion": null
+      "pureExclusion": "pure-n22-t6-four-copy"
+    },
+    {
+      "id": "n22-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": "pure-tensor-gram-even"
     },
     {
       "id": "n23-t1",
@@ -2990,7 +3635,7 @@
     },
     {
       "id": "n23-t2",
-      "lower": 0,
+      "lower": 4,
       "upper": 5,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -3000,7 +3645,7 @@
     },
     {
       "id": "n23-t3",
-      "lower": 0,
+      "lower": 2,
       "upper": 3,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -3010,7 +3655,7 @@
     },
     {
       "id": "n23-t4",
-      "lower": 0,
+      "lower": 1,
       "upper": 2,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -3020,9 +3665,9 @@
     },
     {
       "id": "n23-t5",
-      "lower": 0,
+      "lower": 1,
       "upper": 1,
-      "status": "range",
+      "status": "proven",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 3,
       "tensorGramUpper": 2,
@@ -3031,22 +3676,32 @@
     {
       "id": "n23-t6",
       "lower": 0,
-      "upper": 1,
-      "status": "range",
+      "upper": 0,
+      "status": "impossible",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 2,
       "tensorGramUpper": 1,
-      "pureExclusion": null
+      "pureExclusion": "pure-n23-t6-four-copy"
     },
     {
       "id": "n23-t7",
       "lower": 0,
-      "upper": 1,
-      "status": "range",
+      "upper": 0,
+      "status": "impossible",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 2,
       "tensorGramUpper": 1,
-      "pureExclusion": null
+      "pureExclusion": "pure-n23-t6-four-copy"
+    },
+    {
+      "id": "n23-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 0,
+      "pureExclusion": "pure-tensor-gram-even"
     },
     {
       "id": "n24-t1",
@@ -3070,9 +3725,9 @@
     },
     {
       "id": "n24-t3",
-      "lower": 2,
+      "lower": 3,
       "upper": 3,
-      "status": "range",
+      "status": "proven",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 5,
       "tensorGramUpper": 6,
@@ -3100,6 +3755,266 @@
     },
     {
       "id": "n24-t6",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 2,
+      "tensorGramUpper": 1,
+      "pureExclusion": null
+    },
+    {
+      "id": "n24-t7",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 2,
+      "tensorGramUpper": 1,
+      "pureExclusion": null
+    },
+    {
+      "id": "n24-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 1,
+      "tensorGramUpper": 1,
+      "pureExclusion": "pure-n24-t8-rectangular"
+    },
+    {
+      "id": "n25-t1",
+      "lower": 9,
+      "upper": 9,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 12,
+      "tensorGramUpper": 26,
+      "pureExclusion": null
+    },
+    {
+      "id": "n25-t2",
+      "lower": 5,
+      "upper": 5,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 8,
+      "tensorGramUpper": 6,
+      "pureExclusion": null
+    },
+    {
+      "id": "n25-t3",
+      "lower": 3,
+      "upper": 3,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 6,
+      "pureExclusion": null
+    },
+    {
+      "id": "n25-t4",
+      "lower": 2,
+      "upper": 2,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n25-t5",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n25-t6",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 2,
+      "tensorGramUpper": 1,
+      "pureExclusion": "pure-n25-t6-four-copy-ppt"
+    },
+    {
+      "id": "n25-t7",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 2,
+      "tensorGramUpper": 1,
+      "pureExclusion": "pure-n25-t6-four-copy-ppt"
+    },
+    {
+      "id": "n25-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 2,
+      "tensorGramUpper": 1,
+      "pureExclusion": "pure-n25-t6-four-copy-ppt"
+    },
+    {
+      "id": "n26-t1",
+      "lower": 9,
+      "upper": 9,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 13,
+      "tensorGramUpper": 27,
+      "pureExclusion": null
+    },
+    {
+      "id": "n26-t2",
+      "lower": 5,
+      "upper": 6,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 8,
+      "tensorGramUpper": 6,
+      "pureExclusion": null
+    },
+    {
+      "id": "n26-t3",
+      "lower": 3,
+      "upper": 3,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 6,
+      "pureExclusion": null
+    },
+    {
+      "id": "n26-t4",
+      "lower": 2,
+      "upper": 2,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 3,
+      "pureExclusion": null
+    },
+    {
+      "id": "n26-t5",
+      "lower": 1,
+      "upper": 2,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 3,
+      "pureExclusion": null
+    },
+    {
+      "id": "n26-t6",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 1,
+      "pureExclusion": null
+    },
+    {
+      "id": "n26-t7",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 2,
+      "tensorGramUpper": 1,
+      "pureExclusion": "pure-n26-t7-ppt"
+    },
+    {
+      "id": "n26-t8",
+      "lower": 0,
+      "upper": 0,
+      "status": "impossible",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 2,
+      "tensorGramUpper": 1,
+      "pureExclusion": "pure-n26-t7-ppt"
+    },
+    {
+      "id": "n31-t1",
+      "lower": 11,
+      "upper": 11,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 15,
+      "tensorGramUpper": 32,
+      "pureExclusion": null
+    },
+    {
+      "id": "n31-t2",
+      "lower": 1,
+      "upper": 7,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 10,
+      "tensorGramUpper": 8,
+      "pureExclusion": null
+    },
+    {
+      "id": "n31-t3",
+      "lower": 1,
+      "upper": 4,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 7,
+      "tensorGramUpper": 8,
+      "pureExclusion": null
+    },
+    {
+      "id": "n31-t4",
+      "lower": 1,
+      "upper": 3,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 3,
+      "pureExclusion": null
+    },
+    {
+      "id": "n31-t5",
+      "lower": 1,
+      "upper": 2,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 3,
+      "pureExclusion": null
+    },
+    {
+      "id": "n31-t6",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n31-t7",
+      "lower": 0,
+      "upper": 1,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n31-t8",
       "lower": 0,
       "upper": 1,
       "status": "range",
@@ -3109,7 +4024,77 @@
       "pureExclusion": null
     },
     {
-      "id": "n24-t7",
+      "id": "n32-t1",
+      "lower": 11,
+      "upper": 11,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 16,
+      "tensorGramUpper": 33,
+      "pureExclusion": null
+    },
+    {
+      "id": "n32-t2",
+      "lower": 1,
+      "upper": 7,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 10,
+      "tensorGramUpper": 8,
+      "pureExclusion": null
+    },
+    {
+      "id": "n32-t3",
+      "lower": 1,
+      "upper": 4,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 7,
+      "tensorGramUpper": 8,
+      "pureExclusion": null
+    },
+    {
+      "id": "n32-t4",
+      "lower": 1,
+      "upper": 3,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 3,
+      "pureExclusion": null
+    },
+    {
+      "id": "n32-t5",
+      "lower": 1,
+      "upper": 2,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 3,
+      "pureExclusion": null
+    },
+    {
+      "id": "n32-t6",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n32-t7",
+      "lower": 0,
+      "upper": 1,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n32-t8",
       "lower": 0,
       "upper": 1,
       "status": "range",
@@ -3140,7 +4125,7 @@
     },
     {
       "id": "n35-t3",
-      "lower": 0,
+      "lower": 1,
       "upper": 5,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -3150,7 +4135,7 @@
     },
     {
       "id": "n35-t4",
-      "lower": 0,
+      "lower": 1,
       "upper": 3,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -3160,7 +4145,7 @@
     },
     {
       "id": "n35-t5",
-      "lower": 0,
+      "lower": 1,
       "upper": 2,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -3170,7 +4155,7 @@
     },
     {
       "id": "n35-t6",
-      "lower": 0,
+      "lower": 1,
       "upper": 2,
       "status": "range",
       "numericEvidenceExcludedFromLowerBound": true,
@@ -3186,6 +4171,176 @@
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 3,
       "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n35-t8",
+      "lower": 0,
+      "upper": 1,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 1,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t1",
+      "lower": 14,
+      "upper": 14,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 20,
+      "tensorGramUpper": 41,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t2",
+      "lower": 1,
+      "upper": 9,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 13,
+      "tensorGramUpper": 10,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t3",
+      "lower": 1,
+      "upper": 6,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 9,
+      "tensorGramUpper": 10,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t4",
+      "lower": 1,
+      "upper": 4,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 7,
+      "tensorGramUpper": 4,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t5",
+      "lower": 1,
+      "upper": 3,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 4,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t6",
+      "lower": 1,
+      "upper": 2,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t7",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n40-t8",
+      "lower": 0,
+      "upper": 1,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 1,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t1",
+      "lower": 14,
+      "upper": 14,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 20,
+      "tensorGramUpper": 42,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t2",
+      "lower": 1,
+      "upper": 9,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 13,
+      "tensorGramUpper": 10,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t3",
+      "lower": 1,
+      "upper": 6,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 9,
+      "tensorGramUpper": 10,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t4",
+      "lower": 1,
+      "upper": 4,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 7,
+      "tensorGramUpper": 4,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t5",
+      "lower": 1,
+      "upper": 3,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 4,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t6",
+      "lower": 1,
+      "upper": 2,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t7",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n41-t8",
+      "lower": 0,
+      "upper": 1,
+      "status": "range",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 1,
       "pureExclusion": null
     },
     {
@@ -3251,10 +4406,240 @@
     {
       "id": "n42-t7",
       "lower": 1,
-      "upper": 2,
-      "status": "range",
+      "upper": 1,
+      "status": "proven",
       "numericEvidenceExcludedFromLowerBound": true,
       "schmidtUpper": 4,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n42-t8",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 3,
+      "tensorGramUpper": 1,
+      "pureExclusion": null
+    },
+    {
+      "id": "n49-t8",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n50-t8",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n51-t8",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 4,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n60-t9",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n61-t9",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n62-t9",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n63-t9",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n64-t9",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n71-t10",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n72-t10",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n73-t10",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n74-t10",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 5,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n84-t11",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n85-t11",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n86-t11",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n87-t11",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n88-t11",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n89-t11",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n97-t12",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n98-t12",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n99-t12",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
+      "tensorGramUpper": 2,
+      "pureExclusion": null
+    },
+    {
+      "id": "n100-t12",
+      "lower": 1,
+      "upper": 1,
+      "status": "proven",
+      "numericEvidenceExcludedFromLowerBound": true,
+      "schmidtUpper": 6,
       "tensorGramUpper": 2,
       "pureExclusion": null
     }
@@ -3294,7 +4679,7 @@
     "allPositiveSemidefiniteCandidatesVanish": true,
     "rankVerificationPrime": 1000003,
     "method": "Exact physical-word Young basis, rational first-leg contractions, integer nullspace checks and strictly positive diagonal certificate.",
-    "runtimeSeconds": 3.365920066833496
+    "runtimeSeconds": 3.4590978622436523
   },
   "n11FirstOrderExteriorExclusion": {
     "passed": true,
@@ -3316,7 +4701,7 @@
     "allPositiveSemidefiniteCandidatesVanish": true,
     "rankVerificationPrime": 1000003,
     "method": "Exact physical exterior-power basis, rational first-leg contractions, integer nullspace checks and strictly positive diagonal certificate.",
-    "runtimeSeconds": 1.2876808643341064
+    "runtimeSeconds": 1.3189451694488525
   },
   "n13FirstOrderExteriorExclusion": {
     "passed": true,
@@ -3348,7 +4733,7 @@
       "orderedCrossReductionEntriesExactlyVerified": 100,
       "displayedCoefficientComparisons": 70
     },
-    "runtimeSeconds": 2.5415639877319336
+    "runtimeSeconds": 2.636543035507202
   },
   "n13SecondOrderConditionalExclusion": {
     "passed": true,
@@ -3372,7 +4757,7 @@
     "exactPositiveFunctionalKernelProductsChecked": 8,
     "scope": "All complex subspaces containing the specified state are excluded. This does not exclude arbitrary dimension-three subspaces.",
     "corollary": "No dimension-three second-order AC subspace contains a state supported on at most two Dicke components along any axis.",
-    "elapsedSeconds": 0.143
+    "elapsedSeconds": 0.151
   },
   "n17FourthOrderSaturationLiftExclusion": {
     "passed": true,
@@ -5609,7 +6994,7 @@
     },
     "scope": "Universal exclusion of pure sixth-order AC states on twenty qubits. No partial transpose relaxation is needed.",
     "statement": "K(20,t)=0 for every t>=6.",
-    "elapsedSeconds": 0.5556859970092773
+    "elapsedSeconds": 0.5526368618011475
   },
   "n18FourthOrderInertia": {
     "passed": true,
@@ -6577,7 +7962,7 @@
     },
     "scope": "Universal exclusion of pure fifth-order AC states on nineteen qubits. No partial transpose relaxation is needed.",
     "statement": "K(19,t)=0 for every t>=5.",
-    "elapsedSeconds": 112.35889482498169
+    "elapsedSeconds": 118.3146071434021
   },
   "n19SixthOrderProbabilityExclusion": {
     "passed": true,
@@ -6619,7 +8004,7 @@
     },
     "scope": "Universal exclusion of pure sixth-order AC states on 19 qubits.",
     "statement": "K(19,t)=0 for every t>=6.",
-    "elapsedSeconds": 0.45901012420654297
+    "elapsedSeconds": 0.44565892219543457
   },
   "n18FifthOrderWitnessAndDimension": {
     "passed": true,
@@ -6746,7 +8131,7 @@
     },
     "scope": "Universal exclusion of pure sixth-order AC states on 18 qubits.",
     "statement": "K(18,t)=0 for every t>=6.",
-    "elapsedSeconds": 0.34947824478149414
+    "elapsedSeconds": 0.3376631736755371
   },
   "n17FifthOrderPPTExclusion": {
     "passed": true,
@@ -7256,7 +8641,7 @@
     },
     "scope": "Universal exclusion of pure fifth-order AC states on 17 qubits.",
     "statement": "K(17,t)=0 for every t>=5; maximum pure-state AC order is 4.",
-    "elapsedSeconds": 0.4263019561767578
+    "elapsedSeconds": 0.4417588710784912
   },
   "n17SixthOrderComplementExclusion": {
     "passed": true,
@@ -7332,7 +8717,7 @@
     },
     "arbitraryComplexStatesCovered": true,
     "scope": "Finite exact convention audit for N17; the general theorem follows from the representation-theoretic rank-one-complement proof.",
-    "elapsedSeconds": 10.169708013534546
+    "elapsedSeconds": 10.53788709640503
   },
   "n16SixthOrderExclusion": {
     "passed": true,
@@ -7466,7 +8851,7 @@
     "physicalConstraintRowsIndependentlyReconstructed": true,
     "noFloatingPointProofSteps": true,
     "scope": "Universal exclusion of dimension-two third-order anticoherent subspaces of spin7, including arbitrary complex bases.",
-    "elapsedSeconds": 19.41113018989563,
+    "elapsedSeconds": 20.52810311317444,
     "positiveDefiniteRowCertificate": {
       "rowCombinationOfNecessaryEquationsReconstructedExactly": true,
       "multiplierCount": 939,
@@ -7849,7 +9234,7 @@
     "physicalConstraintRowsIndependentlyReconstructed": true,
     "noFloatingPointProofSteps": true,
     "scope": "Universal exclusion of dimension-two third-order anticoherent subspaces of spin15/2, including arbitrary complex bases.",
-    "elapsedSeconds": 34.39802598953247,
+    "elapsedSeconds": 36.41122794151306,
     "positiveDefiniteRowCertificate": {
       "rowCombinationOfNecessaryEquationsReconstructedExactly": true,
       "multiplierCount": 1197,
@@ -9347,7 +10732,7 @@
     },
     "scope": "Universal exclusion of pure fourth-order AC states on 15 qubits; exact third-order witness independently checked.",
     "statement": "K(15,t)=0 for every t>=4; maximum pure-state AC order is 3.",
-    "elapsedSeconds": 22.293780088424683
+    "elapsedSeconds": 23.759767770767212
   },
   "thirdOrderSpinThreeInertia": {
     "allApplicableEntriesChecked": true,
@@ -9368,14 +10753,14 @@
     "allApplicableEntriesChecked": true,
     "spectrumRecomputedIndependently": true,
     "generalBound": "5k <= N+5 for N>=4 and t>=2",
-    "entriesChecked": 132
+    "entriesChecked": 215
   },
   "firstOrderSpinOneInertia": {
     "allApplicableEntriesChecked": true,
     "spectrumRecomputedIndependently": true,
     "generalBound": "3k <= min(N+3, 2N) for N>=2 and t>=1",
     "allFirstOrderMaximaExact": true,
-    "firstOrderEntriesChecked": 26
+    "firstOrderEntriesChecked": 32
   },
   "generalRectangularBounds": {
     "allEntriesRecomputed": true,
