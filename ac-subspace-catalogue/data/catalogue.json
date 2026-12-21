@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "compiledDate": "2026-12-20",
+  "compiledDate": "2026-12-21",
   "title": "Anticoherent subspaces",
   "scope": "Qubit numbers N=1–26 and selected larger cases through N=100. Orders t=1–13. Rigorous dimension intervals use exact witnesses and proved upper bounds. The paper’s proposed maxima are labelled as conjectures; numerical reports do not establish existence or maximality.",
   "numbers": [
@@ -7439,6 +7439,7 @@
         "second-order-spin2-inertia",
         "general-second-order-constructions",
         "prescribed-moment-constructions",
+        "n22-second-order-spectrum",
         "macwilliams-and-packing-maxima",
         "ac-subspace-open-cases-survey"
       ],
@@ -7515,20 +7516,21 @@
       "n": 22,
       "t": 3,
       "lower": 2,
-      "upper": 3,
+      "upper": 2,
       "reportedDimension": 2,
       "conjecturedDimension": null,
       "conjectureStatus": null,
       "conjectureReferences": [],
-      "status": "range",
+      "status": "proven",
       "subspaceIds": [
         "isolated-n22-k2-t3",
         "line-radical-n22-t5",
         "numerical-search-n22-k2-t3",
         "numerical-survey-n22-k1-t5"
       ],
-      "notes": "An exact algebraic basis proves dimension at least 2. The rigorous upper bound is 3.",
+      "notes": "An exact algebraic plane attains dimension two. A six-copy certificate excludes all third-order AC subspaces of dimension three, with strict positivity in 60 spin blocks.",
       "proofIds": [
+        "n22-third-order-maximum",
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
@@ -7537,8 +7539,7 @@
         "second-order-spin2-inertia",
         "third-order-spin3-inertia",
         "third-order-spin5half-inertia",
-        "macwilliams-and-packing-maxima",
-        "ac-subspace-open-cases-survey"
+        "macwilliams-and-packing-maxima"
       ],
       "piCodeBound": {
         "casimirUpper": null,
@@ -7558,83 +7559,26 @@
       "spin9HalfInertiaUpper": null,
       "fourthOrderSpin3InertiaUpper": null,
       "thirdOrderSpin5HalfInertiaUpper": 3,
-      "reportedReferences": [],
-      "numericalSearch": {
-        "surveyDate": "2026-11-03",
-        "bestKnownDimension": 2,
-        "bestNumericalDimension": 2,
-        "matchesRigorousUpper": false,
-        "targetCount": 2,
-        "attemptCount": 223,
-        "failedLargerDimensions": [
-          3
-        ],
-        "noCandidateFound": false,
-        "reportUrl": "research/n21-24-numerical/index.html#n22",
-        "targets": [
-          {
-            "n": 22,
-            "t": 3,
-            "dimension": 2,
-            "k": 2,
-            "attemptCount": 1,
-            "bestResidual": 9.541951544836821e-16,
-            "found": true,
-            "sourceFiles": [
-              "n22-t3-k2.json"
-            ],
-            "methods": [
-              "Unrestricted complex orthonormal-subspace least squares with an analytic Jacobian; independent normalized-Dicke reduced-matrix check after QR."
-            ],
-            "sourceFile": "t34/candidates.json",
-            "interpretation": "A numerical whole-subspace candidate was found; no exact existence claim.",
-            "searchBestResidual": 9.137973819236812e-13,
-            "refinedCandidateId": "numerical-search-n22-k2-t3",
-            "refinementEvaluations": 28,
-            "sourceGroup": "t34",
-            "groupSummary": "t34/summary.json"
-          },
-          {
-            "n": 22,
-            "t": 3,
-            "dimension": 3,
-            "k": 3,
-            "attemptCount": 222,
-            "bestResidual": 0.005433032325416146,
-            "found": false,
-            "sourceFiles": [
-              "n22-t3-k3.json",
-              "runs/broad/n22-t3-k3.json"
-            ],
-            "methods": [
-              "Unrestricted complex orthonormal-subspace least squares with an analytic Jacobian; independent normalized-Dicke reduced-matrix check after QR."
-            ],
-            "sourceFile": "t34/runs/broad/n22-t3-k3.json",
-            "interpretation": "No candidate at this dimension was found in the recorded finite searches; this is not a nonexistence result.",
-            "sourceGroup": "t34",
-            "groupSummary": "t34/summary.json"
-          }
-        ],
-        "interpretation": "Search failures are not exclusions. A numerical candidate matching a rigorous upper bound still needs an exact existence certificate to prove equality."
-      }
+      "reportedReferences": []
     },
     {
       "id": "n22-t4",
       "n": 22,
       "t": 4,
       "lower": 1,
-      "upper": 2,
+      "upper": 1,
       "reportedDimension": 1,
       "conjecturedDimension": null,
       "conjectureStatus": null,
       "conjectureReferences": [],
-      "status": "range",
+      "status": "proven",
       "subspaceIds": [
         "line-radical-n22-t5",
         "numerical-survey-n22-k1-t5"
       ],
-      "notes": "The lower bound uses exact whole-subspace witnesses. Numerical examples are reported separately.",
+      "notes": "The exact fifth-order state spans a fourth-order AC line. A five-copy certificate excludes all fourth-order AC planes, with strict positivity in 54 spin blocks.",
       "proofIds": [
+        "n22-fourth-order-maximum",
         "cross-condition",
         "paper-schmidt-bound",
         "tensor-gram-bound",
@@ -7645,8 +7589,7 @@
         "fourth-order-spin9half-inertia",
         "third-order-spin5half-inertia",
         "fourth-order-spin3-inertia",
-        "pi-casimir",
-        "ac-subspace-open-cases-survey"
+        "pi-casimir"
       ],
       "piCodeBound": {
         "casimirUpper": 3,
@@ -7666,43 +7609,7 @@
       "spin9HalfInertiaUpper": 3,
       "fourthOrderSpin3InertiaUpper": 2,
       "thirdOrderSpin5HalfInertiaUpper": 3,
-      "reportedReferences": [],
-      "numericalSearch": {
-        "surveyDate": "2026-11-03",
-        "bestKnownDimension": 1,
-        "bestNumericalDimension": 1,
-        "matchesRigorousUpper": false,
-        "targetCount": 1,
-        "attemptCount": 281,
-        "failedLargerDimensions": [
-          2
-        ],
-        "noCandidateFound": false,
-        "reportUrl": "research/n21-24-numerical/index.html#n22",
-        "targets": [
-          {
-            "n": 22,
-            "t": 4,
-            "dimension": 2,
-            "k": 2,
-            "attemptCount": 281,
-            "bestResidual": 0.003588294239503063,
-            "found": false,
-            "sourceFiles": [
-              "n22-t4-k2.json",
-              "runs/broad/n22-t4-k2.json"
-            ],
-            "methods": [
-              "Unrestricted complex orthonormal-subspace least squares with an analytic Jacobian; independent normalized-Dicke reduced-matrix check after QR."
-            ],
-            "sourceFile": "t34/runs/broad/n22-t4-k2.json",
-            "interpretation": "No candidate at this dimension was found in the recorded finite searches; this is not a nonexistence result.",
-            "sourceGroup": "t34",
-            "groupSummary": "t34/summary.json"
-          }
-        ],
-        "interpretation": "Search failures are not exclusions. A numerical candidate matching a rigorous upper bound still needs an exact existence certificate to prove equality."
-      }
+      "reportedReferences": []
     },
     {
       "id": "n22-t5",
@@ -272284,7 +272191,7 @@
       "id": "ac-subspace-open-cases-survey",
       "title": "Follow-up searches at 21–24 and 26 qubits",
       "summary": "The numerical searches tested every open upper endpoint at the selected orders.",
-      "bodyHtml": "<p>The numerical survey lists the tested dimensions and the smallest cross-reduction errors. The later four-copy certificates settle (21,4) and (26,5).</p>",
+      "bodyHtml": "<p>The numerical survey lists the tested dimensions and the smallest cross-reduction errors. Subsequent certificates settle (21,4), (22,3), (22,4) and (26,5).</p>",
       "references": [
         {
           "label": "Search methods, residuals and rigorous intervals",
@@ -272314,6 +272221,77 @@
         {
           "label": "Interval verification of all spin blocks",
           "url": "research/n21-t4/verification.json"
+        }
+      ]
+    },
+    {
+      "id": "n22-third-order-maximum",
+      "title": "Twenty-two qubits at third order",
+      "summary": "A six-copy certificate excludes dimension three. An exact algebraic plane attains the maximum.",
+      "formulaLatex": "K(22,3)=2",
+      "bodyHtml": "<p>A rational isolation argument proves the existence of the two-dimensional witness, including all cross terms. For any three-dimensional complex competitor, the Young component of shape <span data-tex=\"(2,2,2)\"></span> on six copies would carry a positive rotation average of trace one. The vanishing tensor contractions force a linear identity with a strictly positive dual operator. Interval arithmetic verifies all 60 spin blocks, giving a contradiction.</p>",
+      "references": [
+        {
+          "label": "Six-copy proof and reproduction instructions",
+          "url": "research/n22-t3/README.md"
+        },
+        {
+          "label": "Dyadic certificate and basis seeds (65 MiB)",
+          "url": "research/n22-t3/dual.npz"
+        },
+        {
+          "label": "Interval verifier and exact attainment check",
+          "url": "research/n22-t3/verify.py"
+        },
+        {
+          "label": "Verification of all 60 blocks",
+          "url": "research/n22-t3/verification.json"
+        },
+        {
+          "label": "Rational isolation of the attaining plane",
+          "url": "research/macwilliams-maxima/witnesses.json"
+        }
+      ]
+    },
+    {
+      "id": "n22-second-order-spectrum",
+      "title": "A necessary spectrum for five dimensions at second order",
+      "summary": "Any five-dimensional second-order AC projector would have a full-rank 19-qubit marginal with two prescribed spectral endpoints.",
+      "formulaLatex": "\\frac{11}{84} I_{20}\\preceq\\operatorname{Tr}_{3}P\\preceq\\frac{7}{20} I_{20}",
+      "bodyHtml": "<p>Here <span data-tex=\"P\"></span> is an unnormalized rank-five projector. Its 19-qubit marginal must have the lower endpoint six or seven times and the upper endpoint eight or nine times. Coupling to the 18-qubit marginal gives <span data-tex=\"20819/14700\\le \\operatorname{tr}[(\\operatorname{Tr}_3 P)^2]\\le 1217/840\"></span>. These constraints leave the existence of dimension five open.</p>",
+      "references": [
+        {
+          "label": "Proof and support restrictions",
+          "url": "research/n22-open-cases/README.md"
+        },
+        {
+          "label": "Exact spectral check",
+          "url": "research/n22-open-cases/spectrum.py"
+        }
+      ]
+    },
+    {
+      "id": "n22-fourth-order-maximum",
+      "title": "Twenty-two qubits at fourth order",
+      "summary": "A five-copy positivity certificate excludes every complex fourth-order AC plane. A radical state attains dimension one.",
+      "formulaLatex": "K(22,4)=1",
+      "bodyHtml": "<p>The five occupied Dicke levels are spaced by five. Their probabilities give the four-qubit marginal <span data-tex=\"I_5/5\"></span> on the symmetric subspace.</p><p>For a hypothetical plane with projector <span data-tex=\"P\"></span>, the rotation average of the restriction of <span data-tex=\"P^{\\otimes 5}\"></span> to the Young component of shape <span data-tex=\"(3,2)\"></span> is positive and has trace two. Vanishing tensor contractions between both branching paths force a weighted sum of traces to vanish. Interval arithmetic proves strict positivity of all 54 dual blocks, a contradiction. Every larger subspace would contain a plane.</p>",
+      "references": [
+        {
+          "label": "Five-copy proof and reproduction instructions",
+          "url": "research/n22-t4/README.md"
+        },
+        {
+          "label": "Dyadic certificate and basis seeds",
+          "url": "research/n22-t4/dual.npz"
+        },
+        {
+          "label": "Interval verifier and exact attainment check",
+          "url": "research/n22-t4/verify.py"
+        },
+        {
+          "label": "Verification of all 54 blocks",
+          "url": "research/n22-t4/verification.json"
         }
       ]
     },
@@ -272576,9 +272554,9 @@
     "exactSubspaces": 289,
     "numericalSubspaces": 38,
     "entries": 332,
-    "exactMaxima": 201,
+    "exactMaxima": 203,
     "provedEmpty": 92,
-    "ranges": 39,
+    "ranges": 37,
     "molienSubspaces": 7,
     "paperConjectures": 33,
     "conjectureStatuses": {

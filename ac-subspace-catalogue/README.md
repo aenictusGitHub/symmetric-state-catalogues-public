@@ -14,9 +14,13 @@ Scientific provenance and reproducible calculations are linked from the catalogu
 
 ## Dimension plots
 
-Open **Dimension graphs & analytical bounds** above the matrix. Choose a fixed order or a fixed qubit number, or rotate the 3D view. Select a marker to open its proof or record. Arrow keys move between records and Enter opens the selection. **Download SVG** exports the current view with a legend.
+Open **Dimension graphs & analytical bounds** above the matrix. Choose a fixed order or a fixed qubit number. In 2D and in the inclined 3D view the vertical axis shows the AC subspace dimension $k$. The other axes show qubit number $n$ and AC order $t$. In 2D, the selected heights are highlighted on the vertical scale. Hover over a bar or cross for its bounds, or select it to inspect the record and proof. **Download SVG** exports the current view with the selection and legend.
 
-Filled dots show exact positive maxima, bars show rigorous intervals, and crosses mark proved exclusions. Gaps have no catalogue record. The curves are evaluated at integer arguments. The **Best general upper bound** is the minimum over 14 upper bounds, including unchecked ones. The first- and second-order constructions and seven Molien families give lower bounds. The table can contain sharper bounds from individual certificates. The 3D view samples the analytical bounds only at catalogued pairs.
+In **3D view**, drag horizontally to rotate and vertically to tilt. The order buttons highlight one row and select the nearest catalogued qubit number in it. **Isolate order** hides other rows and rescales the axes. Use **Qubits** to restrict the view to the first 26 or 42 qubits, or **Near selection** to inspect a moving window of 17 consecutive qubit numbers. Adjacent bars fill adjacent integer cells in the $(n,t)$ plane. **Top view** shows their roofs as a tiled map, with darker blue for larger exact maxima. Blank cells have no record. Arrow keys move along a row or between orders. Enter opens the selected record.
+
+Each bar starts at zero. The top of the solid blue section gives the proved lower bound. When the maximum is open, the hatched extension reaches the proved upper bound. A filled dot marks a proved positive maximum on the bar or tile. Crosses mark proved zeroes. Gaps have no catalogue record. By default, the 3D plot draws analytical bounds only along the highlighted order. Select **All orders** to show them as outlined squares across the visible records. In 2D, steps and squares show analytical values at integer arguments, including where the catalogue has no entry.
+
+The **Best general upper bound** is the minimum over 14 upper bounds, including unchecked ones. The first- and second-order constructions and seven Molien families give lower bounds. Individual certificates can give sharper bounds.
 
 The [extra constructions](research/constructive_bounds.py) improve six lower bounds. A single phase triangle gives $K(31,2), K(32,2)\ge4$ and $K(40,2), K(41,2)\ge5$. Octahedral invariants give $K(32,3),K(40,3)\ge2$. All six intervals remain open.
 
@@ -92,6 +96,11 @@ A four-copy certificate gives $K(26,5)=1$. Order two remains in $[5,6]$.
 At $N=21$, a four-copy positive certificate excludes every AC4 plane.
 The exact radical state attains the resulting maximum $K(21,4)=1$.
 [Proof and certificate](research/n21-t4/README.md)
+
+At $N=22$, a [six-copy proof](research/n22-t3/README.md) gives $K(22,3)=2$
+and a [five-copy proof](research/n22-t4/README.md) gives $K(22,4)=1$ for
+arbitrary complex subspaces. The second-order interval is $4\le K(22,2)\le5$.
+[Additional necessary conditions](research/n22-open-cases/README.md)
 
 ## Maximal subspaces modulo rotations
 

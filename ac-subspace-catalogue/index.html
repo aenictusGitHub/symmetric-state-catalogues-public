@@ -5,9 +5,9 @@
   <meta name="theme-color" content="#f5f4ee"><meta name="description" content="Anticoherent subspaces of symmetric qubits: exact dimension bounds, explicit orthonormal bases, numerical records and reproducible evidence.">
   <title>Anticoherent subspaces · A research catalogue</title>
   <link rel="stylesheet" href="styles.css?v=62c73a5db14a"><link rel="stylesheet" href="majorana-viewer.css?v=611ee25c74b5"><link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="subspace-sphere-detail.css?v=f82a2333d552"><link rel="stylesheet" href="subspace-viewer.css?v=8e64010af590">
-  <link rel="stylesheet" href="dimension-plots.css?v=42153e620965">
-  <script src="analytical-bounds.js?v=89c1230ae277" defer></script><script src="dimension-plots.js?v=8e5ae11bb1eb" defer></script>
-  <script src="vendor/katex/katex.min.js" defer></script><script src="data/catalogue.js?v=5a8ca31fc4e6" defer></script>
+  <link rel="stylesheet" href="dimension-plots.css?v=018911d586ed">
+  <script src="analytical-bounds.js?v=89c1230ae277" defer></script><script src="dimension-plots.js?v=e2f715a12add" defer></script>
+  <script src="vendor/katex/katex.min.js" defer></script><script src="data/catalogue.js?v=4a937d5b0e8d" defer></script>
   <script src="majorana-symmetry.js" defer></script><script src="symmetry-groups.js" defer></script><script src="point-groups.js" defer></script><script src="majorana-hull.js?v=487d893d323f" defer></script>
   <script defer src="majorana-latex.js?v=803b894287ce"></script>
   <script src="majorana-svg.js?v=2280954933a0" defer></script>
@@ -21,7 +21,7 @@
     <section id="catalogue" class="catalogue-section" aria-labelledby="catalogue-title">
       <div class="section-heading"><div><p class="eyebrow">01 / The catalogue</p><h2 id="catalogue-title">Largest AC-subspace dimension</h2></div><a class="download-link" href="data/catalogue.json" download>Download catalogue <span aria-hidden="true">↓</span></a></div>
       <details id="dimension-plots" class="acp">
-        <summary><svg aria-hidden="true" width="21" height="19" viewBox="0 0 21 19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1v16h18M5 12l5-6 4 3 5-7"/><circle cx="10" cy="6" r="1.3"/><circle cx="14" cy="9" r="1.3"/></svg>Dimension graphs &amp; analytical bounds</summary>
+        <summary><svg aria-hidden="true" width="21" height="19" viewBox="0 0 21 19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1v16h18"/><path d="M6 15V9m5 6V3m5 12V6" stroke-width="3"/></svg>Dimension graphs &amp; analytical bounds</summary>
         <div class="acp-body">
           <div class="acp-strip">
             <div class="acp-tabs" role="group" aria-label="Graph axes">
@@ -31,18 +31,32 @@
             </div>
             <label id="acp-fixed"><span>Order t</span> <select id="acp-value"></select></label>
             <label id="acp-span"><input type="checkbox" id="acp-full">Through n = 100</label>
-            <div class="acp-orbit" hidden><label>Rotate <input type="range" min="-180" max="180" step="1" value="-26" id="acp-angle"></label><button type="button" id="acp-reset">Reset</button></div>
-            <button type="button" id="acp-save">Download SVG ↓</button>
+            <div class="acp-orbit" hidden>
+              <label>Qubits <select id="acp-range" aria-label="Qubit range"><option value="100">All n</option><option value="42">n ≤ 42</option><option value="26">n ≤ 26</option><option value="near">Near selection</option></select></label>
+              <label><input type="checkbox" id="acp-solo">Isolate order</label>
+            </div>
+            <button type="button" id="acp-save" aria-label="Download SVG" title="Download the current plot and legend as SVG"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg><span><span>Download </span>SVG</span></button>
           </div>
           <div class="acp-main">
             <div class="acp-view">
+              <div id="acp-orders" role="group" aria-label="Highlight AC order" hidden></div>
               <div id="acp-plot" role="group" aria-label="Anticoherent dimensions"></div>
-              <div class="acp-legend"><span><b>●</b> Exact maximum</span><span><b>↕</b> Rigorous interval</span><span><b>×</b> No AC state</span></div>
+              <div class="acp-camera" hidden>
+                <label>Rotate <input type="range" min="-180" max="180" step="1" value="-18" id="acp-angle"><output for="acp-angle">−18°</output></label>
+                <label>Tilt <input type="range" min="12" max="78" step="1" value="44" id="acp-tilt"><output for="acp-tilt">44°</output></label>
+                <button type="button" id="acp-top-view" aria-pressed="false">Top view</button>
+                <button type="button" id="acp-reset" title="Restore the initial viewing angle">Reset view</button>
+              </div>
+              <div class="acp-legend" aria-label="How to read the bars"></div>
+              <div id="acp-example" hidden></div>
               <div id="acp-readout" aria-live="polite"></div>
               <p id="acp-context"></p>
             </div>
             <div class="acp-options">
-              <h3>Analytical bounds</h3>
+              <div class="acp-option-title"><h3>Analytical bounds</h3>
+                <label id="acp-scope" hidden>Show for <select id="acp-bounds-scope"><option value="slice">Selected order</option><option value="all">All orders</option></select></label>
+                <button type="button" id="acp-clear">Clear</button>
+              </div>
               <div id="acp-curves"></div>
               <details id="acp-formulas"><summary>Formulas &amp; proofs</summary><div></div></details>
             </div>

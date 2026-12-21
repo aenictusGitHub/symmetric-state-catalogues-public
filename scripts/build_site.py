@@ -21,6 +21,7 @@ for name in CATALOGUES:
 # These downloads also have links generated at runtime, outside rewrite_link.
 ac_downloads = {ROOT / name / "data/catalogue.json" for name in ("anticoherent-state-catalogue", "ac-subspace-catalogue")}
 ac_downloads.update({
+    ROOT / "ac-subspace-catalogue/research/n22-t3/dual.npz",
     ROOT / "anticoherent-state-catalogue/research/n21-n22/n21-t5/certificate-bundle.zip",
     ROOT / "anticoherent-state-catalogue/research/n23-n25/n25-t6/source-identity.json",
 })

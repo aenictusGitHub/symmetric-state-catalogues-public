@@ -609,6 +609,39 @@ proofs.append({'id':n21_t4_proof_id,'title':'Twenty-one qubits: fourth-order max
                {'label':'Exact dyadic dual coefficients','url':'research/n21-t4/certificate.json'},
                {'label':'Interval verification of all spin blocks','url':'research/n21-t4/verification.json'}]})
 
+n22_t3_proof_id='n22-third-order-maximum'
+n22_t3=read('research/n22-t3/verification.json')
+assert n22_t3['passed'] and n22_t3['exactWitnessVerified'] and n22_t3['strictPositiveBlocks']==60
+assert hashlib.sha256((ROOT/'research/n22-t3/dual.npz').read_bytes()).hexdigest()==n22_t3['certificateSHA256']
+proofs.append({'id':n22_t3_proof_id,'title':'Twenty-two qubits at third order',
+ 'summary':'A six-copy certificate excludes dimension three. An exact algebraic plane attains the maximum.',
+ 'formulaLatex':r'K(22,3)=2',
+ 'bodyHtml':'<p>A rational isolation argument proves the existence of the two-dimensional witness, including all cross terms. For any three-dimensional complex competitor, the Young component of shape '+plain_math('(2,2,2)')+' on six copies would carry a positive rotation average of trace one. The vanishing tensor contractions force a linear identity with a strictly positive dual operator. Interval arithmetic verifies all 60 spin blocks, giving a contradiction.</p>',
+ 'references':[{'label':'Six-copy proof and reproduction instructions','url':'research/n22-t3/README.md'},
+               {'label':'Dyadic certificate and basis seeds (65 MiB)','url':'research/n22-t3/dual.npz'},
+               {'label':'Interval verifier and exact attainment check','url':'research/n22-t3/verify.py'},
+               {'label':'Verification of all 60 blocks','url':'research/n22-t3/verification.json'},
+               {'label':'Rational isolation of the attaining plane','url':'research/macwilliams-maxima/witnesses.json'}]})
+proofs.append({'id':'n22-second-order-spectrum','title':'A necessary spectrum for five dimensions at second order',
+ 'summary':'Any five-dimensional second-order AC projector would have a full-rank 19-qubit marginal with two prescribed spectral endpoints.',
+ 'formulaLatex':r'\frac{11}{84} I_{20}\preceq\operatorname{Tr}_{3}P\preceq\frac{7}{20} I_{20}',
+ 'bodyHtml':'<p>Here '+plain_math('P')+' is an unnormalized rank-five projector. Its 19-qubit marginal must have the lower endpoint six or seven times and the upper endpoint eight or nine times. Coupling to the 18-qubit marginal gives '+plain_math(r'20819/14700\le \operatorname{tr}[(\operatorname{Tr}_3 P)^2]\le 1217/840')+'. These constraints leave the existence of dimension five open.</p>',
+ 'references':[{'label':'Proof and support restrictions','url':'research/n22-open-cases/README.md'},
+               {'label':'Exact spectral check','url':'research/n22-open-cases/spectrum.py'}]})
+
+n22_t4_proof_id='n22-fourth-order-maximum'
+n22_t4=read('research/n22-t4/verification.json')
+assert n22_t4['passed'] and n22_t4['exactWitnessVerified'] and n22_t4['strictPositiveBlocks']==54
+assert hashlib.sha256((ROOT/'research/n22-t4/dual.npz').read_bytes()).hexdigest()==n22_t4['certificateSHA256']
+proofs.append({'id':n22_t4_proof_id,'title':'Twenty-two qubits at fourth order',
+ 'summary':'A five-copy positivity certificate excludes every complex fourth-order AC plane. A radical state attains dimension one.',
+ 'formulaLatex':r'K(22,4)=1',
+ 'bodyHtml':'<p>The five occupied Dicke levels are spaced by five. Their probabilities give the four-qubit marginal '+plain_math(r'I_5/5')+' on the symmetric subspace.</p><p>For a hypothetical plane with projector '+plain_math('P')+', the rotation average of the restriction of '+plain_math(r'P^{\otimes 5}')+' to the Young component of shape '+plain_math('(3,2)')+' is positive and has trace two. Vanishing tensor contractions between both branching paths force a weighted sum of traces to vanish. Interval arithmetic proves strict positivity of all 54 dual blocks, a contradiction. Every larger subspace would contain a plane.</p>',
+ 'references':[{'label':'Five-copy proof and reproduction instructions','url':'research/n22-t4/README.md'},
+               {'label':'Dyadic certificate and basis seeds','url':'research/n22-t4/dual.npz'},
+               {'label':'Interval verifier and exact attainment check','url':'research/n22-t4/verify.py'},
+               {'label':'Verification of all 54 blocks','url':'research/n22-t4/verification.json'}]})
+
 extension=runpy.run_path(str(ROOT/'research/extended_maxima.py'))
 extra_planes=extension['plane_proofs']()
 extra_maxima=extension['maxima'](extra_planes)
@@ -804,6 +837,18 @@ for n in numbers:
    if t==4:
     pids.insert(0,n21_t4_proof_id)
     notes='The exact radical state attains dimension one. A four-copy certificate excludes every fourth-order AC plane by strict positivity in all 39 spin blocks.'
+  if (n,t)==(22,2):
+   pids.append('n22-second-order-spectrum')
+  if (n,t)==(22,3):
+   assert lower==2
+   upper=2
+   pids.insert(0,n22_t3_proof_id)
+   notes='An exact algebraic plane attains dimension two. A six-copy certificate excludes all third-order AC subspaces of dimension three, with strict positivity in 60 spin blocks.'
+  if (n,t)==(22,4):
+   assert lower==1
+   upper=1
+   pids.insert(0,n22_t4_proof_id)
+   notes='The exact fifth-order state spans a fourth-order AC line. A five-copy certificate excludes all fourth-order AC planes, with strict positivity in 54 spin blocks.'
   if (n,t) in extra_planes:
    upper=min(upper,1)
    code_bounds['planeExclusion']=extra_planes[n,t]
@@ -839,7 +884,7 @@ for n in numbers:
   assert report<=upper or upper==0 and report==0,(n,t,report,upper)
   entries.append({'id':f'n{n}-t{t}','n':n,'t':t,'lower':lower,'upper':upper,'reportedDimension':report or None,'conjecturedDimension':conjectured,'conjectureStatus':conjecture_status,'conjectureReferences':conjecture_refs,'status':'impossible' if upper==0 else 'proven' if lower==upper else 'range','subspaceIds':[st['id'] for st in sorted(available,key=lambda st:(st['evidence']!='exact',-st['dimension'],not st['id'].startswith('radical-'),-st['t'],st['id'].startswith(('inequivalent-','rotation-class-')) or st['id'].endswith('-time-reverse'),st['id']))],'notes':notes,'proofIds':pids,'piCodeBound':code_bounds,'generalBound':general_bound,'ancillaInertiaUpper':(n-2)//4 if n>=8 and t>=2 else None,'firstOrderInertiaUpper':min(n+3,2*n)//3 if n>=2 else 0,'spin2InertiaUpper':(n+5)//5 if n>=4 and t>=2 else None,'spin3InertiaUpper':(n+7)//7 if n>=6 and t>=3 else None,'spin9HalfInertiaUpper':(n+10)//10 if n>=9 and t>=4 else None,'fourthOrderSpin3InertiaUpper':(n-5)//7 if n>=16 and t>=4 else None,'thirdOrderSpin5HalfInertiaUpper':(n-4)//6 if n>=19 and t>=3 else None,'reportedReferences':reported_refs})
 for entry in entries:
- if entry['n'] not in [21,22,23,24] or entry['id']=='n21-t4':continue
+ if entry['n'] not in [21,22,23,24] or entry['id'] in ('n21-t4','n22-t3','n22-t4'):continue
  targets=[x for x in survey['targets'] if x['n']==entry['n'] and x['t']==entry['t']]
  best=max(entry['lower'],entry['reportedDimension'] or 0)
  failed=[x for x in targets if not x['found'] and x['dimension']>best]
@@ -854,7 +899,7 @@ caveats += [c['issue'] for c in julia['sourceCaveats']]
 caveats += [f"{st['sourceFunction']} returns {st['shapeError']['actual']} components per vector instead of {st['shapeError']['expected']}; it is excluded from the displayed witnesses." for st in numeric if 'shapeError' in st]
 caveats=[c.replace('At j3,','At j = 3,').replace('At j10, κ4','At j = 10, κ = 4').replace('literal k2=5/3','literal k₂ = 5/3').replace('has14','has 14').replace('requires13','requires 13').replace('Eq13','Eq. 13').replace('Eq14','Eq. 14').replace('Eq47','Eq. 47').replace('Eq48','Eq. 48') for c in caveats]
 caveats += ['Numerical cross-reduction errors are matrix Frobenius norms. They need not equal the purity-based errors mentioned in the Julia comments.','A Majorana constellation and its symmetry label belong to an individual basis vector. They are not invariants of the subspace or of a change of basis.']
-data={'schemaVersion':1,'compiledDate':'2026-12-20','title':'Anticoherent subspaces','scope':'Qubit numbers N=1–26 and selected larger cases through N=100. Orders t=1–13. Rigorous dimension intervals use exact witnesses and proved upper bounds. The paper’s proposed maxima are labelled as conjectures; numerical reports do not establish existence or maximality.','numbers':numbers,'orders':orders,'entries':entries,'subspaces':spaces,'proofs':proofs,'sources':[{'id':'pra2025',**paper['source'],'authors':', '.join(paper['source']['authors']),'localSource':'references/PRA111_022435(2025).pdf','localUrl':'references/PRA111_022435(2025).pdf','notes':'Definitions, existence examples, numerical survey and general constructions; source cautions documented below.'},{'id':'acliege','title':'ACLiege: explicit states and AC subspaces','authors':'John Martin; contributor attributions retained in the source','year':2026,'url':'references/ACLiege.jl','localUrl':'references/ACLiege.jl','notes':'Supplied Julia file, parsed as restricted mathematical expressions without executing Julia.'}],'sourceCaveats':caveats,'validation':{'exactSubspaces':sum(st['evidence']=='exact' for st in spaces),'numericalSubspaces':sum(st['evidence']=='numerical' for st in spaces),'entries':len(entries),'exactMaxima':sum(e['status']=='proven' for e in entries),'provedEmpty':sum(e['status']=='impossible' for e in entries),'ranges':sum(e['status']=='range' for e in entries)}}
+data={'schemaVersion':1,'compiledDate':'2026-12-21','title':'Anticoherent subspaces','scope':'Qubit numbers N=1–26 and selected larger cases through N=100. Orders t=1–13. Rigorous dimension intervals use exact witnesses and proved upper bounds. The paper’s proposed maxima are labelled as conjectures; numerical reports do not establish existence or maximality.','numbers':numbers,'orders':orders,'entries':entries,'subspaces':spaces,'proofs':proofs,'sources':[{'id':'pra2025',**paper['source'],'authors':', '.join(paper['source']['authors']),'localSource':'references/PRA111_022435(2025).pdf','localUrl':'references/PRA111_022435(2025).pdf','notes':'Definitions, existence examples, numerical survey and general constructions; source cautions documented below.'},{'id':'acliege','title':'ACLiege: explicit states and AC subspaces','authors':'John Martin; contributor attributions retained in the source','year':2026,'url':'references/ACLiege.jl','localUrl':'references/ACLiege.jl','notes':'Supplied Julia file, parsed as restricted mathematical expressions without executing Julia.'}],'sourceCaveats':caveats,'validation':{'exactSubspaces':sum(st['evidence']=='exact' for st in spaces),'numericalSubspaces':sum(st['evidence']=='numerical' for st in spaces),'entries':len(entries),'exactMaxima':sum(e['status']=='proven' for e in entries),'provedEmpty':sum(e['status']=='impossible' for e in entries),'ranges':sum(e['status']=='range' for e in entries)}}
 data['sources'].append({'id':'molien2017','title':'Anticoherent Subspaces','authors':'Rajesh Pereira and Connor Paul-Paddock','year':2017,'url':'https://arxiv.org/abs/1610.05841','notes':'Section 3: invariant-polynomial constructions. The catalogue independently verifies all new bases and uses separate upper bounds for maximality.'})
 data['sources'].append(pi_codes.SOURCE)
 data['validation']['molienSubspaces']=len(molien_ids)

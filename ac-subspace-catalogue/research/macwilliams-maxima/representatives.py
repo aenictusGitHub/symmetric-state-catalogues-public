@@ -119,7 +119,7 @@ def rotation_proof_record(math):
 def open_search_proof_record():
     return {'id':OPEN_SEARCH_PROOF,'title':'Follow-up searches at 21–24 and 26 qubits',
             'summary':'The numerical searches tested every open upper endpoint at the selected orders.',
-            'bodyHtml':'<p>The numerical survey lists the tested dimensions and the smallest cross-reduction errors. The later four-copy certificates settle (21,4) and (26,5).</p>',
+            'bodyHtml':'<p>The numerical survey lists the tested dimensions and the smallest cross-reduction errors. Subsequent certificates settle (21,4), (22,3), (22,4) and (26,5).</p>',
             'references':[{'label':'Search methods, residuals and rigorous intervals','url':OPEN_SEARCH_PATH+'OPEN-CASES.md'},
                           {'label':'Trial bases and counts','url':OPEN_SEARCH_PATH+'open-cases.json'}]}
 
