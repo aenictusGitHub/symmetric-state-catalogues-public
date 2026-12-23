@@ -122,6 +122,10 @@
     if(entry.notes)html+=`<p class="detail-note">${escape(entry.notes)}</p>`;
     if(entry.piCodeBound?.macWilliamsUpper===1)html+='<p><a class="text-link" href="research/pi-codes/proof.pdf">Proof and exact certificates ↗</a></p>';
     else if(entry.piCodeBound?.casimirUpper===entry.upper && entry.upper>0)html+='<p class="micro-copy"><a href="#proof-pi-casimir">The strict Casimir bound also gives '+math('k\\le '+entry.upper)+' ↘</a></p>';
+    if(entry.relatedFamilyId && subspace?.id!==entry.relatedFamilyId){
+      const params=new URLSearchParams({n:entry.n,t:entry.t,subspace:entry.relatedFamilyId});
+      html+='<p><a href="#'+params+'">Explore the two-parameter family ↘</a></p>';
+    }
     if(candidates.length){
       html+=`<label class="witness-label" for="subspace-select">Representative subspace<select id="subspace-select">${candidates.map(s=>`<option value="${escape(s.id)}"${s.id===subspace.id?' selected':''}>${escape(s.label||s.id)} · k = ${s.dimension} · ${s.evidence==='exact'?'exact':'numerical'}</option>`).join('')}</select></label><div class="subspace-metadata"><span>Dimension ${subspace.dimension}</span><span>AC order ${subspace.t}</span><span>${subspace.evidence==='exact'?'Exact construction':'Numerical construction'}</span></div>`;
       if(subspace.notes)html+=`<p class="detail-note">${escape(subspace.notes)}</p>`;
@@ -138,6 +142,13 @@
       if(verification.method)html+=`<p class="micro-copy">${escape(verification.method)}</p>`;
       if(verification.orthogonalityError!=null||verification.crossReductionError!=null)html+=`${verification.exact===true?'<p class="micro-copy">Floating-point cross-check of the displayed decimal components; the exact identities above have zero residual.</p>':''}<dl class="subspace-checks">${verification.orthogonalityError!=null?`<div><dt>Orthogonality error</dt><dd>${scientific(verification.orthogonalityError)}</dd></div>`:''}${verification.crossReductionError!=null?`<div><dt>Cross-reduction error</dt><dd>${scientific(verification.crossReductionError)}</dd></div>`:''}</dl>`;
       html+=`<div class="whole-subspace-entry"><p class="eyebrow">Whole subspace</p><p>Explore the basis-independent projector: its Husimi function, rotational symmetry axes and operator Majorana constellations.</p><button type="button" id="view-subspace" class="view-majorana-button" aria-haspopup="dialog" aria-controls="subspace-viewer">View whole subspace ↗</button></div>`;
+      const family=subspace.phaseFamily;
+      if(family){
+        html+='<h4 class="basis-heading">Exact family</h4>'
+          +'<p>'+math(family.parametersLatex)+'</p>'
+          +'<div class="state-formula" role="region" tabindex="0" aria-label="Two-parameter Dicke basis">'+math(family.basisLatex,true)+'</div>'
+          +'<p class="detail-note">The tetrahedral member is '+math(family.tetrahedralMemberLatex)+'. The basis and viewers below use '+math(family.representativeLatex)+'.</p>';
+      }
       html+=derivationDetails(subspace);
       html+=`<h4 class="basis-heading">${subspace.evidence==='exact'?'An orthonormal basis':'A numerical basis'}</h4>${subspace.evidence==='numerical'?'<p class="micro-copy">The displayed decimal vectors satisfy orthogonality and the cross-reduction identities only to the reported numerical accuracy.</p>':''}<p class="basis-warning">Each sphere shows one basis vector. A change of basis can change these constellations while preserving the same subspace.</p>`;
       if(subspace.derivationLatex)html+=`<div class="derivation-equation basis-parameter" aria-label="Basis parameter definition">${math(subspace.derivationLatex,true)}</div>`;

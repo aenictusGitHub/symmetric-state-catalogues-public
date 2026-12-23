@@ -371,6 +371,42 @@ for source in read('research/moment-partitions/search-exact-examples.json')['sub
  spaces[-1]['exactCertificate']='research/moment-partitions/search-exact-examples.json'
  for dst,src in zip(spaces[-1]['basis'],source['basis']):dst['stateLatex']=src['stateLatex']
  moment_ids.add(source['id'])
+# Two exact phase parameters on the twelve-qubit moment-compression basis.
+phase_family_dir='research/n12-t2-family'
+phase_certificate=read(phase_family_dir+'/certificate.json')
+phase_representative=phase_certificate['representative']
+phase_family_id='two-phase-n12-k2-t2'
+phase_family_refs=[
+ {'label':'Full family, maximality and non-equivalence proof','url':phase_family_dir+'/index.html'},
+ {'label':'Exact certificate','url':phase_family_dir+'/certificate.json'},
+ {'label':'Symbolic verifier','url':phase_family_dir+'/verify.py'},
+]
+phase_basis=phase_representative['exactCoefficients']
+phase_rows=[[[float(z.real),float(z.imag)] for z in map(lambda c:complex(s.sympify(c)),row)]
+            for row in phase_basis]
+add(phase_family_id,phase_certificate['n'],phase_certificate['t'],phase_certificate['dimension'],
+    'Two-parameter family of maximal planes',phase_rows,phase_basis,phase_family_refs,
+    notes='The invariant spectrum of the time-reversal overlap gives an open two-parameter set of inequivalent planes. The tetrahedral plane is a non-isolated member.',
+    verification={'method':'All ordered two-qubit cross reductions are verified symbolically for arbitrary unit phases.'})
+phase_space=spaces[-1]
+phase_space['exactCertificate']=phase_family_dir+'/certificate.json'
+phase_space['phaseFamily']={
+ 'parametersLatex':r'|p|=|q|=1,\quad D_r=|D_{12}^{(r)}\rangle',
+ 'basisLatex':r'\begin{aligned}'
+   r'54u&=\sqrt{462}(qD_0+D_{12})\\'
+   r'&\quad+2\sqrt{105}(pD_3+D_9)+24\sqrt2 D_6,\\'
+   r'18v&=\sqrt{30}(qD_0-D_{12})\\'
+   r'&\quad-2\sqrt{33}(pD_3-D_9).'
+   r'\end{aligned}',
+ 'exactFamilyCoefficients':phase_certificate['exactFamilyCoefficients'],
+ 'representativeLatex':r'(p,q)=(1,i)',
+ 'tetrahedralMemberLatex':r'(p,q)=(-1,1)',
+}
+for label, vector in zip(('First vector at (p, q) = (1, i)', 'Second vector at (p, q) = (1, i)'), phase_space['basis']):
+ vector['label']=label
+for st in spaces:
+ if st['id'] in {tetrahedral_plane['id'],'moment-compression-n12-k2-t2'}:
+  st['references'].append({'label':'Two-parameter family and proof of inequivalent planes','url':phase_family_dir+'/index.html'})
 # Children of variable, analytically parametrized first-order parity parents.
 nested_t2_ids=set()
 for n,k in [(35,5),(42,6)]:
@@ -926,6 +962,14 @@ for entry in entries:
   'reportUrl':f"research/n21-24-numerical/index.html#n{entry['n']}",'targets':targets,
   'interpretation':'Search failures are not exclusions. A numerical candidate matching a rigorous upper bound still needs an exact existence certificate to prove equality.'}
 proofs.append({
+ 'id':'n12-t2-phase-family',
+ 'title':'Twelve qubits · Two parameters of inequivalent maximal planes',
+ 'summary':'A five-level Dicke construction gives a family of maximal 2-AC planes. The tetrahedral plane belongs to the family and is non-isolated.',
+ 'formulaLatex':r'K(12,2)=2,\qquad \operatorname{tr}(P P_\Theta)\big|_{(p,q)=(1,i)}=\frac{47834}{59049}',
+ 'bodyHtml':'<p>The support gaps make every two-qubit cross reduction invariant under the two row phases. A time-reversal invariant has trace 2 on the tetrahedral plane and '+plain_math(r'47834/59049')+' on the displayed phase choice. The two eigenvalues have independent derivatives there, proving local inequivalence throughout an open two-parameter set.</p>',
+ 'references':phase_family_refs,
+})
+proofs.append({
  'id':'measurement-incompatibility','title':'Cuboctahedron and the six-measurement optimum',
  'summary':'The active cut-polytope facets force the optimal six axes to be the axes of a cuboctahedron. The corresponding Majorana state is part of the twelve-qubit tetrahedral plane.',
  'formulaLatex':r'\gamma(2,6)=\frac{\sqrt{10}}6',
@@ -939,6 +983,11 @@ for entry in entries:
  if (entry['n'],entry['t'])==(12,2):
   entry['subspaceIds'].remove(tetrahedral_plane['id'])
   entry['subspaceIds'].insert(0,tetrahedral_plane['id'])
+  entry['subspaceIds'].remove(phase_family_id)
+  entry['subspaceIds'].insert(1,phase_family_id)
+  entry['proofIds'].append('n12-t2-phase-family')
+  entry['relatedFamilyId']=phase_family_id
+  entry['notes']='The maximum dimension is two. The tetrahedral plane belongs to a continuous family containing an open two-parameter set of inequivalent planes.'
 ids={p['id'] for p in proofs};assert all(pid in ids for e in entries for pid in e['proofIds']),ids
 caveats=[c['issue']+' '+c['handling'] for c in paper['sourceCaveats']]
 caveats += [c['issue'] for c in julia['sourceCaveats']]

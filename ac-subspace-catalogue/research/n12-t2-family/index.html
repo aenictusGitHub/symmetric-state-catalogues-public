@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Two-parameter family of maximal 2-AC planes at twelve
+qubits</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Two-parameter family of maximal 2-AC planes at twelve
+qubits</h1>
+</header>
+<p><a
+href="../../index.html#n=12&amp;t=2&amp;subspace=two-phase-n12-k2-t2">←
+Catalogue entry and Majorana views</a></p>
+<p>The tetrahedral plane belongs to a continuous family of maximal 2-AC
+planes. Two invariants distinguish an open two-parameter set of its
+members up to collective rotation. The choice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p,q)=(1,i)</annotation></semantics></math>
+gives an explicit plane inequivalent to the tetrahedral one.</p>
+<h2 id="family">The exact family</h2>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>r</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">D_r=|D_{12}^{(r)}\rangle</annotation></semantics></math>
+for normalized Dicke states. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>p</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>q</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|p|=|q|=1</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒞</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">span</mi><mo>&#8289;</mo></mrow><mi>ℂ</mi></msub><mo stretchy="false" form="prefix">{</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathcal C(p,q)=\operatorname{span}_{\mathbb C}\{u,v\}</annotation></semantics></math>
+with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>54</mn><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msqrt><mn>462</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mi>q</mi><msub><mi>D</mi><mn>0</mn></msub><mo>+</mo><msub><mi>D</mi><mn>12</mn></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mspace width="1.0em"></mspace><mo>+</mo><mn>2</mn><msqrt><mn>105</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mi>p</mi><msub><mi>D</mi><mn>3</mn></msub><mo>+</mo><msub><mi>D</mi><mn>9</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>24</mn><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><msub><mi>D</mi><mn>6</mn></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>18</mn><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msqrt><mn>30</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mi>q</mi><msub><mi>D</mi><mn>0</mn></msub><mo>−</mo><msub><mi>D</mi><mn>12</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>2</mn><msqrt><mn>33</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mi>p</mi><msub><mi>D</mi><mn>3</mn></msub><mo>−</mo><msub><mi>D</mi><mn>9</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+54u&amp;=\sqrt{462}(qD_0+D_{12})\\
+   &amp;\quad+2\sqrt{105}(pD_3+D_9)+24\sqrt2\,D_6,\\[4pt]
+18v&amp;=\sqrt{30}(qD_0-D_{12})-2\sqrt{33}(pD_3-D_9).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>The point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>
+is the <a
+href="../../index.html#n=12&amp;t=2&amp;subspace=moment-compression-n12-k2-t2">real
+five-level moment compression</a>. The family multiplies its Dicke rows
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=0,3</annotation></semantics></math>
+by the phases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">q,p</annotation></semantics></math>.
+On the support
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>12</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,3,6,9,12\}</annotation></semantics></math>,
+every spin operator of degree at most two has compression determined by
+its Dicke diagonal. The off-diagonal terms shift
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+by one or two and therefore vanish on this support. Multiplying the rows
+by phases preserves all matrix elements of the diagonal operators. In
+particular, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U=(u,v)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>z</mi></msub><msub><mi>D</mi><mi>r</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>D</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">J_zD_r=(6-r)D_r</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo>†</mo></msup><mi>U</mi><mo>=</mo><msub><mi>I</mi><mn>2</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>U</mi><mo>†</mo></msup><msub><mi>J</mi><mi>z</mi></msub><mi>U</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>U</mi><mo>†</mo></msup><msubsup><mi>J</mi><mi>z</mi><mn>2</mn></msubsup><mi>U</mi><mo>=</mo><mn>14</mn><msub><mi>I</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U^\dagger U=I_2,\qquad U^\dagger J_z U=0,\qquad
+U^\dagger J_z^2 U=14I_2.
+</annotation></semantics></math> The value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mo>=</mo><mi>j</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">14=j(j+1)/3</annotation></semantics></math>
+is the isotropic second moment at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">j=6</annotation></semantics></math>.
+Equivalently, the four ordered reduced matrices obey
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">Tr</mi><mo>&#8289;</mo></mrow><mn>10</mn></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>u</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>u</mi><mi>b</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msub><mi>δ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mn>3</mn></mfrac><msub><mi>I</mi><mrow><msup><mrow><mi mathvariant="normal">Sym</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>ℂ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></msub><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mi>u</mi><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{Tr}_{10}(|u_a\rangle\langle u_b|)
+=\frac{\delta_{ab}}3 I_{\operatorname{Sym}^2(\mathbb C^2)}
+\quad (u_1=u,\ u_2=v).
+</annotation></semantics></math> Hence every normalized vector in the
+complex span is 2-AC. The general <a
+href="../ancilla-inertia/index.html">auxiliary-spin bound</a> gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>≤</mo><mn>12</mn><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4k\le12-2</annotation></semantics></math>,
+so every member attains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K(12,2)=2</annotation></semantics></math>.</p>
+<h2 id="non-equivalence">Non-equivalence under rotations</h2>
+<p>Define the antiunitary spin time reversal by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><msub><mi>D</mi><mi>r</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>r</mi></msup><msub><mi>D</mi><mrow><mn>12</mn><mo>−</mo><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Theta D_r=(-1)^rD_{12-r}</annotation></semantics></math>
+and conjugate linearity. It commutes with collective rotations. For a
+plane with orthogonal projector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>𝒞</mi></msub><annotation encoding="application/x-tex">P_{\mathcal C}</annotation></semantics></math>,
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi mathvariant="normal">Θ</mi></msub><mo>=</mo><mi mathvariant="normal">Θ</mi><msub><mi>P</mi><mi>𝒞</mi></msub><msup><mi mathvariant="normal">Θ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_\Theta=\Theta P_{\mathcal C}\Theta^{-1}</annotation></semantics></math>.
+The eigenvalues of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>𝒞</mi></msub><msub><mi>P</mi><mi mathvariant="normal">Θ</mi></msub><msub><mi>P</mi><mi>𝒞</mi></msub></mrow><annotation encoding="application/x-tex">P_{\mathcal C}P_\Theta P_{\mathcal C}</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math>
+are rotation invariants. They are the squared singular values of the
+matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mi>U</mi><mo>†</mo></msup><mi mathvariant="normal">Θ</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">M=U^\dagger\Theta U</annotation></semantics></math>
+formed by taking time reversal of each basis column. In this basis,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mi mathvariant="normal">diag</mi><mo>&#8289;</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>96</mn><mo>+</mo><mn>77</mn><mover><mi>q</mi><mo accent="true">¯</mo></mover><mo>−</mo><mn>70</mn><mover><mi>p</mi><mo accent="true">¯</mo></mover></mrow><mn>243</mn></mfrac><mo>,</mo><mspace width="0.222em"></mspace><mfrac><mrow><mn>22</mn><mover><mi>p</mi><mo accent="true">¯</mo></mover><mo>−</mo><mn>5</mn><mover><mi>q</mi><mo accent="true">¯</mo></mover></mrow><mn>27</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M=\operatorname{diag}\!\left(
+  \frac{96+77\overline q-70\overline p}{243},\
+  \frac{22\overline p-5\overline q}{27}
+\right).
+</annotation></semantics></math></p>
+<p>For the tetrahedral plane, the cuboctahedron and doubled octahedron
+basis vectors are individually fixed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Θ</mi><annotation encoding="application/x-tex">\Theta</annotation></semantics></math>.
+Its invariant spectrum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>.
+For the representative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,i)</annotation></semantics></math>,
+the spectrum and its trace are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>6605</mn><mn>59049</mn></mfrac><mo>,</mo><mfrac><mn>509</mn><mn>729</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">Tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mi>𝒞</mi></msub><msub><mi>P</mi><mi mathvariant="normal">Θ</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>47834</mn><mn>59049</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left(\frac{6605}{59049},\frac{509}{729}\right),
+\qquad \operatorname{Tr}(P_{\mathcal C}P_\Theta)=\frac{47834}{59049}.
+</annotation></semantics></math> The different traces prove that the two
+planes are inequivalent under collective rotations.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>η</mi></mrow></msup></mrow><annotation encoding="application/x-tex">p=e^{i\eta}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo>+</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">q=e^{i(\eta+\delta)}</annotation></semantics></math>.
+The second eigenvalue is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>509</mn><mo>−</mo><mn>220</mn><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>729</mn></mrow><annotation encoding="application/x-tex">(509-220\cos\delta)/729</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>η</mi><mo>,</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\eta,\delta)=(0,\pi/2)</annotation></semantics></math>
+its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+derivative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>220</mn><mi>/</mi><mn>729</mn></mrow><annotation encoding="application/x-tex">220/729</annotation></semantics></math>,
+while the first eigenvalue has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>
+derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4928</mn><mi>/</mi><mn>19683</mn></mrow><annotation encoding="application/x-tex">-4928/19683</annotation></semantics></math>.
+The eigenvalues there are distinct, so they can be ordered consistently
+in a neighbourhood. The Jacobian of the ordered pair is invertible. By
+the inverse function theorem, an open two-parameter set in the family
+consists of pairwise inequivalent planes.</p>
+<h2 id="tetrahedral-point">The tetrahedral point is non-isolated</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>o</mi></mrow><annotation encoding="application/x-tex">c,o</annotation></semantics></math>
+be the cuboctahedron and doubled octahedron as oriented in the <a
+href="../../index.html#n=12&amp;t=2&amp;subspace=molien-tetrahedral-n12-d2-t2">tetrahedral
+catalogue entry</a>. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>a</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>θ</mi><msub><mi>J</mi><mi>a</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">R_a(\theta)=e^{-i\theta J_a}</annotation></semantics></math>,
+the collective rotation
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>R</mi><mi>y</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi mathvariant="normal">arccos</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><msqrt><mn>3</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>R</mi><mi>z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>π</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+R_z(\pi/3)R_y\!\left(-\arccos(1/\sqrt3)\right)R_z(-\pi/4)
+</annotation></semantics></math> sends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>i</mi><msub><mi>v</mi><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">-iv_{-1,1}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>u</mi><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">-u_{-1,1}</annotation></semantics></math>.
+The certificate verifies these equalities on all Dicke coefficients by
+substituting the defining two-dimensional spin rotation in the
+degree-twelve homogeneous forms. The tetrahedral construction is due to
+<a href="https://arxiv.org/pdf/1610.05841#page=6">Pereira and
+Paul-Paddock, p. 6</a>.</p>
+<p>Along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>q</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>ϵ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">p=-1,\ q=e^{i\epsilon}</annotation></semantics></math>
+the invariant trace is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mfrac><mn>43384</mn><mn>59049</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+2-\frac{43384}{59049}(1-\cos\epsilon).
+</annotation></semantics></math> For small positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>
+it is strictly below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+and strictly decreasing. This gives pairwise inequivalent planes
+arbitrarily close to the tetrahedral point.</p>
+<h2 id="certificate">Exact certificate</h2>
+<p>The <a href="certificate.json">JSON certificate</a> contains the
+symbolic basis, all four reduced matrices, the invariant spectrum, its
+Jacobian, and the inertia data for the dimension bound. The <a
+href="verify.py">SymPy verifier</a> recomputes those quantities using
+the normalized Dicke splitting formula and verifies the explicit
+rotation. The two-qubit cross identities hold symbolically on the full
+phase torus.</p>
+<p>Run <code>python3 verify.py</code> in this directory to reproduce the
+checks.</p>
+</body>
+</html>
