@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Qubit measurement incompatibility and the symmetric-state
+catalogues</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1
+id="qubit-measurement-incompatibility-and-the-symmetric-state-catalogues">Qubit
+measurement incompatibility and the symmetric-state catalogues</h1>
+<p>Nechita and Laurent prove that the least white-noise compatibility
+degrees for four and six dichotomic qubit settings are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msqrt><mn>13</mn></msqrt></mrow><annotation encoding="application/x-tex">2/\sqrt{13}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>10</mn></msqrt><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\sqrt{10}/6</annotation></semantics></math>.
+The axes of the two extremizers are a planar trine with its normal and
+the six edge directions of a regular tetrahedron. Each sharp setting
+defines a line through the Bloch sphere. Taking both ends of each axis
+converts the measurement geometry into a Majorana constellation. See <a
+href="https://arxiv.org/abs/2612.36545">Nechita and Laurent, Theorems A
+and B</a>.</p>
+<h2 id="six-settings">A short proof of uniqueness for six settings</h2>
+<p>The preprint leaves the uniqueness of its optimal sextuple open in
+Section 6. The active facets in its proof give the needed restriction.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+be the Gram matrix of an optimal sextuple of unit directions. By Theorem
+5.3 and the dual characterization in Lemma 2.7,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>U</mi></mrow><annotation encoding="application/x-tex">U^2=2U</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mrow><mi>ϵ</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>±</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mn>6</mn></msup></mrow></msub><msup><mi>ϵ</mi><mi>T</mi></msup><mi>U</mi><mi>ϵ</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\max_{\epsilon\in\{\pm1\}^6}\epsilon^TU\epsilon=10</annotation></semantics></math>.
+The sharpness of every optimal measurement follows from Lemma 2.5 and
+the strict gap between the six-setting optimum and the five-setting
+bound in Eq. (5.7).</p>
+<p>The point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>I</mi><mi>/</mi><mn>3</mn><mo>+</mo><mn>2</mn><mi>U</mi><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">C=I/3+2U/3</annotation></semantics></math>
+lies in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">T</mi></mrow><mn>6</mn></msub><annotation encoding="application/x-tex">\mathrm{CUT}_6</annotation></semantics></math>
+by Lemma 5.2. It maximizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>U</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle U,C\rangle</annotation></semantics></math>
+since its value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>3</mn><mo>+</mo><mn>2</mn><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>U</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>3</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\operatorname{tr}(U)/3+2\operatorname{tr}(U^2)/3=10</annotation></semantics></math>.
+The full list of cut facets is in Theorem 3.4(b), based on <a
+href="https://link.springer.com/book/10.1007/978-3-642-04295-9">Deza and
+Laurent, Section 30.6</a>. Every facet has the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mi>T</mi></msup><mi>C</mi><mi>b</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b^TCb\ge 1</annotation></semantics></math>.
+The last two families have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\|b\|^2=5</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math>
+and are strictly slack at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.
+An active facet must be a triangle with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\|b\|^2=3</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>b</mi><mi>T</mi></msup><mi>U</mi><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b^TUb=0</annotation></semantics></math>.
+Such a triangle describes a signed zero sum of three unit vectors. Every
+one of its three off-diagonal inner products has magnitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.</p>
+<p>In the affine space of symmetric matrices with unit diagonal, the
+normal cone is generated by the outward normals of the active facets.
+Thus the off-diagonal part of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a nonnegative linear combination of the off-diagonal parts of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>b</mi><msup><mi>b</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">-bb^T</annotation></semantics></math>
+for those triangles. Any nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">U_{ij}</annotation></semantics></math>
+occurs in an active triangle and therefore has magnitude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>U</mi><mn>2</mn></msup><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(U^2)_{ii}=2</annotation></semantics></math>,
+each row has exactly four nonzero off-diagonal entries and one zero.
+Choose one orthogonal pair as the coordinate axes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">e_1,e_2</annotation></semantics></math>.
+After choosing signs so that the third component is positive, the other
+four directions must be the four distinct vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>±</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mi>±</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\pm 1/2,\pm 1/2,1/\sqrt2)</annotation></semantics></math>.
+These are the six cuboctahedral lines after a rotation. This establishes
+uniqueness up to rotations, relabelling of settings and relabelling of
+outcomes. The accompanying script independently checks the last step by
+enumerating signed Gram matrices.</p>
+<h2 id="hexagonal-bipyramid">Eight qubits</h2>
+<p>The planar trine and its normal give the hexagonal bipyramid, with
+homogeneous Majorana polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>X</mi><mn>6</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>6</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">XY(X^6-Y^6)</annotation></semantics></math>
+in a suitable orientation. Up to a rotation about the polar axis, the
+normalized Dicke state is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>h</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>8</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>8</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msqrt><mn>2</mn></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|h\rangle=(|D_8^{(1)}\rangle+|D_8^{(7)}\rangle)/\sqrt2 .
+</annotation></semantics></math></p>
+<p>Its two-qubit symmetric marginal has diagonal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3/8,1/4,3/8)</annotation></semantics></math>,
+so it is exactly 1-AC, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P_1=1/2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mn>11</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">P_2=11/32</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mn>21</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">S_2=21/2</annotation></semantics></math>.
+The <a
+href="../../../anticoherent-state-catalogue/index.html#n=8&amp;t=1&amp;state=ac-n8-hexagonal-bipyramid">exact
+Dicke state and Majorana viewer</a> are in the AC states catalogue. The
+state is the sum of the first two displayed basis vectors of the maximal
+<a
+href="../../index.html#n=8&amp;t=1&amp;subspace=acliege-%CE%A0_8_3_1">three-dimensional
+1-AC subspace</a>, divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>.
+The <a
+href="../../../anticoherent-state-catalogue/index.html#n=8&amp;t=3&amp;state=ac-n8-t3">pure-state
+table</a> also has exact 3-AC states at this size. The measurement
+extremum selects a specific 1-AC state inside an existing catalogue
+subspace.</p>
+<h2 id="cuboctahedron">Twelve qubits</h2>
+<p>The six axes give the cuboctahedron, with one point for each unit
+direction proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>±</mi><mn>1</mn><mo>,</mo><mi>±</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\pm1,\pm1,0)</annotation></semantics></math>
+and its coordinate permutations. The normalized Dicke state is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>c</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msqrt><mn>10</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mn>22</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mi>/</mi><mn>8</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|c\rangle=\bigl[\sqrt{10}(|D_{12}^{(0)}\rangle+|D_{12}^{(12)}\rangle)
+-\sqrt{22}(|D_{12}^{(4)}\rangle+|D_{12}^{(8)}\rangle)\bigr]/8 .
+</annotation></semantics></math></p>
+<p>Its Majorana polynomial is proportional to the invariant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>12</mn></msub><annotation encoding="application/x-tex">H_{12}</annotation></semantics></math>.
+The <a
+href="../../../anticoherent-state-catalogue/index.html#n=12&amp;t=3&amp;state=ac-n12-cuboctahedron">exact
+Dicke state and Majorana viewer</a> are in the AC states catalogue. It
+is exactly 3-AC with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>4</mn></msub><mo>=</mo><mn>11</mn><mi>/</mi><mn>54</mn><mo>&gt;</mo><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">P_4=11/54&gt;1/5</annotation></semantics></math>.
+It attains the catalogued
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P_1=1/2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">P_2=1/3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">P_3=1/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">S_2=22</annotation></semantics></math>
+minima. Its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>4</mn></msub><mo>=</mo><mn>385</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">S_4=385/3</annotation></semantics></math>
+exceeds the catalogued minimum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>99</mn><annotation encoding="application/x-tex">99</annotation></semantics></math>.
+See the <a
+href="../../../reduced-purity-catalogue/index.html#n=12&amp;k=3&amp;mode=min">purity
+record</a> and the <a
+href="../../../symmetric-sector-catalogue/index.html#n=12&amp;k=2&amp;mode=min">sector
+record</a>.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>o</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msqrt><mn>7</mn></msqrt><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false" form="prefix">|</mo><msubsup><mi>D</mi><mn>12</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">|o\rangle=[\sqrt7(|D_{12}^{(2)}\rangle+|D_{12}^{(10)}\rangle)
+-\sqrt2|D_{12}^{(6)}\rangle]/4</annotation></semantics></math>. Its
+constellation consists of the six octahedral vertices, each counted
+twice. The sign of the central Dicke coefficient puts it in the same
+orientation as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>12</mn></msub><annotation encoding="application/x-tex">H_{12}</annotation></semantics></math>.
+Its Majorana form is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>F</mi><mn>6</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">F_6^2</annotation></semantics></math>.
+The two orthonormal states span the tetrahedral plane of <a
+href="https://arxiv.org/pdf/1610.05841#page=6">Pereira and Paul-Paddock,
+arXiv p. 6</a>, already in the <a href="../molien/bases.json">Molien
+data</a>. The mixed two-qubit reduction vanishes, and its three-qubit
+counterpart is nonzero and anti-Hermitian. This also shows that every
+real superposition is 3-AC, while the complex plane is 2-AC. The plane
+attains the catalogued maximum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K(12,2)=2</annotation></semantics></math>.
+See the <a
+href="../../index.html#n=12&amp;t=2&amp;subspace=molien-tetrahedral-n12-d2-t2">two
+exact basis vectors</a>.</p>
+<p>Two normalized superpositions give the regular icosahedron,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>21</mn><mi>/</mi><mn>32</mn></mrow></msqrt><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>c</mi><mo stretchy="false" form="postfix">⟩</mo><mspace width="0.222em"></mspace><mo>±</mo><mspace width="0.222em"></mspace><msqrt><mrow><mn>11</mn><mi>/</mi><mn>32</mn></mrow></msqrt><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>o</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sqrt{21/32}\,|c\rangle\ \pm\ \sqrt{11/32}\,|o\rangle .
+</annotation></semantics></math></p>
+<p>These are the only rays in the plane with AC order at least four.
+Indeed, writing a normalized state as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mi>c</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo><mi>o</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">a|c\rangle+b|o\rangle</annotation></semantics></math>,
+the anti-Hermitian three-qubit cross reduction first forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Im</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mover><mi>b</mi><mo accent="true">¯</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{Im}(a\overline b)=0</annotation></semantics></math>.
+For these real rays the row-zero diagonal deviation at order four is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>/</mi><mn>180</mn><mo>−</mo><mn>7</mn><mo stretchy="false" form="prefix">|</mo><mi>b</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>/</mi><mn>660</mn></mrow><annotation encoding="application/x-tex">|a|^2/180-7|b|^2/660</annotation></semantics></math>.
+Its vanishing forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>b</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mn>11</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">|b|^2=11/32</annotation></semantics></math>,
+and both resulting rays satisfy the order-five condition. Thus non-real
+rays have exact order two and the other real rays have exact order
+three.</p>
+<p>A rotation by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>
+about the chosen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+axis exchanges the two icosahedral rays. The script verifies the
+icosahedral polynomial in Cartesian axes and the exact five-qubit
+identity marginal. These are rotated representatives of the <a
+href="../../../anticoherent-state-catalogue/index.html#n=12&amp;t=5&amp;state=ac-n12-t5">catalogued
+5-AC state</a>. The cuboctahedron and icosahedron both lie in the
+all-simple Majorana partition, whose maximum AC order is five. The
+doubled octahedron lies in the <a
+href="../../../majorana-degeneracy-catalogue/index.html#n=12&amp;partition=2-2-2-2-2-2&amp;state=gmax-n12-t3">partition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mn>6</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2^6)</annotation></semantics></math></a>,
+whose maximum is three.</p>
+<p>The six icosahedral axes have a larger compatibility degree,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>6</mn><mo>≃</mo><mn>0.539345</mn></mrow><annotation encoding="application/x-tex">(1+\sqrt5)/6\simeq0.539345</annotation></semantics></math>.
+For an upper bound, use equal dual weights in Lemma 2.7 and the maximum
+squared signed sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>2</mn><msqrt><mn>5</mn></msqrt></mrow><annotation encoding="application/x-tex">6+2\sqrt5</annotation></semantics></math>.
+For attainment, the twelve unit vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+give a parent POVM with effects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>+</mo><mi>v</mi><mo>⋅</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">(I+v\cdot\sigma)/12</annotation></semantics></math>.
+Label outcomes by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sgn</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>i</mi></msub><mo>⋅</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{sgn}(u_i\cdot v)</annotation></semantics></math>
+for each axis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math>.
+One antipodal pair gives absolute inner product one, and the other five
+pairs give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mn>5</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt5</annotation></semantics></math>.
+Rotational symmetry about the axis then yields the claimed signed
+marginal. This is the numerical six-setting Thomson value in <a
+href="https://arxiv.org/pdf/1704.02994#page=7">Bavaresco et al., Table
+I</a>. The two measurement thresholds and the two AC orders give an
+explicit reversal of the two criteria on the same pair of
+constellations.</p>
+<h2 id="other-references">Other references</h2>
+<ul>
+<li><a href="https://arxiv.org/pdf/2512.17706#page=44">Bluhm et al.,
+Theorem 6.9 and Conjecture 6.10</a> identify the four-axis geometry and
+conjecture its compatibility optimum. Nechita and Laurent prove it and
+classify the extremizers.</li>
+<li><a href="https://arxiv.org/abs/2509.10381">Designolle</a> gives a
+noncommutative sum-of-squares hierarchy for parent measurements. The
+analogy with the catalogue’s moment certificates is at the level of
+proof strategy. Transferring a certificate requires a separate
+formulation of the AC compression constraints.</li>
+<li><a href="https://arxiv.org/abs/1509.08300">Baguette et al., Sections
+III–IV</a> connect Majorana point groups, AC order and SLOCC. Within the
+all-simple partition the cuboctahedron and icosahedron belong to
+different SLOCC classes. Both are 1-AC and hence have locally maximally
+mixed marginals. If they belonged to one SLOCC class they would be
+locally unitarily equivalent, which would preserve the maximally mixed
+symmetric reductions for a collective rotation of these symmetric
+states. See also <a href="https://arxiv.org/abs/1407.1738">Baguette,
+Bastin and Martin</a>.</li>
+</ul>
+<p>Run <a href="verify.py"><code>verify.py</code></a> with SymPy to
+reproduce the exact checks. The <a href="build_states.py">state
+generator</a> derives the shared catalogue records from the Dicke
+formulas.</p>
+</body>
+</html>

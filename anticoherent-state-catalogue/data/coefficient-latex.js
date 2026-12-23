@@ -18,6 +18,7 @@ window.AC_COEFFICIENT_LATEX = Object.freeze({
   "-sqrt(21)/6": "- \\frac{\\sqrt{21}}{6}",
   "-sqrt(21)/8": "- \\frac{\\sqrt{21}}{8}",
   "-sqrt(210)/50": "- \\frac{\\sqrt{210}}{50}",
+  "-sqrt(22)/8": "- \\frac{\\sqrt{22}}{8}",
   "-sqrt(26985)/375": "- \\frac{\\sqrt{26985}}{375}",
   "-sqrt(2730)/300 + sqrt(2196870)*I/2700": "- \\frac{\\sqrt{2730}}{300} + \\frac{\\sqrt{2196870} i}{2700}",
   "-sqrt(30)/12": "- \\frac{\\sqrt{30}}{12}",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogueSHA256": "89971eb98f92fca01567b8ac1af785bc31823765a4e8bb88cf29742c47643bd1",
+  "catalogueSHA256": "a45229ad49ac77aabf07f498bee460a6d935ba8e34243a41c3ff6c03ece2a172",
   "convention": {
     "polynomial": "P(z)=sum_r (-1)^r sqrt(binomial(n,r)) c_r z^r",
     "sphere": "(2 Re(z), -2 Im(z), |z|^2-1)/(1+|z|^2); infinity is north",
@@ -10111,6 +10111,208 @@
         12
       ],
       "multiplicityEvidence": "exact polynomial factorization"
+    },
+    "ac-n8-hexagonal-bipyramid": {
+      "points": [
+        {
+          "x": 0.0,
+          "y": -0.0,
+          "z": -1.0,
+          "multiplicity": 1
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.0,
+          "multiplicity": 1
+        },
+        {
+          "x": 0.8660254037844387,
+          "y": -0.49999999999999994,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": 6.123233995736766e-17,
+          "y": -1.0,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": -0.8660254037844387,
+          "y": -0.49999999999999994,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": -0.8660254037844388,
+          "y": 0.4999999999999998,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": -1.8369701987210297e-16,
+          "y": 1.0,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": 0.8660254037844384,
+          "y": 0.5000000000000004,
+          "z": 0.0,
+          "multiplicity": 1
+        }
+      ],
+      "diagnostics": {
+        "coefficientSource": "saved exact Dicke coefficients",
+        "squareFreeFactorizationExact": true,
+        "zeroMultiplicity": 1,
+        "infinityMultiplicity": 1,
+        "nonzeroRootStep": 6,
+        "reducedPolynomialFactors": [
+          {
+            "polynomial": "y + 1",
+            "multiplicity": 1
+          }
+        ],
+        "projectiveDickeReconstructionError": 6.044300044593977e-16,
+        "exactFormulaVsSavedCoefficientsError": 0.0,
+        "maxUnitSphereError": 0.0,
+        "minimumDistinctPointDistance": 0.9999999999999997,
+        "rootPrecisionDecimalDigits": 40,
+        "inputFingerprint": "c372f251189a3594c136959e69c70ca71ca6c5dbe2a235e9139a4b9c454a9303"
+      },
+      "id": "ac-n8-hexagonal-bipyramid",
+      "n": 8,
+      "label": "Hexagonal bipyramid",
+      "evidence": "Exact alternate minimizer. The Majorana points come from the measurement axes of Nechita and Laurent.",
+      "coordinateMethod": "Exact square-free factorization followed by numerical roots.",
+      "partition": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "multiplicityEvidence": "exact polynomial factorization"
+    },
+    "ac-n12-cuboctahedron": {
+      "points": [
+        {
+          "x": 0.7071067811865476,
+          "y": -0.7071067811865475,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": -0.7071067811865475,
+          "y": -0.7071067811865476,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": -0.7071067811865477,
+          "y": 0.7071067811865475,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": 0.7071067811865474,
+          "y": 0.7071067811865477,
+          "z": 0.0,
+          "multiplicity": 1
+        },
+        {
+          "x": 0.7071067811865475,
+          "y": -0.0,
+          "z": -0.7071067811865475,
+          "multiplicity": 1
+        },
+        {
+          "x": 4.3297802811774664e-17,
+          "y": -0.7071067811865475,
+          "z": -0.7071067811865475,
+          "multiplicity": 1
+        },
+        {
+          "x": -0.7071067811865475,
+          "y": -8.659560562354933e-17,
+          "z": -0.7071067811865475,
+          "multiplicity": 1
+        },
+        {
+          "x": -1.2989340843532398e-16,
+          "y": 0.7071067811865475,
+          "z": -0.7071067811865475,
+          "multiplicity": 1
+        },
+        {
+          "x": 0.7071067811865475,
+          "y": -0.0,
+          "z": 0.7071067811865475,
+          "multiplicity": 1
+        },
+        {
+          "x": 4.3297802811774664e-17,
+          "y": -0.7071067811865475,
+          "z": 0.7071067811865475,
+          "multiplicity": 1
+        },
+        {
+          "x": -0.7071067811865475,
+          "y": -8.659560562354933e-17,
+          "z": 0.7071067811865475,
+          "multiplicity": 1
+        },
+        {
+          "x": -1.2989340843532398e-16,
+          "y": 0.7071067811865475,
+          "z": 0.7071067811865475,
+          "multiplicity": 1
+        }
+      ],
+      "diagnostics": {
+        "coefficientSource": "saved exact Dicke coefficients",
+        "squareFreeFactorizationExact": true,
+        "zeroMultiplicity": 0,
+        "infinityMultiplicity": 0,
+        "nonzeroRootStep": 4,
+        "reducedPolynomialFactors": [
+          {
+            "polynomial": "y**3 - 33*y**2 - 33*y + 1",
+            "multiplicity": 1
+          }
+        ],
+        "projectiveDickeReconstructionError": 4.888187924066019e-16,
+        "exactFormulaVsSavedCoefficientsError": 0.0,
+        "maxUnitSphereError": 2.220446049250313e-16,
+        "minimumDistinctPointDistance": 0.9999999999999998,
+        "rootPrecisionDecimalDigits": 40,
+        "inputFingerprint": "b72469ce949845a94068ae8d80c374cb09a01a8fde0c4ee19a9aa5454abd825a"
+      },
+      "id": "ac-n12-cuboctahedron",
+      "n": 12,
+      "label": "Cuboctahedron",
+      "evidence": "Exact alternate minimizer. The Majorana points come from the measurement axes of Nechita and Laurent.",
+      "coordinateMethod": "Exact square-free factorization followed by numerical roots.",
+      "partition": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "multiplicityEvidence": "exact polynomial factorization"
     }
   },
   "validation": {
@@ -10120,5 +10322,9 @@
     "maximumProjectiveDickeReconstructionError": 1.6376571542543566e-15,
     "maximumUnitSphereError": 5.551115123125783e-16,
     "noNumericalRootClustering": true
-  }
+  },
+  "alternateRecordIds": [
+    "ac-n8-hexagonal-bipyramid",
+    "ac-n12-cuboctahedron"
+  ]
 }

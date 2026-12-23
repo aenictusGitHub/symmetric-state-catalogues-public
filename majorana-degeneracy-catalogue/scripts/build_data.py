@@ -1,7 +1,7 @@
 """Build the offline Majorana-degeneracy catalogue from exact research records."""
 from pathlib import Path
 from collections import Counter
-import json, math, cmath, re, html
+import json, math, cmath, re, html, runpy
 import sympy as s
 from partition_catalogue import reindex
 from liege_library import attach_library
@@ -164,5 +164,7 @@ data=reindex(data)
 data=attach_library(data,ROOT)
 data=attach_acliege_exact(data,ROOT)
 data=attach_pure_ac_updates(data,ROOT)
+measurement_script=ROOT.parent/'ac-subspace-catalogue/research/measurement-incompatibility/attach_degeneracy.py'
+data=runpy.run_path(str(measurement_script))['attach_degeneracy'](data)
 update_catalogue(data,ROOT)
 print('Built',len(data['entries']),'partition records,',len(states),'verified representatives:',data['validation'])

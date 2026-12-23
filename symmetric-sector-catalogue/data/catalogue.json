@@ -3685,6 +3685,10 @@
           "sourceId": "symmetric-draft",
           "page": 14,
           "location": "Table III"
+        },
+        {
+          "sourceId": "nechita-laurent-2026",
+          "location": "Measurement axes of the alternate Majorana minimizer"
         }
       ],
       "sectorVector": [
@@ -3707,7 +3711,55 @@
         },
         "source": "research/certificates/lp-bounds.json"
       },
-      "updatedDate": "2026-10-28"
+      "updatedDate": "2026-10-28",
+      "alternateMinimizers": [
+        {
+          "id": "ac-n8-hexagonal-bipyramid",
+          "label": "Hexagonal bipyramid",
+          "stateLatex": "\\frac{|D_{8}^{(1)}\\rangle+|D_{8}^{(7)}\\rangle}{\\sqrt{2}}",
+          "value": "0",
+          "coefficients": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865476,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865476,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "stateUrl": "../anticoherent-state-catalogue/index.html#n=8&t=1&state=ac-n8-hexagonal-bipyramid",
+          "proofUrl": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#hexagonal-bipyramid"
+        }
+      ]
     },
     {
       "n": 8,
@@ -10793,6 +10845,10 @@
           "sourceId": "symmetric-draft",
           "page": 12,
           "location": "Eq. (A60)"
+        },
+        {
+          "sourceId": "nechita-laurent-2026",
+          "location": "Measurement axes of the alternate Majorana minimizer"
         }
       ],
       "sectorVector": [
@@ -10819,7 +10875,71 @@
         },
         "source": "research/certificates/lp-bounds.json"
       },
-      "updatedDate": "2026-10-28"
+      "updatedDate": "2026-10-28",
+      "alternateMinimizers": [
+        {
+          "id": "ac-n12-cuboctahedron",
+          "label": "Cuboctahedron",
+          "stateLatex": "\\frac{\\sqrt{10}(|D_{12}^{(0)}\\rangle+|D_{12}^{(12)}\\rangle)-\\sqrt{22}(|D_{12}^{(4)}\\rangle+|D_{12}^{(8)}\\rangle)}{8}",
+          "value": "22",
+          "coefficients": [
+            [
+              0.39528470752104744,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.5863019699779287,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.5863019699779287,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.39528470752104744,
+              0.0
+            ]
+          ],
+          "stateUrl": "../anticoherent-state-catalogue/index.html#n=12&t=3&state=ac-n12-cuboctahedron",
+          "proofUrl": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#cuboctahedron"
+        }
+      ]
     },
     {
       "n": 12,
@@ -13519,6 +13639,15 @@
       "url": "https://arxiv.org/pdf/2612.19024v1",
       "role": "Casimir sum rule · arXiv:2612.19024v1",
       "summary": "Lemma A.4 fixes the mean Casimir eigenvalue for a symmetric pure state. The catalogue translates this identity into a check on sector lengths. All 154 saved sector vectors satisfy the rule to within $1.13\\times10^{-15}$ in absolute value. The proofs of the extrema are separate."
+    },
+    {
+      "id": "nechita-laurent-2026",
+      "title": "Most incompatible dichotomic qubit measurements: four and six settings via the cut polytope and the elliptope",
+      "shortTitle": "Nechita and Laurent · arXiv:2612.36545",
+      "authors": "Ion Nechita and Monique Laurent",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.36545v1",
+      "notes": "Theorems A and B give the sharp measurement thresholds and optimal axes. The catalogue proves the six-setting uniqueness claim using the active facets of the cut polytope."
     }
   ],
   "constructions": [

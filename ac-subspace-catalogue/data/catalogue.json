@@ -1512,7 +1512,8 @@
         "tensor-gram-bound",
         "first-order-saturation-obstruction",
         "rectangular-tensor-bound",
-        "tensor-packing-saturation"
+        "tensor-packing-saturation",
+        "measurement-incompatibility"
       ],
       "piCodeBound": {
         "casimirUpper": null,
@@ -3055,6 +3056,7 @@
         "reflection-pairs-n12-k5-t1",
         "family46-n12",
         "radical-n12-k2-t2",
+        "molien-tetrahedral-n12-d2-t2",
         "moment-compression-n12-k2-t2",
         "line-ac-n12-t5",
         "line-acliege-n12-t5",
@@ -3075,6 +3077,7 @@
         "tensor-packing-saturation",
         "first-order-analytic-family",
         "radical-reconstructions",
+        "molien-constructions",
         "prescribed-moment-constructions"
       ],
       "piCodeBound": {
@@ -3122,6 +3125,7 @@
       ],
       "status": "proven",
       "subspaceIds": [
+        "molien-tetrahedral-n12-d2-t2",
         "radical-n12-k2-t2",
         "moment-compression-n12-k2-t2",
         "line-ac-n12-t5",
@@ -3141,7 +3145,9 @@
         "ancilla-inertia-bound",
         "second-order-spin2-inertia",
         "radical-reconstructions",
-        "prescribed-moment-constructions"
+        "molien-constructions",
+        "prescribed-moment-constructions",
+        "measurement-incompatibility"
       ],
       "piCodeBound": {
         "casimirUpper": null,
@@ -20131,6 +20137,14 @@
         {
           "label": "Π_8_3_1 · line 714",
           "url": "references/ACLiege.jl"
+        },
+        {
+          "label": "Hexagonal bipyramid · sum of the first two basis vectors",
+          "url": "../anticoherent-state-catalogue/index.html#n=8&t=1&state=ac-n8-hexagonal-bipyramid"
+        },
+        {
+          "label": "Four-setting measurement geometry",
+          "url": "research/measurement-incompatibility/index.html#hexagonal-bipyramid"
         }
       ],
       "notes": "Exact formula transcribed from the Julia file; all cross terms independently verified.",
@@ -103501,6 +103515,364 @@
             "-302091911096699433806381599338270289835107619511473651376419198022146013652361489620557679/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
           ]
         }
+      }
+    },
+    {
+      "id": "molien-tetrahedral-n12-d2-t2",
+      "n": 12,
+      "t": 2,
+      "dimension": 2,
+      "label": "Tetrahedral 2-AC plane · cuboctahedron and doubled octahedron",
+      "evidence": "exact",
+      "references": [
+        {
+          "label": "Molien constructions, analytical bases and proof",
+          "url": "research/molien/index.html"
+        },
+        {
+          "label": "Exact polynomial and normalized Dicke bases",
+          "url": "research/molien/bases.json"
+        },
+        {
+          "label": "Independent full-subspace verification",
+          "url": "research/molien/independent-verification.json"
+        },
+        {
+          "label": "Cuboctahedron · exact 3-AC witness",
+          "url": "../anticoherent-state-catalogue/index.html#n=12&t=3&state=ac-n12-cuboctahedron"
+        },
+        {
+          "label": "Six-measurement uniqueness proof",
+          "url": "research/measurement-incompatibility/index.html#six-settings"
+        },
+        {
+          "label": "The tetrahedral plane and its two icosahedral rays",
+          "url": "research/measurement-incompatibility/index.html#cuboctahedron"
+        },
+        {
+          "label": "Nechita and Laurent · arXiv:2612.36545",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        },
+        {
+          "label": "Exact checks of the displayed basis",
+          "url": "research/measurement-incompatibility/verify.py"
+        }
+      ],
+      "notes": "The invariant forms H₁₂ and F₆² span this maximum-dimensional 2-AC plane. Both displayed vectors are exactly 3-AC. Two real rays in this plane reach order five.",
+      "verification": {
+        "exact": true,
+        "method": "Exact orthonormality and every ordered cross reduced matrix.",
+        "orthogonalityError": 2.220446049250313e-16,
+        "crossReductionError": 1.3597399555105182e-16
+      },
+      "basis": [
+        {
+          "id": "molien-tetrahedral-n12-d2-t2-basis-1",
+          "n": 12,
+          "label": "Cuboctahedron",
+          "coefficients": [
+            [
+              0.39528470752104744,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.5863019699779287,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.5863019699779287,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.39528470752104744,
+              0.0
+            ]
+          ],
+          "evidence": "Exact basis vector of an exactly verified subspace. Its constellation and symmetry group describe this vector, not the whole subspace.",
+          "exactCoefficients": [
+            "sqrt(10)/8",
+            "0",
+            "0",
+            "0",
+            "-sqrt(22)/8",
+            "0",
+            "0",
+            "0",
+            "-sqrt(22)/8",
+            "0",
+            "0",
+            "0",
+            "sqrt(10)/8"
+          ],
+          "stateLatex": "|u_{1}\\rangle=\\frac{\\sqrt{10}}{8}|D_{12}^{(0)}\\rangle-\\frac{\\sqrt{22}}{8}|D_{12}^{(4)}\\rangle-\\frac{\\sqrt{22}}{8}|D_{12}^{(8)}\\rangle+\\frac{\\sqrt{10}}{8}|D_{12}^{(12)}\\rangle",
+          "points": [
+            {
+              "x": 0.7071067811865476,
+              "y": -0.7071067811865475,
+              "z": 0.0,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.7071067811865475,
+              "y": -0.7071067811865476,
+              "z": 0.0,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.7071067811865477,
+              "y": 0.7071067811865475,
+              "z": 0.0,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.7071067811865474,
+              "y": 0.7071067811865477,
+              "z": 0.0,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.7071067811865475,
+              "y": -0.0,
+              "z": -0.7071067811865475,
+              "multiplicity": 1
+            },
+            {
+              "x": 4.3297802811774664e-17,
+              "y": -0.7071067811865475,
+              "z": -0.7071067811865475,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.7071067811865475,
+              "y": -8.659560562354933e-17,
+              "z": -0.7071067811865475,
+              "multiplicity": 1
+            },
+            {
+              "x": -1.2989340843532398e-16,
+              "y": 0.7071067811865475,
+              "z": -0.7071067811865475,
+              "multiplicity": 1
+            },
+            {
+              "x": 0.7071067811865475,
+              "y": -0.0,
+              "z": 0.7071067811865475,
+              "multiplicity": 1
+            },
+            {
+              "x": 4.3297802811774664e-17,
+              "y": -0.7071067811865475,
+              "z": 0.7071067811865475,
+              "multiplicity": 1
+            },
+            {
+              "x": -0.7071067811865475,
+              "y": -8.659560562354933e-17,
+              "z": 0.7071067811865475,
+              "multiplicity": 1
+            },
+            {
+              "x": -1.2989340843532398e-16,
+              "y": 0.7071067811865475,
+              "z": 0.7071067811865475,
+              "multiplicity": 1
+            }
+          ],
+          "geometryVerification": {
+            "coefficientSource": "saved exact Dicke coefficients",
+            "squareFreeFactorizationExact": true,
+            "zeroMultiplicity": 0,
+            "infinityMultiplicity": 0,
+            "nonzeroRootStep": 4,
+            "reducedPolynomialFactors": [
+              {
+                "polynomial": "y**3 - 33*y**2 - 33*y + 1",
+                "multiplicity": 1
+              }
+            ],
+            "projectiveDickeReconstructionError": 4.888187924066019e-16,
+            "exactFormulaVsSavedCoefficientsError": 0.0,
+            "maxUnitSphereError": 2.220446049250313e-16,
+            "minimumDistinctPointDistance": 0.9999999999999998,
+            "rootPrecisionDecimalDigits": 40,
+            "inputFingerprint": "b72469ce949845a94068ae8d80c374cb09a01a8fde0c4ee19a9aa5454abd825a"
+          }
+        },
+        {
+          "id": "molien-tetrahedral-n12-d2-t2-basis-2",
+          "n": 12,
+          "label": "Doubled octahedron",
+          "coefficients": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.6614378277661477,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.3535533905932738,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.6614378277661477,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "evidence": "Exact basis vector of an exactly verified subspace. Its constellation and symmetry group describe this vector, not the whole subspace.",
+          "exactCoefficients": [
+            "0",
+            "0",
+            "sqrt(7)/4",
+            "0",
+            "0",
+            "0",
+            "-sqrt(2)/4",
+            "0",
+            "0",
+            "0",
+            "sqrt(7)/4",
+            "0",
+            "0"
+          ],
+          "stateLatex": "|u_{2}\\rangle=\\frac{\\sqrt{7}}{4}|D_{12}^{(2)}\\rangle-\\frac{\\sqrt{2}}{4}|D_{12}^{(6)}\\rangle+\\frac{\\sqrt{7}}{4}|D_{12}^{(10)}\\rangle",
+          "points": [
+            {
+              "x": 0.0,
+              "y": -0.0,
+              "z": -1.0,
+              "multiplicity": 2
+            },
+            {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0,
+              "multiplicity": 2
+            },
+            {
+              "x": 1.0,
+              "y": -0.0,
+              "z": 0.0,
+              "multiplicity": 2
+            },
+            {
+              "x": 6.123233995736766e-17,
+              "y": -1.0,
+              "z": 0.0,
+              "multiplicity": 2
+            },
+            {
+              "x": -1.0,
+              "y": -1.2246467991473532e-16,
+              "z": 0.0,
+              "multiplicity": 2
+            },
+            {
+              "x": -1.8369701987210297e-16,
+              "y": 1.0,
+              "z": 0.0,
+              "multiplicity": 2
+            }
+          ],
+          "geometryVerification": {
+            "coefficientSource": "saved exact Dicke coefficients",
+            "squareFreeFactorizationExact": true,
+            "zeroMultiplicity": 2,
+            "infinityMultiplicity": 2,
+            "nonzeroRootStep": 4,
+            "reducedPolynomialFactors": [
+              {
+                "polynomial": "y - 1",
+                "multiplicity": 2
+              }
+            ],
+            "projectiveDickeReconstructionError": 7.456256299552355e-16,
+            "exactFormulaVsSavedCoefficientsError": 0.0,
+            "maxUnitSphereError": 0.0,
+            "minimumDistinctPointDistance": 1.414213562373095,
+            "rootPrecisionDecimalDigits": 40
+          }
+        }
+      ],
+      "molienConstruction": {
+        "group": "tetrahedral",
+        "character": "trivial",
+        "guaranteedOrder": 2,
+        "verifiedAchievedOrder": 2
       }
     },
     {
@@ -272492,6 +272864,23 @@
           "url": "research/catalogue-independent-audit.json"
         }
       ]
+    },
+    {
+      "id": "measurement-incompatibility",
+      "title": "Cuboctahedron and the six-measurement optimum",
+      "summary": "The active cut-polytope facets force the optimal six axes to be the axes of a cuboctahedron. The corresponding Majorana state is part of the twelve-qubit tetrahedral plane.",
+      "formulaLatex": "\\gamma(2,6)=\\frac{\\sqrt{10}}6",
+      "bodyHtml": "<p>The six-setting extremizer is unique up to collective rotations, permutations and outcome relabelling. The proof uses the tight-frame equality of Nechita and Laurent and the normal cone at their contracted cut matrix.</p>",
+      "references": [
+        {
+          "label": "Proof of uniqueness",
+          "url": "research/measurement-incompatibility/index.html#six-settings"
+        },
+        {
+          "label": "Nechita and Laurent · arXiv:2612.36545v1",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        }
+      ]
     }
   ],
   "sources": [
@@ -272537,6 +272926,15 @@
       "year": 2026,
       "url": "https://arxiv.org/abs/2612.19024v1",
       "notes": "Preprint arXiv:2612.19024v1. Corollary 3.1 and Theorem 4.1 give general bounds. The catalogue applies the transform of Eq. (77) to AC planes at (25, 5) and (42, 7)."
+    },
+    {
+      "id": "nechita-laurent-2026",
+      "title": "Most incompatible dichotomic qubit measurements: four and six settings via the cut polytope and the elliptope",
+      "shortTitle": "Nechita and Laurent · arXiv:2612.36545",
+      "authors": "Ion Nechita and Monique Laurent",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.36545v1",
+      "notes": "Theorems A and B give the sharp measurement thresholds and optimal axes. The catalogue proves the six-setting uniqueness claim using the active facets of the cut polytope."
     }
   ],
   "sourceCaveats": [
@@ -272551,13 +272949,13 @@
     "A Majorana constellation and its symmetry label belong to an individual basis vector. They are not invariants of the subspace or of a change of basis."
   ],
   "validation": {
-    "exactSubspaces": 289,
+    "exactSubspaces": 290,
     "numericalSubspaces": 38,
     "entries": 332,
     "exactMaxima": 203,
     "provedEmpty": 92,
     "ranges": 37,
-    "molienSubspaces": 7,
+    "molienSubspaces": 8,
     "paperConjectures": 33,
     "conjectureStatuses": {
       "confirmed": 33,

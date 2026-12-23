@@ -6,6 +6,8 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 def read(path):return json.loads((ROOT/path).read_text())
 witnesses=read('research/states.json')
+measurement_geometry=read('../ac-subspace-catalogue/research/measurement-incompatibility/states.json')
+witnesses['states'].extend(measurement_geometry['states'])
 cross_witnesses=read('research/cross-catalogue/exact-states.json')
 witnesses['states'].extend(cross_witnesses['states'])
 witnesses['states'].extend(read('research/exact-orders/states.json')['states'])
@@ -27,6 +29,7 @@ for source in sources:
         source['notes']='The multipole characterization is used here. Two Table IV rows on p.17 require the corrections documented above: the nine-qubit order is 2, and the ten-qubit printed coefficients are misnormalized.'
 sources.append({'id':'acliege-julia','title':'ACLiege: explicit states and anticoherent subspaces','filename':'ACLiege.jl','pdf':'references/ACLiege.jl','authors':'John Martin; credits in the source include M. Grassl','year':2026,'notes':'Supplied Julia source, read without executing it. Sixteen pure-state formulas and ten subspace bases were independently checked exactly. Decimal-only and malformed records are distinguished in the audit.'})
 sources.append({'id':'liege-library','title':'Liège library of spin anticoherent states: verified library import','pdf':'./research/library42/index.html','authors':'Liège AC-state library','year':2026,'notes':'Saved numerical representatives from the original library were independently checked at 100-digit precision. Numerical agreement does not prove exact existence or maximum order. Downloadable components retain 85 digits.'})
+sources.append(measurement_geometry['source'])
 by_id={s['id']:s for s in sources}
 def refs(items):
     result=[]

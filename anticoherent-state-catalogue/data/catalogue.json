@@ -831,6 +831,7 @@
       "n": 8,
       "t": 1,
       "stateIds": [
+        "ac-n8-hexagonal-bipyramid",
         "exact-order-n8-t1",
         "exact-order-n8-t2",
         "ac-n8-t3",
@@ -843,8 +844,16 @@
       "notes": "Exact existence is certified. The default representative matches the requested order when available; higher-order alternatives are explicitly labelled.",
       "references": [
         {
-          "title": "Exact-order constructions and independent verification",
-          "url": "./research/exact-orders/index.html"
+          "title": "Nechita and Laurent · arXiv:2612.36545v1",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        },
+        {
+          "title": "From four measurement axes to eight Majorana points",
+          "url": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#hexagonal-bipyramid"
+        },
+        {
+          "title": "Three-dimensional 1-AC subspace",
+          "url": "../ac-subspace-catalogue/index.html#n=8&t=1&subspace=acliege-%CE%A0_8_3_1"
         }
       ]
     },
@@ -1700,6 +1709,7 @@
       "stateIds": [
         "exact-order-n12-t1",
         "exact-order-n12-t2",
+        "ac-n12-cuboctahedron",
         "exact-order-n12-t3",
         "ac-n12-t4-family",
         "ac-n12-t5",
@@ -1723,6 +1733,7 @@
       "t": 2,
       "stateIds": [
         "exact-order-n12-t2",
+        "ac-n12-cuboctahedron",
         "exact-order-n12-t3",
         "ac-n12-t4-family",
         "ac-n12-t5",
@@ -1744,6 +1755,7 @@
       "n": 12,
       "t": 3,
       "stateIds": [
+        "ac-n12-cuboctahedron",
         "exact-order-n12-t3",
         "ac-n12-t4-family",
         "ac-n12-t5",
@@ -1755,8 +1767,16 @@
       "notes": "Exact existence is certified. The default representative matches the requested order when available; higher-order alternatives are explicitly labelled.",
       "references": [
         {
-          "title": "Exact-order constructions and independent verification",
-          "url": "./research/exact-orders/index.html"
+          "title": "Nechita and Laurent · arXiv:2612.36545v1",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        },
+        {
+          "title": "Uniqueness of the six-measurement optimum",
+          "url": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#six-settings"
+        },
+        {
+          "title": "Tetrahedral 2-AC plane",
+          "url": "../ac-subspace-catalogue/index.html#n=12&t=2&subspace=molien-tetrahedral-n12-d2-t2"
         }
       ]
     },
@@ -42657,6 +42677,260 @@
         "upperBoundProven": true,
         "upperBoundProofId": "n20-t6-three-copy",
         "isPrimaryLibraryRepresentative": true
+      }
+    },
+    {
+      "id": "ac-n8-hexagonal-bipyramid",
+      "n": 8,
+      "achievedOrder": 1,
+      "witnessesOrders": [
+        1
+      ],
+      "label": "Hexagonal bipyramid",
+      "status": "proven-existence",
+      "stateLatex": "\\frac{|D_{8}^{(1)}\\rangle+|D_{8}^{(7)}\\rangle}{\\sqrt{2}}",
+      "polynomialLatex": "XY(X^6+Y^6)",
+      "support": [
+        1,
+        7
+      ],
+      "exactCoefficients": [
+        "0",
+        "sqrt(2)/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "sqrt(2)/2",
+        "0"
+      ],
+      "coefficients": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "normalization": "Exact normalization in the Dicke basis.",
+      "coefficientConvention": "Normalized Dicke basis with r excitations.",
+      "provenance": "Majorana state from the Bloch axes of Nechita and Laurent.",
+      "notes": "The three coplanar axes and their normal give a regular equatorial hexagon with two poles. The optimal measurement compatibility degree is 2/√13.",
+      "references": [
+        {
+          "title": "Nechita and Laurent · arXiv:2612.36545v1",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        },
+        {
+          "title": "From four measurement axes to eight Majorana points",
+          "url": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#hexagonal-bipyramid"
+        },
+        {
+          "title": "Three-dimensional 1-AC subspace",
+          "url": "../ac-subspace-catalogue/index.html#n=8&t=1&subspace=acliege-%CE%A0_8_3_1"
+        }
+      ],
+      "verification": {
+        "method": "Exact normalized Dicke reductions.",
+        "exactAC": true,
+        "exactNormalization": true,
+        "reductions": [
+          {
+            "t": 1,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/2"
+          },
+          {
+            "t": 2,
+            "identityVerified": false,
+            "frobeniusDistanceSquared": "1/96",
+            "purity": "11/32"
+          }
+        ],
+        "nextOrderWitness": {
+          "order": 2,
+          "row": 0,
+          "column": 0,
+          "differenceLatex": "\\frac{1}{24}"
+        },
+        "globalMaximumOrderProven": false
+      }
+    },
+    {
+      "id": "ac-n12-cuboctahedron",
+      "n": 12,
+      "achievedOrder": 3,
+      "witnessesOrders": [
+        1,
+        2,
+        3
+      ],
+      "label": "Cuboctahedron",
+      "status": "proven-existence",
+      "stateLatex": "\\frac{\\sqrt{10}(|D_{12}^{(0)}\\rangle+|D_{12}^{(12)}\\rangle)-\\sqrt{22}(|D_{12}^{(4)}\\rangle+|D_{12}^{(8)}\\rangle)}{8}",
+      "polynomialLatex": "X^{12}-33X^8Y^4-33X^4Y^8+Y^{12}",
+      "support": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "exactCoefficients": [
+        "sqrt(10)/8",
+        "0",
+        "0",
+        "0",
+        "-sqrt(22)/8",
+        "0",
+        "0",
+        "0",
+        "-sqrt(22)/8",
+        "0",
+        "0",
+        "0",
+        "sqrt(10)/8"
+      ],
+      "coefficients": [
+        [
+          0.39528470752104744,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.5863019699779287,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.5863019699779287,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.39528470752104744,
+          0.0
+        ]
+      ],
+      "normalization": "Exact normalization in the Dicke basis.",
+      "coefficientConvention": "Normalized Dicke basis with r excitations.",
+      "provenance": "Majorana state from the Bloch axes of Nechita and Laurent.",
+      "notes": "The twelve vertices are the two directions of each tetrahedral edge axis. This exact 3-AC state and an aligned doubled octahedron span the tetrahedral 2-AC plane.",
+      "references": [
+        {
+          "title": "Nechita and Laurent · arXiv:2612.36545v1",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        },
+        {
+          "title": "Uniqueness of the six-measurement optimum",
+          "url": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#six-settings"
+        },
+        {
+          "title": "Tetrahedral 2-AC plane",
+          "url": "../ac-subspace-catalogue/index.html#n=12&t=2&subspace=molien-tetrahedral-n12-d2-t2"
+        }
+      ],
+      "verification": {
+        "method": "Exact normalized Dicke reductions.",
+        "exactAC": true,
+        "exactNormalization": true,
+        "reductions": [
+          {
+            "t": 1,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/2"
+          },
+          {
+            "t": 2,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/3"
+          },
+          {
+            "t": 3,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/4"
+          },
+          {
+            "t": 4,
+            "identityVerified": false,
+            "frobeniusDistanceSquared": "1/270",
+            "purity": "11/54"
+          }
+        ],
+        "nextOrderWitness": {
+          "order": 4,
+          "row": 0,
+          "column": 0,
+          "differenceLatex": "\\frac{1}{180}"
+        },
+        "globalMaximumOrderProven": false
       }
     },
     {
@@ -458830,6 +459104,15 @@
       "notes": "Saved numerical representatives from the original library were independently checked at 100-digit precision. Numerical agreement does not prove exact existence or maximum order. Downloadable components retain 85 digits."
     },
     {
+      "id": "nechita-laurent-2026",
+      "title": "Most incompatible dichotomic qubit measurements: four and six settings via the cut polytope and the elliptope",
+      "shortTitle": "Nechita and Laurent · arXiv:2612.36545",
+      "authors": "Ion Nechita and Monique Laurent",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.36545v1",
+      "notes": "Theorems A and B give the sharp measurement thresholds and optimal axes. The catalogue proves the six-setting uniqueness claim using the active facets of the cut polytope."
+    },
+    {
       "id": "pi-codes-2612",
       "title": "Optimal bounds on permutation-invariant quantum error-correcting codes",
       "authors": "Thomas van Meer, Vladyslav Visnevskyi, Liam J. Bond, Jiří Minář, Maris Ozols and Arghavan Safavi-Naini",
@@ -459786,7 +460069,7 @@
     }
   ],
   "validation": {
-    "exactWitnessCount": 671,
+    "exactWitnessCount": 673,
     "numericalWitnessCount": 153,
     "coreEntryCount": 1729,
     "entryCount": 1729,

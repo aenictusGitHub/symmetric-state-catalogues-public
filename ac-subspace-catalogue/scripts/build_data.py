@@ -172,11 +172,24 @@ molien_ids=set()
 constructive=runpy.run_path(str(ROOT/'research/constructive_bounds.py'))
 extra_molien=list(constructive['octahedral']())
 molien['subspaces'].extend(extra_molien)
-# Import only constructions that strengthen at least one existing order.
-# A higher-order witness also supplies all lower-order bounds.
+# Retain the tetrahedral plane associated with the measurement geometry,
+# as well as constructions that improve at least one lower bound.
+geometry_update=read('research/measurement-incompatibility/states.json')
+tetrahedral_plane=geometry_update['plane']
+measurement_note='research/measurement-incompatibility/index.html'
+pure_state_url='../anticoherent-state-catalogue/index.html'
+measurement_geometry_path=ROOT.parent/'anticoherent-state-catalogue/data/majorana.json'
+measurement_geometry=json.loads(measurement_geometry_path.read_text())['records']
+hexagonal_bipyramid=geometry_update['states'][0]
+cuboctahedron=geometry_update['states'][1]
+eight=next(st for st in spaces if st['id']=='acliege-Π_8_3_1')
+eight['references'].append({'label':'Hexagonal bipyramid · sum of the first two basis vectors',
+                           'url':pure_state_url+'#n=8&t=1&state='+hexagonal_bipyramid['id']})
+eight['references'].append({'label':'Four-setting measurement geometry','url':measurement_note+'#hexagonal-bipyramid'})
 for st in sorted(molien['subspaces'],key=lambda st:(st['n'],-st['t'],-st['dimension'],-st['guaranteedOrder'],st['character']!='trivial',st['id'])):
  n,t,k=st['n'],st['t'],st['dimension']
- if not any(k>max([v['dimension'] for v in spaces if v['n']==n and v['t']>=order and v['evidence']=='exact'],default=0) for order in range(1,t+1)):
+ is_measurement_plane=st['id']==tetrahedral_plane['id']
+ if not is_measurement_plane and not any(k>max([v['dimension'] for v in spaces if v['n']==n and v['t']>=order and v['evidence']=='exact'],default=0) for order in range(1,t+1)):
   continue
  refs=[{'label':'Molien constructions, analytical bases and proof','url':'research/molien/index.html'},
        {'label':'Exact polynomial and normalized Dicke bases','url':'research/molien/bases.json'},
@@ -184,6 +197,25 @@ for st in sorted(molien['subspaces'],key=lambda st:(st['n'],-st['t'],-st['dimens
  if st in extra_molien:
   refs=refs[:1]+[{'label':'Exact basis construction','url':'research/constructive_bounds.py'},
                  {'label':'Independent full-subspace verification','url':'research/catalogue-independent-audit.json'}]
+ if is_measurement_plane:
+  basis=[[s.sympify(c) for c in row] for row in tetrahedral_plane['exactCoefficients']]
+  refs.extend([
+      {'label':'Cuboctahedron · exact 3-AC witness',
+       'url':pure_state_url+'#n=12&t=3&state='+cuboctahedron['id']},
+      {'label':'Six-measurement uniqueness proof','url':measurement_note+'#six-settings'},
+      {'label':'The tetrahedral plane and its two icosahedral rays','url':measurement_note+'#cuboctahedron'},
+      {'label':geometry_update['source']['shortTitle'],'url':geometry_update['source']['url']},
+      {'label':'Exact checks of the displayed basis','url':'research/measurement-incompatibility/verify.py'},
+  ])
+  add(st['id'],n,t,k,'Tetrahedral 2-AC plane · cuboctahedron and doubled octahedron',
+      [[[float(c),0.0] for c in row] for row in basis],tetrahedral_plane['exactCoefficients'],refs,
+      notes='The invariant forms H₁₂ and F₆² span this maximum-dimensional 2-AC plane. Both displayed vectors are exactly 3-AC. Two real rays in this plane reach order five.',
+      known=[measurement_geometry[cuboctahedron['id']],None])
+  spaces[-1]['molienConstruction']={key:st[key] for key in ['group','character','guaranteedOrder','verifiedAchievedOrder']}
+  for vector,name in zip(spaces[-1]['basis'],tetrahedral_plane['basisNames']):
+   vector['label']=name
+  molien_ids.add(st['id'])
+  continue
  add(st['id'],n,t,k,st.get('label',st.get('name',st['group'])+' · Molien construction'),
      [v['coefficients'] for v in st['basis']],[v['exactCoefficients'] for v in st['basis']],refs,
      notes='An exact single-character symmetry subspace. Every normalized superposition is anticoherent to the stated order. Its dimension is a constructive lower bound; global optimality follows only if it matches the separate upper bound.',
@@ -893,6 +925,20 @@ for entry in entries:
   'failedLargerDimensions':sorted({x['dimension'] for x in failed}),'noCandidateFound':best==0 and bool(targets),
   'reportUrl':f"research/n21-24-numerical/index.html#n{entry['n']}",'targets':targets,
   'interpretation':'Search failures are not exclusions. A numerical candidate matching a rigorous upper bound still needs an exact existence certificate to prove equality.'}
+proofs.append({
+ 'id':'measurement-incompatibility','title':'Cuboctahedron and the six-measurement optimum',
+ 'summary':'The active cut-polytope facets force the optimal six axes to be the axes of a cuboctahedron. The corresponding Majorana state is part of the twelve-qubit tetrahedral plane.',
+ 'formulaLatex':r'\gamma(2,6)=\frac{\sqrt{10}}6',
+ 'bodyHtml':'<p>The six-setting extremizer is unique up to collective rotations, permutations and outcome relabelling. The proof uses the tight-frame equality of Nechita and Laurent and the normal cone at their contracted cut matrix.</p>',
+ 'references':[{'label':'Proof of uniqueness','url':measurement_note+'#six-settings'},
+               {'label':'Nechita and Laurent · arXiv:2612.36545v1','url':geometry_update['source']['url']}],
+})
+for entry in entries:
+ if (entry['n'],entry['t']) in {(8,1),(12,2)}:
+  entry['proofIds'].append('measurement-incompatibility')
+ if (entry['n'],entry['t'])==(12,2):
+  entry['subspaceIds'].remove(tetrahedral_plane['id'])
+  entry['subspaceIds'].insert(0,tetrahedral_plane['id'])
 ids={p['id'] for p in proofs};assert all(pid in ids for e in entries for pid in e['proofIds']),ids
 caveats=[c['issue']+' '+c['handling'] for c in paper['sourceCaveats']]
 caveats += [c['issue'] for c in julia['sourceCaveats']]
@@ -902,6 +948,7 @@ caveats += ['Numerical cross-reduction errors are matrix Frobenius norms. They n
 data={'schemaVersion':1,'compiledDate':'2026-12-21','title':'Anticoherent subspaces','scope':'Qubit numbers N=1–26 and selected larger cases through N=100. Orders t=1–13. Rigorous dimension intervals use exact witnesses and proved upper bounds. The paper’s proposed maxima are labelled as conjectures; numerical reports do not establish existence or maximality.','numbers':numbers,'orders':orders,'entries':entries,'subspaces':spaces,'proofs':proofs,'sources':[{'id':'pra2025',**paper['source'],'authors':', '.join(paper['source']['authors']),'localSource':'references/PRA111_022435(2025).pdf','localUrl':'references/PRA111_022435(2025).pdf','notes':'Definitions, existence examples, numerical survey and general constructions; source cautions documented below.'},{'id':'acliege','title':'ACLiege: explicit states and AC subspaces','authors':'John Martin; contributor attributions retained in the source','year':2026,'url':'references/ACLiege.jl','localUrl':'references/ACLiege.jl','notes':'Supplied Julia file, parsed as restricted mathematical expressions without executing Julia.'}],'sourceCaveats':caveats,'validation':{'exactSubspaces':sum(st['evidence']=='exact' for st in spaces),'numericalSubspaces':sum(st['evidence']=='numerical' for st in spaces),'entries':len(entries),'exactMaxima':sum(e['status']=='proven' for e in entries),'provedEmpty':sum(e['status']=='impossible' for e in entries),'ranges':sum(e['status']=='range' for e in entries)}}
 data['sources'].append({'id':'molien2017','title':'Anticoherent Subspaces','authors':'Rajesh Pereira and Connor Paul-Paddock','year':2017,'url':'https://arxiv.org/abs/1610.05841','notes':'Section 3: invariant-polynomial constructions. The catalogue independently verifies all new bases and uses separate upper bounds for maximality.'})
 data['sources'].append(pi_codes.SOURCE)
+data['sources'].append(geometry_update['source'])
 data['validation']['molienSubspaces']=len(molien_ids)
 data['validation']['paperConjectures']=sum(e['conjecturedDimension'] is not None for e in entries)
 data['validation']['conjectureStatuses']={status:sum(e['conjectureStatus']==status for e in entries) for status in ['confirmed','attained','open','superseded']}

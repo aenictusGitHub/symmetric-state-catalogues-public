@@ -1,0 +1,322 @@
+{
+  "source": {
+    "id": "nechita-laurent-2026",
+    "title": "Most incompatible dichotomic qubit measurements: four and six settings via the cut polytope and the elliptope",
+    "shortTitle": "Nechita and Laurent · arXiv:2612.36545",
+    "authors": "Ion Nechita and Monique Laurent",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.36545v1",
+    "notes": "Theorems A and B give the sharp measurement thresholds and optimal axes. The catalogue proves the six-setting uniqueness claim using the active facets of the cut polytope."
+  },
+  "states": [
+    {
+      "id": "ac-n8-hexagonal-bipyramid",
+      "n": 8,
+      "achievedOrder": 1,
+      "witnessesOrders": [
+        1
+      ],
+      "label": "Hexagonal bipyramid",
+      "status": "proven-existence",
+      "stateLatex": "\\frac{|D_{8}^{(1)}\\rangle+|D_{8}^{(7)}\\rangle}{\\sqrt{2}}",
+      "polynomialLatex": "XY(X^6+Y^6)",
+      "support": [
+        1,
+        7
+      ],
+      "exactCoefficients": [
+        "0",
+        "sqrt(2)/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "sqrt(2)/2",
+        "0"
+      ],
+      "coefficients": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "normalization": "Exact normalization in the Dicke basis.",
+      "coefficientConvention": "Normalized Dicke basis with r excitations.",
+      "provenance": "Majorana state from the Bloch axes of Nechita and Laurent.",
+      "notes": "The three coplanar axes and their normal give a regular equatorial hexagon with two poles. The optimal measurement compatibility degree is 2/√13.",
+      "references": [
+        {
+          "title": "Nechita and Laurent · arXiv:2612.36545v1",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        },
+        {
+          "title": "From four measurement axes to eight Majorana points",
+          "url": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#hexagonal-bipyramid"
+        },
+        {
+          "title": "Three-dimensional 1-AC subspace",
+          "url": "../ac-subspace-catalogue/index.html#n=8&t=1&subspace=acliege-%CE%A0_8_3_1"
+        }
+      ],
+      "verification": {
+        "method": "Exact normalized Dicke reductions.",
+        "exactAC": true,
+        "exactNormalization": true,
+        "reductions": [
+          {
+            "t": 1,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/2"
+          },
+          {
+            "t": 2,
+            "identityVerified": false,
+            "frobeniusDistanceSquared": "1/96",
+            "purity": "11/32"
+          }
+        ],
+        "nextOrderWitness": {
+          "order": 2,
+          "row": 0,
+          "column": 0,
+          "differenceLatex": "\\frac{1}{24}"
+        }
+      }
+    },
+    {
+      "id": "ac-n12-cuboctahedron",
+      "n": 12,
+      "achievedOrder": 3,
+      "witnessesOrders": [
+        1,
+        2,
+        3
+      ],
+      "label": "Cuboctahedron",
+      "status": "proven-existence",
+      "stateLatex": "\\frac{\\sqrt{10}(|D_{12}^{(0)}\\rangle+|D_{12}^{(12)}\\rangle)-\\sqrt{22}(|D_{12}^{(4)}\\rangle+|D_{12}^{(8)}\\rangle)}{8}",
+      "polynomialLatex": "X^{12}-33X^8Y^4-33X^4Y^8+Y^{12}",
+      "support": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "exactCoefficients": [
+        "sqrt(10)/8",
+        "0",
+        "0",
+        "0",
+        "-sqrt(22)/8",
+        "0",
+        "0",
+        "0",
+        "-sqrt(22)/8",
+        "0",
+        "0",
+        "0",
+        "sqrt(10)/8"
+      ],
+      "coefficients": [
+        [
+          0.39528470752104744,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.5863019699779287,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.5863019699779287,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.39528470752104744,
+          0.0
+        ]
+      ],
+      "normalization": "Exact normalization in the Dicke basis.",
+      "coefficientConvention": "Normalized Dicke basis with r excitations.",
+      "provenance": "Majorana state from the Bloch axes of Nechita and Laurent.",
+      "notes": "The twelve vertices are the two directions of each tetrahedral edge axis. This exact 3-AC state and an aligned doubled octahedron span the tetrahedral 2-AC plane.",
+      "references": [
+        {
+          "title": "Nechita and Laurent · arXiv:2612.36545v1",
+          "url": "https://arxiv.org/abs/2612.36545v1"
+        },
+        {
+          "title": "Uniqueness of the six-measurement optimum",
+          "url": "../ac-subspace-catalogue/research/measurement-incompatibility/index.html#six-settings"
+        },
+        {
+          "title": "Tetrahedral 2-AC plane",
+          "url": "../ac-subspace-catalogue/index.html#n=12&t=2&subspace=molien-tetrahedral-n12-d2-t2"
+        }
+      ],
+      "verification": {
+        "method": "Exact normalized Dicke reductions.",
+        "exactAC": true,
+        "exactNormalization": true,
+        "reductions": [
+          {
+            "t": 1,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/2"
+          },
+          {
+            "t": 2,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/3"
+          },
+          {
+            "t": 3,
+            "identityVerified": true,
+            "frobeniusDistanceSquared": "0",
+            "purity": "1/4"
+          },
+          {
+            "t": 4,
+            "identityVerified": false,
+            "frobeniusDistanceSquared": "1/270",
+            "purity": "11/54"
+          }
+        ],
+        "nextOrderWitness": {
+          "order": 4,
+          "row": 0,
+          "column": 0,
+          "differenceLatex": "\\frac{1}{180}"
+        }
+      }
+    }
+  ],
+  "plane": {
+    "id": "molien-tetrahedral-n12-d2-t2",
+    "exactCoefficients": [
+      [
+        "sqrt(10)/8",
+        "0",
+        "0",
+        "0",
+        "-sqrt(22)/8",
+        "0",
+        "0",
+        "0",
+        "-sqrt(22)/8",
+        "0",
+        "0",
+        "0",
+        "sqrt(10)/8"
+      ],
+      [
+        "0",
+        "0",
+        "sqrt(7)/4",
+        "0",
+        "0",
+        "0",
+        "-sqrt(2)/4",
+        "0",
+        "0",
+        "0",
+        "sqrt(7)/4",
+        "0",
+        "0"
+      ]
+    ],
+    "basisNames": [
+      "Cuboctahedron",
+      "Doubled octahedron"
+    ]
+  },
+  "extrema": [
+    {
+      "stateId": "ac-n8-hexagonal-bipyramid",
+      "n": 8,
+      "purityOrder": 1,
+      "purity": "1/2",
+      "sectorOrder": 1,
+      "sector": "0"
+    },
+    {
+      "stateId": "ac-n12-cuboctahedron",
+      "n": 12,
+      "purityOrder": 3,
+      "purity": "1/4",
+      "sectorOrder": 2,
+      "sector": "22"
+    }
+  ]
+}

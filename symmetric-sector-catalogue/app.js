@@ -81,6 +81,14 @@
       html+=window.MajoranaViewer?.groupSummary?.(majorana)||'';
       html+=`<div class="state-vector">${entry.stateLatex?math(entry.stateLatex,true):rich(entry.state)}</div>`;
     }
+    for (const alternate of entry.alternateMinimizers || []) {
+      const geometry = window.MAJORANA_DATA?.records?.[alternate.id];
+      html += `<details class="proof-notes alternate-minimizer"><summary>Alternate minimizer · ${escape(alternate.label)}</summary>
+        <div class="state-vector">${math(alternate.stateLatex, true)}</div>
+        ${geometry?.points?.length ? `<button class="view-majorana-button" data-alternate-majorana="${escape(alternate.id)}" type="button" aria-haspopup="dialog" aria-controls="majorana-viewer">View Majorana sphere ↗</button>` : ''}
+        <p><a href="${escape(alternate.stateUrl)}">AC state and verification ↗</a> · <a href="${escape(alternate.proofUrl)}">Measurement geometry and derivation ↗</a></p>
+      </details>`;
+    }
     if(entry.parameters) html+=`<p>${rich(entry.parameters)}</p>`;
     if(majorana?.points?.length)html+='<button id="view-majorana" class="view-majorana-button" type="button" aria-haspopup="dialog" aria-controls="majorana-viewer">View Majorana sphere ↗</button>';
     if(entry.algebraicUrl) html+=`<p><a href="${escape(entry.algebraicUrl)}">Exact algebraic coefficients and derivation ↗</a></p>`;
@@ -95,6 +103,11 @@
     html+='<div class="detail-actions"><button type="button" id="download-result">Download record ↓</button><button type="button" id="copy-link">Copy link ↗</button></div><p id="action-feedback" role="status"></p>';
     $('result-detail').innerHTML=html;
     $('view-majorana')?.addEventListener('click',()=>window.MajoranaViewer?.open(majorana));
+    $('result-detail').querySelectorAll('[data-alternate-majorana]').forEach(button => {
+      button.addEventListener('click', () => window.MajoranaViewer?.open(
+        window.MAJORANA_DATA.records[button.dataset.alternateMajorana]
+      ));
+    });
     $('download-result').addEventListener('click',()=>download(JSON.stringify({...entry,majoranaRepresentation:majorana||null},null,2),`symmetric-n${selectedN}-s${selectedK}-${mode}.json`,'application/json'));
     $('copy-link').addEventListener('click',async()=>{
       updateHash();

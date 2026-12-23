@@ -93760,5 +93760,77 @@
       1
     ],
     "multiplicityEvidence": "exact polynomial factorization"
+  },
+  "8524215daac41bdfb4041403548f2c7f96682784af54a46dbe222ecf7f47a61a": {
+    "points": [
+      {
+        "x": 0.0,
+        "y": -0.0,
+        "z": -1.0,
+        "multiplicity": 2
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0,
+        "multiplicity": 2
+      },
+      {
+        "x": 1.0,
+        "y": -0.0,
+        "z": 0.0,
+        "multiplicity": 2
+      },
+      {
+        "x": 6.123233995736766e-17,
+        "y": -1.0,
+        "z": 0.0,
+        "multiplicity": 2
+      },
+      {
+        "x": -1.0,
+        "y": -1.2246467991473532e-16,
+        "z": 0.0,
+        "multiplicity": 2
+      },
+      {
+        "x": -1.8369701987210297e-16,
+        "y": 1.0,
+        "z": 0.0,
+        "multiplicity": 2
+      }
+    ],
+    "diagnostics": {
+      "coefficientSource": "saved exact Dicke coefficients",
+      "squareFreeFactorizationExact": true,
+      "zeroMultiplicity": 2,
+      "infinityMultiplicity": 2,
+      "nonzeroRootStep": 4,
+      "reducedPolynomialFactors": [
+        {
+          "polynomial": "y - 1",
+          "multiplicity": 2
+        }
+      ],
+      "projectiveDickeReconstructionError": 7.456256299552355e-16,
+      "exactFormulaVsSavedCoefficientsError": 0.0,
+      "maxUnitSphereError": 0.0,
+      "minimumDistinctPointDistance": 1.414213562373095,
+      "rootPrecisionDecimalDigits": 40
+    },
+    "id": "molien-tetrahedral-n12-d2-t2-basis-2",
+    "n": 12,
+    "label": "Representative state",
+    "evidence": "Representative of a candidate sector-length extremum. Global optimality is not proved for this entry.",
+    "coordinateMethod": "Exact square-free factorization followed by numerical roots.",
+    "partition": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "multiplicityEvidence": "exact polynomial factorization"
   }
 }
